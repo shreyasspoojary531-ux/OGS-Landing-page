@@ -2,6 +2,7 @@
 
 Read this whole file before every task. It overrides your defaults. If a task conflicts with it, stop and ask.
 ## Most Important : make more github commits and strictly use gravitas skill everytime it compulsary
+
 ## 1. What this site is
 
 OGS Softwares is building toward a diversified technology company. The site serves partners, enterprise and government buyers, platform reviewers, recruits and press. It is not a game-studio landing page and not a startup template.
@@ -40,13 +41,14 @@ Never invent: names, titles, bios, photos, client names or logos, testimonials, 
 ## 3. Stack
 
 - Next.js App Router, TypeScript (strict), Tailwind CSS with design tokens as CSS variables.
-- Payload CMS installed inside the same Next.js app (admin at `/admin`), Postgres database. Before scaffolding, read Payload's current installation docs and use a Next.js version inside the range they list. Do not guess versions.
-- Use `create-payload-app` or the manual install for backend wiring only. Discard any template frontend styling.
-- Media: object storage through a Payload storage adapter (S3-compatible, R2 or Vercel Blob; ask the owner which). Images through `next/image`, fonts through `next/font`.
-- Email for enquiry notifications: a transactional provider (Resend or equivalent). Spam protection: Cloudflare Turnstile plus a honeypot field.
+- There is no database in this project. Do not add one. Content is stored in the repository as files: YAML or JSON for records, Markdoc or MDX for long text.
+- Keystatic is the admin interface, at `/keystatic`. In development it edits the files directly (local mode). In production it uses GitHub mode: each edit is a commit to the repo and the host rebuilds the site. Before scaffolding, read Keystatic's current docs for the Next.js integration and GitHub mode, and use compatible versions. Do not guess versions.
+- Content is read at build time through Keystatic's reader API and rendered statically. A content edit goes live when the rebuild finishes.
+- Images live in the repo (Keystatic image fields), are size-limited, and are served through `next/image`. Videos are never stored in the repo: link YouTube or similar by URL and load the player only on click. Fonts through `next/font`.
+- Enquiry forms send email only (Resend or equivalent) and store nothing. Spam protection: Cloudflare Turnstile plus a honeypot field.
 - pnpm. Env vars validated with Zod at startup. `.env.example` kept current. No secrets in the repo or the client bundle.
 - Every dependency needs a reason. No component library whose default look shows through. If shadcn/ui or Radix primitives are used, restyle them fully.
-- Hosting: ask the owner. Check the host's terms for commercial use before recommending a free tier.
+- Hosting: ask the owner. The host must rebuild automatically on every commit to the main branch. Check the host's terms for commercial use before recommending a free tier.
 
 ## 4. Information architecture
 
@@ -67,29 +69,34 @@ Never invent: names, titles, bios, photos, client names or logos, testimonials, 
 /sitemap.xml, /robots.txt, 404, error
 ```
 
-Header navigation is generated from a CMS global. Verticals appear automatically. Homepage order: hero, introduction, vision/mission/objectives, verticals, featured projects, partnerships and contact, latest news (only if there is any).
+Header navigation is generated from the navigation singleton. Verticals appear automatically. Homepage order: hero, introduction, vision/mission/objectives, verticals, featured projects, partnerships and contact, latest news (only if there is any).
 
-## 5. CMS content model
+## 5. Content model (files, no database)
+
+Everything lives under `content/` and is defined with typed fields in `keystatic.config.ts`. Slugs are file names.
 
 Collections:
 
-- **Verticals**: name, slug, summary, status (priority / active / planned), order, hero media, flexible page blocks, `hasRoadmap` flag.
-- **Projects**: `code` (unique, pattern `OG-###`, or another prefix for non-game projects), slug, title, vertical, category, type (own product / client project), platforms (relation), status (planned / in development / in testing / live / on hold), milestones (label, date, done) from which progress is derived, short and long description, media gallery (screenshots, gameplay video or trailer URL), external links (Google Play, YouTube Playables, App Store, Steam, website), release date, featured, drafts and versions.
-- **Platforms**: name, group (gaming / software), status (active / in preparation / planned), order. Used on the gaming page as an honest pipeline.
-- **Categories**: editable list for project categories.
-- **People**: name, designation, group (founder and CEO / co-founder / director / executive), photo, bio, LinkedIn and other links, order.
-- **News**: title, slug, date, category, cover, body, featured, drafts.
-- **Jobs**: title, department, type, location, description, apply method, open/closed.
-- **Enquiries**: type (general / partnership / enterprise or government / careers / press), name, organisation, email, phone, message, consent, created. Admin-only access.
-- **Pages**: slug, type (standard / legal), SEO fields, layout blocks. Used for About, legal pages and any future page.
-- **Media**: alt text is a required field.
-- **Redirects**.
+- **verticals**: name, summary, status (priority / active / planned), order, hero image, page blocks, `hasRoadmap` flag.
+- **projects**: `code` (unique, pattern `OG-###`, or another prefix for non-game projects), title, vertical, category, type (own product / client project), platforms, status (planned / in development / in testing / live / on hold), milestones (label, date, done) from which progress is derived, short and long description, screenshots, gameplay video or trailer URL, external links (Google Play, YouTube Playables, App Store, Steam, website), release date, featured, `isFixture`.
+- **platforms**: name, group (gaming / software), status (active / in preparation / planned), order. Used on the gaming page as an honest pipeline.
+- **categories**: editable list for project categories.
+- **people**: name, designation, group (founder and CEO / co-founder / director / executive), photo, bio, LinkedIn and other links, order.
+- **news**: title, date, category, cover, body, featured.
+- **jobs**: title, department, type, location, description, apply method, open/closed.
+- **pages**: type (standard / legal), SEO fields, layout blocks. Used for About, legal pages and any future page.
 
-Globals: Site settings (legal company name, registered address, business email, phone, registration numbers as applicable, social links, annual project target and year, default SEO), Navigation, Footer.
+Singletons: site settings (legal company name, registered address, business email, phone, registration numbers as applicable, social links, annual project target and year, default SEO), navigation, footer, redirects.
 
 Page blocks (only these, each designed properly): rich text, text with media, project list, people list, definition list (editor-entered facts with a label), call to action, timeline, FAQ, partner list (only with permission). Do not build a block that has no real use.
 
-Roles: admin and editor. No public sign-up. Login attempt limits and lockout enabled. Editing a published record revalidates the affected routes through hooks. Draft preview works for Projects, News and Pages.
+Publishing: projects, news, jobs and pages have `published` and `publishDate`. The build excludes unpublished and future-dated entries. Drafts can also live on a Git branch; the host's preview deployment shows them before merge.
+
+Access: whoever has write access to the GitHub repository can edit through Keystatic. There are no separate roles and no public sign-up. Keep repo access to the owner and trusted editors, and keep the GitHub App limited to this one repository.
+
+Validation: `scripts/validate-content.ts` runs before every build and in CI. It fails on: duplicate project codes, a code that does not match its pattern, broken references (project to vertical, platform or category), images without alt text, images over 1 MB, missing required fields, published entries that reference unpublished ones, and any `isFixture` entry in a production build.
+
+Enquiries are not stored anywhere. Each form submission is validated, then sent as email to the business email from site settings.
 
 ## 6. Design direction
 
@@ -144,9 +151,9 @@ Heavy motion is allowed in the hero only. Everywhere else: no fade-and-slide-up 
 
 SEO: metadata API on every route with CMS-driven title, description and Open Graph image (generated with `next/og` as a fallback). One `h1` per page and a clean heading order. Canonical URLs. `sitemap.ts` and `robots.ts` built from CMS data, drafts and fixtures excluded. JSON-LD: Organization (with `sameAs` from social links), WebSite, BreadcrumbList, plus the matching type per record (VideoGame or SoftwareApplication for projects, NewsArticle, JobPosting for open jobs). Redirects managed in the CMS.
 
-Performance: server components by default, client components only where needed. ISR with on-demand revalidation from CMS hooks. Targets on mobile: LCP 2.5 s or better, CLS 0.05 or lower, INP 200 ms or lower. Lighthouse 95 or higher for Performance, Accessibility, Best Practices and SEO on every route except the homepage, where the hero's cost must be documented and minimized (poster image first, video and animation loaded after, lighter variant on small or low-power devices). First-load JS budget of 150 KB gzip per route, hero excepted.
+Performance: server components by default, client components only where needed. Static generation at build time; public pages make no runtime CMS or database calls. Targets on mobile: LCP 2.5 s or better, CLS 0.05 or lower, INP 200 ms or lower. Lighthouse 95 or higher for Performance, Accessibility, Best Practices and SEO on every route except the homepage, where the hero's cost must be documented and minimized (poster image first, video and animation loaded after, lighter variant on small or low-power devices). First-load JS budget of 150 KB gzip per route, hero excepted.
 
-Security: CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and frame protection set in headers. Server-side Zod validation on every form. Rate limiting, honeypot and Turnstile on enquiries. Sanitized rich text rendering. Admin access control per collection, enquiries admin-only. `pnpm audit` clean or each finding explained.
+Security: CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and frame protection set in headers. Server-side Zod validation on every form. Honeypot and Turnstile on enquiries, plus rate limiting at the host or edge. Sanitized rich text rendering. The Keystatic admin requires GitHub authentication and repo write access. `pnpm audit` clean or each finding explained.
 
 Accessibility: WCAG 2.2 AA. Semantic landmarks, visible focus states, full keyboard use, color contrast checked on the real palette, alt text enforced in the CMS, forms with proper labels and error text.
 
@@ -531,7 +538,7 @@ Rules for handling it:
 
 A phase is not done until you report all of the following:
 
-1. Typecheck, lint and production build pass.
+1. Typecheck, lint, content validation and production build pass.
 2. Screenshots of every changed route at 375, 768 and 1440 px, taken in the browser, with the issues you found and fixed.
 3. Keyboard-only walkthrough and `prefers-reduced-motion` checked.
 4. The skills in section 11 run, with findings listed and fixed.
