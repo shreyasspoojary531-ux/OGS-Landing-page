@@ -1,24 +1,37 @@
-import Link from 'next/link'
+import React from 'react'
 
-export default function HomePage() {
-  const isDev = process.env.NODE_ENV !== 'production'
+import { Hero } from '@/components/Hero'
+import { HomepageSections } from '@/components/home/HomepageSections'
+import { SiteFooter } from '@/components/layout/SiteFooter'
+import { getBrandLogoPath } from '@/lib/brand'
+import { readCopyDeck } from '@/lib/copy'
+import { getSiteData } from '@/lib/site-data'
+
+export default async function HomePage() {
+  const [siteData, brandLogoPath, copy] = await Promise.all([
+    getSiteData(),
+    getBrandLogoPath(),
+    readCopyDeck(),
+  ])
 
   return (
-    <main>
-      <h1>OGS Softwares</h1>
-      <p>Phase 1 CMS foundation is active. Visual design is scheduled for Phase 2+.</p>
-      <nav aria-label="Setup links">
-        <ul>
-          <li>
-            <Link href="/keystatic">Keystatic Admin (/keystatic)</Link>
-          </li>
-          {isDev && (
-            <li>
-              <Link href="/_debug">Debug CMS data (/_debug)</Link>
-            </li>
-          )}
-        </ul>
-      </nav>
-    </main>
+    <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink)]">
+      <main>
+        <Hero brandLogoPath={brandLogoPath} navItems={siteData.navItems} />
+        <HomepageSections
+          copy={copy}
+          verticals={siteData.verticals}
+          featuredProjects={siteData.featuredProjects}
+          news={siteData.news}
+          annualProjectTarget={siteData.siteSettings?.annualProjectTarget}
+          businessEmail={siteData.siteSettings?.businessEmail}
+        />
+      </main>
+      <SiteFooter
+        siteSettings={siteData.siteSettings}
+        footer={siteData.footer}
+        verticals={siteData.verticals}
+      />
+    </div>
   )
 }
