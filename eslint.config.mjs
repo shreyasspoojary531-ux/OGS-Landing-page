@@ -24,7 +24,7 @@ const eslintConfig = [
     },
   },
   {
-    ignores: ['.next/', '.agents/'],
+    ignores: ['.next/', '.agents/', 'tests/', 'playwright.config.ts'],
   },
 ]
 
