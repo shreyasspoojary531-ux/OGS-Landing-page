@@ -2,37 +2,33 @@
   "name": "ogs-softwares",
   "version": "0.1.0",
   "private": true,
-  "description": "OGS Softwares corporate website and Payload CMS",
+  "description": "OGS Softwares corporate website and Keystatic CMS",
   "type": "module",
   "scripts": {
-    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "build": "pnpm validate:content && cross-env NODE_OPTIONS=--no-deprecation next build",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
-    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
-    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
-    "typecheck": "tsc --noEmit",
-    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts",
-    "start": "cross-env NODE_OPTIONS=--no-deprecation next start"
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "typecheck": "tsc --noEmit",
+    "validate:content": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/validate-content.ts"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "3.96.0",
-    "@payloadcms/next": "3.96.0",
-    "@payloadcms/richtext-lexical": "3.96.0",
-    "@payloadcms/ui": "3.96.0",
+    "@keystatic/core": "0.6.10",
+    "@keystatic/next": "5.0.5",
+    "@markdoc/markdoc": "^0.5.4",
     "cross-env": "^10.1.0",
     "dotenv": "^16.4.7",
-    "graphql": "^16.8.1",
+    "js-yaml": "^4.1.1",
     "next": "16.5.0",
-    "payload": "3.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sharp": "^0.34.5",
     "zod": "^3.25.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.18",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
@@ -43,14 +39,7 @@
     "typescript": "6.0.3"
   },
   "engines": {
-    "node": "^22.23.5 || ^24.22.3 || >=26.13.1",
+    "node": ">=20.9.0",
     "pnpm": ">=9"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "sharp",
-      "esbuild",
-      "unrs-resolver"
-    ]
   }
 }

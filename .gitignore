@@ -36,12 +36,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# payload local uploads
-/media
-
-# local postgres data if placed nearby
-/.pgdata
-
 # playwright
 /test-results/
 /playwright-report/

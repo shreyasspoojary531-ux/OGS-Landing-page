@@ -26,8 +26,8 @@
       "@/*": [
         "./src/*"
       ],
-      "@payload-config": [
-        "./src/payload.config.ts"
+      "@keystatic-config": [
+        "./keystatic.config.ts"
       ]
     },
     "target": "ES2022"
