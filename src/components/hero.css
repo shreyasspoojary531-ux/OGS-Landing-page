@@ -35,8 +35,8 @@
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 0, 0, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.028) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: center top;
 }
@@ -416,7 +416,7 @@
   line-height: 1.5;
   font-weight: 400;
   letter-spacing: -0.015em;
-  color: #4b4b52;
+  color: #36363c;
 }
 
 .hero-actions {
@@ -552,7 +552,7 @@
 
   .hero-shell {
     min-height: auto;
-    padding: 14px 14px 56px;
+    padding: 14px 16px 56px;
   }
 
   .hero-nav-pill {
@@ -572,11 +572,11 @@
   }
 
   .hero-stage {
-    padding: 44px 0 0;
+    padding: 40px 0 0;
   }
 
   .hero-badge {
-    padding: 4px 14px 4px 4px;
+    padding: 4px 15px 4px 4px;
     gap: 9px;
   }
 
@@ -590,16 +590,16 @@
   }
 
   .hero-title {
-    margin-top: 26px;
-    font-size: 2.5rem;
-    line-height: 1.06;
+    margin-top: 24px;
+    font-size: 2.75rem;
+    line-height: 1.03;
   }
 
   .hero-subtitle {
-    margin-top: 18px;
-    max-width: 340px;
-    font-size: 16px;
-    line-height: 1.5;
+    margin-top: 16px;
+    max-width: 310px;
+    font-size: 15.5px;
+    line-height: 1.46;
   }
 
   .hero-actions {
@@ -612,13 +612,13 @@
   .hero-root .hero-btn-primary,
   .hero-root .hero-btn-secondary {
     width: 100%;
-    height: 54px;
-    border-radius: 15px;
-    font-size: 16px;
+    height: 52px;
+    border-radius: 14px;
+    font-size: 15.5px;
   }
 
   .hero-trust {
-    margin-top: 22px;
+    margin-top: 20px;
     font-size: 14px;
   }
 }

@@ -152,7 +152,7 @@ export function Hero({
                 <span className="hero-badge-dot" aria-hidden="true" />
                 <span>Live target</span>
               </span>
-              <span className="hero-badge-text">Games, software, AI and enterprise.</span>
+              <span className="hero-badge-text">Games, software &amp; AI systems.</span>
             </div>
 
             <h1 className="hero-title">
