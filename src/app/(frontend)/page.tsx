@@ -30,12 +30,25 @@ export default async function HomePage() {
     readCopyDeck(),
   ])
 
+  const roadmapVertical = siteData.verticals.find((v) => v.entry.hasRoadmap)
+  const roadmapHref = roadmapVertical
+    ? `/verticals/${roadmapVertical.slug}/roadmap`
+    : '/verticals'
+  const annualProjectTarget = siteData.siteSettings?.annualProjectTarget ?? 50
+
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink)]">
       <JsonLd data={buildOrganizationJsonLd(siteData.siteSettings)} />
       <JsonLd data={buildWebSiteJsonLd()} />
       <main>
-        <Hero brandLogoPath={brandLogoPath} navItems={siteData.navItems} />
+        <Hero
+          brandLogoPath={brandLogoPath}
+          navItems={siteData.navItems}
+          verticalCount={siteData.verticals.length}
+          platformCount={siteData.platforms.length}
+          annualProjectTarget={annualProjectTarget}
+          roadmapHref={roadmapHref}
+        />
         <HomepageSections
           copy={copy}
           verticals={siteData.verticals}

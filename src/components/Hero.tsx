@@ -13,6 +13,10 @@ const HERO_VIDEO_URL =
 type HeroProps = {
   brandLogoPath: string | null
   navItems: NavLinkItem[]
+  verticalCount: number
+  platformCount: number
+  annualProjectTarget: number
+  roadmapHref: string
 }
 
 const subscribeReducedMotion = (cb: () => void) => {
@@ -26,7 +30,14 @@ const getReducedMotionSnapshot = () =>
 
 const getReducedMotionServerSnapshot = () => false
 
-export function Hero({ brandLogoPath, navItems }: HeroProps) {
+export function Hero({
+  brandLogoPath,
+  navItems,
+  verticalCount,
+  platformCount,
+  annualProjectTarget,
+  roadmapHref,
+}: HeroProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -93,6 +104,7 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
   }, [menuOpen])
 
   const delays = ['0.16s', '0.28s', '0.40s', '0.52s']
+  const paddedTarget = String(annualProjectTarget).padStart(3, '0')
 
   return (
     <section
@@ -179,7 +191,7 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
             className="hero-btn btn-solid header-cta appear appear--scale"
             style={{ ['--d' as string]: '0.34s' }}
           >
-            Start for Free
+            Send enquiry
           </Link>
 
           <button
@@ -213,7 +225,7 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
               >
                 <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z" />
               </svg>
-              <span>Operational AI Infrastructure</span>
+              <span>Gaming, software, AI and enterprise</span>
             </div>
 
             <h1 className="hero-h1">
@@ -221,13 +233,13 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
                 className="headline-line appear appear--mask"
                 style={{ ['--d' as string]: '0.42s' }}
               >
-                Train <em>AI agents</em> on your
+                Games, <em>business software</em>
               </span>
               <span
                 className="headline-line appear appear--mask"
                 style={{ ['--d' as string]: '0.62s' }}
               >
-                workflows in minutes.
+                and AI systems.
               </span>
             </h1>
 
@@ -235,8 +247,9 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
               className="lede appear appear--soft appear--lede"
               style={{ ['--d' as string]: '0.82s' }}
             >
-              Deploy adaptive AI agents that learn, execute, and scale operational tasks across your
-              business.
+              OGS Softwares builds games, business software, AI systems, and enterprise projects,
+              starting with an annual target of {annualProjectTarget} gaming projects from OG-001 to
+              OG-{paddedTarget}.
             </p>
 
             <div className="hero-actions">
@@ -245,20 +258,20 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
                 className="hero-btn btn-solid appear appear--btn"
                 style={{ ['--d' as string]: '0.96s' }}
               >
-                Start for Free
+                Send enquiry
               </Link>
               <Link
-                href="/projects"
+                href={roadmapHref}
                 className="hero-btn btn-ghost appear appear--side"
                 style={{ ['--d' as string]: '1.10s' }}
               >
-                See it in action
+                View roadmap
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="stats" role="region" aria-label="Operational metrics">
+        <div className="stats" role="region" aria-label="Company scope from CMS">
           <div className="stat appear appear--stat" style={{ ['--d' as string]: '1.12s' }}>
             <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
               <defs>
@@ -275,14 +288,14 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
               <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#ogs-pill-b)" />
               <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#4a4a4a" />
             </svg>
-            <span>4.2M+ workflows automated</span>
+            <span>{verticalCount} operating verticals</span>
           </div>
 
           <div className="stat appear appear--stat" style={{ ['--d' as string]: '1.28s' }}>
             <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#ffffff" />
               <path
-                d="M12 7.1v7.4M8.15 12.35L12 16.2l3.85-3.85"
+                d="M8.5 12h7M13 8.5L16.5 12 13 15.5"
                 fill="none"
                 stroke="#111111"
                 strokeWidth="1.85"
@@ -290,37 +303,19 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
                 strokeLinejoin="round"
               />
             </svg>
-            <span>92% reduction in manual operations</span>
+            <span>
+              {annualProjectTarget} gaming project target (OG-001 to OG-{paddedTarget})
+            </span>
           </div>
 
           <div className="stat appear appear--stat" style={{ ['--d' as string]: '1.44s' }}>
-            <svg className="stat-icon-wide" viewBox="0 0 40 22" aria-hidden="true">
-              <circle cx="10.2" cy="11" r="9.2" fill="#2b2b2b" />
-              <ellipse cx="10.2" cy="12.1" rx="4.15" ry="3.7" fill="#f4f4f4" />
-              <polygon points="7,9.2 8.2,6.4 9.8,8.8" fill="#f4f4f4" />
-              <polygon points="13.4,9.2 12.2,6.4 10.6,8.8" fill="#f4f4f4" />
-              <circle cx="8.9" cy="11.7" r="0.7" fill="#1a1a1a" />
-              <circle cx="11.5" cy="11.7" r="0.7" fill="#1a1a1a" />
-
-              <circle cx="20.2" cy="11" r="9.2" fill="#ffffff" />
-              <circle cx="18.3" cy="10.1" r="1.7" fill="#111111" />
-              <circle cx="22.1" cy="10.1" r="1.7" fill="#111111" />
-              <ellipse cx="20.2" cy="12.4" rx="1.1" ry="0.7" fill="#111111" />
-              <path d="M18.4 14.1q1.8 1.4 3.6 0" fill="none" stroke="#111111" strokeWidth="1.2" strokeLinecap="round" />
-
-              <circle cx="30.2" cy="11" r="9.2" fill="#f26b1d" />
-              <text
-                x="30.2"
-                y="15.1"
-                fontSize="12.5"
-                fontWeight="700"
-                textAnchor="middle"
-                fill="#ffffff"
-              >
-                e
-              </text>
+            <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="#ffffff" fillOpacity="0.9" />
+              <rect x="13" y="3" width="8" height="8" rx="2" fill="#ffffff" fillOpacity="0.45" />
+              <rect x="3" y="13" width="8" height="8" rx="2" fill="#ffffff" fillOpacity="0.45" />
+              <rect x="13" y="13" width="8" height="8" rx="2" fill="#ffffff" fillOpacity="0.9" />
             </svg>
-            <span>180+ operational teams onboarded</span>
+            <span>{platformCount} target gaming platforms</span>
           </div>
         </div>
       </div>
