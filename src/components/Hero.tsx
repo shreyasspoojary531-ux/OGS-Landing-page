@@ -94,7 +94,7 @@ export function Hero({
 
             <div className="hero-nav-right">
               <Link href="/partnerships" className="hero-nav-cta">
-                Send enquiry
+                <span>Send enquiry</span>
               </Link>
               <button
                 type="button"
