@@ -46,8 +46,21 @@ export default async function HomePage() {
           navItems={siteData.navItems}
           verticalCount={siteData.verticals.length}
           platformCount={siteData.platforms.length}
+          publishedProjectCount={siteData.projects.length}
           annualProjectTarget={annualProjectTarget}
           roadmapHref={roadmapHref}
+          verticals={siteData.verticals.map((v) => ({
+            slug: v.slug,
+            name: v.entry.name,
+            status: v.entry.status,
+            hasRoadmap: Boolean(v.entry.hasRoadmap),
+          }))}
+          platforms={siteData.platforms.map((p) => ({
+            slug: p.slug,
+            name: p.entry.name,
+            group: p.entry.group,
+            status: p.entry.status,
+          }))}
         />
         <HomepageSections
           copy={copy}

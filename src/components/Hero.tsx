@@ -2,51 +2,75 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import React, { useEffect, useState, useSyncExternalStore } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import type { NavLinkItem } from '@/lib/site-data'
 import './hero.css'
 
-const HERO_VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4'
+type HeroVerticalItem = {
+  slug: string
+  name: string
+  status: string
+  hasRoadmap: boolean
+}
+
+type HeroPlatformItem = {
+  slug: string
+  name: string
+  group: string
+  status: string
+}
 
 type HeroProps = {
   brandLogoPath: string | null
   navItems: NavLinkItem[]
   verticalCount: number
   platformCount: number
+  publishedProjectCount: number
   annualProjectTarget: number
   roadmapHref: string
+  verticals: HeroVerticalItem[]
+  platforms: HeroPlatformItem[]
 }
 
-const subscribeReducedMotion = (cb: () => void) => {
-  const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-  mq.addEventListener('change', cb)
-  return () => mq.removeEventListener('change', cb)
+const SHORT_VERTICAL_NAMES: Record<string, string> = {
+  gaming: 'Gaming',
+  software: 'Software',
+  ai: 'AI & Tech',
+  enterprise: 'Enterprise',
 }
 
-const getReducedMotionSnapshot = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const VERTICAL_SCOPE_TAGS: Record<string, string> = {
+  gaming: 'Playables',
+  software: 'B2B SaaS',
+  ai: 'AI Systems',
+  enterprise: 'B2B & Gov',
+}
 
-const getReducedMotionServerSnapshot = () => false
+const VERTICAL_CODES: Record<string, string> = {
+  gaming: 'OG-001',
+  software: 'SW-01',
+  ai: 'AI-01',
+  enterprise: 'ENT-01',
+}
 
 export function Hero({
   brandLogoPath,
   navItems,
   verticalCount,
   platformCount,
+  publishedProjectCount,
   annualProjectTarget,
   roadmapHref,
+  verticals,
+  platforms,
 }: HeroProps) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot,
-  )
+  const [activeTab, setActiveTab] = useState<'overview' | 'verticals' | 'platforms'>('overview')
+  const [searchQuery, setSearchQuery] = useState('')
 
   useEffect(() => {
-    const mqDesktop = window.matchMedia('(min-width: 901px)')
+    const mqDesktop = window.matchMedia('(min-width: 768px)')
     const onResizeDesktop = (e: MediaQueryListEvent) => {
       if (e.matches) setMenuOpen(false)
     }
@@ -57,265 +81,526 @@ export function Hero({
     }
     window.addEventListener('keydown', onKeyDown)
 
-    const appearEls = Array.from(document.querySelectorAll('.hero-root .appear'))
-    const handlers: Array<{ el: Element; fn: () => void }> = []
-    for (const el of appearEls) {
-      const fn = () => el.classList.add('is-in')
-      el.addEventListener('animationend', fn, { once: true })
-      handlers.push({ el, fn })
-    }
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        for (const el of appearEls) {
-          const anims = el.getAnimations?.() || []
-          const active = anims.some(
-            (a) => a.playState === 'running' || a.playState === 'finished',
-          )
-          if (!active) {
-            el.classList.add('is-in')
-          }
-        }
-        const photo = document.querySelector('.hero-photo')
-        if (photo) {
-          const anims = photo.getAnimations?.() || []
-          const active = anims.some(
-            (a) => a.playState === 'running' || a.playState === 'finished',
-          )
-          if (!active) photo.classList.add('is-in')
-        }
-      })
-    })
-
     return () => {
       mqDesktop.removeEventListener('change', onResizeDesktop)
       window.removeEventListener('keydown', onKeyDown)
-      for (const { el, fn } of handlers) {
-        el.removeEventListener('animationend', fn)
-      }
     }
   }, [])
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
-
-  const delays = ['0.16s', '0.28s', '0.40s', '0.52s']
   const paddedTarget = String(annualProjectTarget).padStart(3, '0')
+  const compactNavLinks = [
+    { label: 'Verticals', href: '/verticals' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'About', href: '/about' },
+  ]
+
+  const filteredVerticals = verticals.filter((v) => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return true
+    const shortName = (SHORT_VERTICAL_NAMES[v.slug] ?? v.name).toLowerCase()
+    return shortName.includes(q) || v.name.toLowerCase().includes(q) || v.status.toLowerCase().includes(q)
+  })
+
+  const filteredPlatforms = platforms.filter((p) => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return true
+    return p.name.toLowerCase().includes(q) || p.group.toLowerCase().includes(q)
+  })
 
   return (
-    <section
-      className={`hero-root ${menuOpen ? 'menu-open' : ''}`}
-      style={{ background: '#000000', color: '#ffffff' }}
-      aria-label="Hero"
-    >
-      <div className="grain" aria-hidden="true" />
-      <div className="hero-photo" aria-hidden="true">
-        {!reducedMotion && (
-          <video
-            className="hero-video"
-            src={HERO_VIDEO_URL}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
-        )}
-      </div>
+    <section className="hero-root" aria-label="Hero">
+      <div className="hero-grid-bg" aria-hidden="true" />
+      <div className="hero-radial-wash" aria-hidden="true" />
+      <div className="hero-bottom-fade" aria-hidden="true" />
 
-      <div className="page">
-        <div
-          className="menu-backdrop"
-          aria-hidden="true"
-          onClick={() => setMenuOpen(false)}
-        />
+      <div className="hero-shell">
+        <header className="hero-header-wrap">
+          <div className="hero-nav-pill">
+            <Link href="/" className="hero-brand" aria-label="OGS Softwares">
+              <span className="hero-brand-badge" aria-hidden="true">
+                {brandLogoPath ? (
+                  <Image
+                    src={brandLogoPath}
+                    alt="OGS Softwares"
+                    width={18}
+                    height={18}
+                    className="hero-brand-img"
+                    priority
+                  />
+                ) : (
+                  <svg className="hero-brand-svg" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 4.2L19.4 18.4H15.3L12 11.9L8.7 18.4H4.6L12 4.2Z"
+                      fill="currentColor"
+                    />
+                    <circle cx="12" cy="17.2" r="1.65" fill="currentColor" />
+                  </svg>
+                )}
+              </span>
+              <span className="hero-brand-text">OGS</span>
+            </Link>
 
-        <header className="hero-header">
-          <Link
-            href="/"
-            className="hero-logo appear appear--scale"
-            style={{ ['--d' as string]: '0.08s' }}
-            aria-label="OGS Softwares"
-          >
-            {brandLogoPath ? (
-              <Image
-                src={brandLogoPath}
-                alt="OGS Softwares"
-                width={22}
-                height={22}
-                className="hero-logo-mark"
-                priority
-              />
-            ) : (
-              <svg
-                className="hero-logo-mark"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
+            <nav className="hero-nav-links" aria-label="Primary">
+              {compactNavLinks.map((item) => (
+                <Link key={item.href} href={item.href} className="hero-nav-link">
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <div className="hero-nav-right">
+              <Link href="/partnerships" className="hero-nav-cta">
+                Send enquiry
+              </Link>
+              <button
+                type="button"
+                className="hero-burger"
+                aria-controls="hero-mobile-drawer"
+                aria-expanded={menuOpen}
+                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                onClick={() => setMenuOpen((prev) => !prev)}
               >
-                <g transform="rotate(-30 12 12)">
-                  <circle cx="7.3" cy="3.2" r="1.45" />
-                  <rect x="5.5" y="4.7" width="3.6" height="14.6" rx="1.8" />
-                  <rect x="14.9" y="4.7" width="3.6" height="14.6" rx="1.8" />
-                  <circle cx="16.7" cy="20.8" r="1.45" />
-                </g>
-              </svg>
-            )}
-            <span>
-              OGS <span className="logo-suffix">Softwares</span>
-            </span>
-          </Link>
+                <span className="hero-burger-bar" />
+                <span className="hero-burger-bar" />
+              </button>
+            </div>
+          </div>
 
-          <nav id="site-nav" className="hero-nav" aria-label="Primary">
-            {navItems.map((item, idx) => (
+          {menuOpen && (
+            <nav
+              id="hero-mobile-drawer"
+              className="hero-mobile-drawer"
+              aria-label="Mobile navigation"
+            >
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="hero-mobile-link"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
               <Link
-                key={item.href}
-                href={item.href}
-                target={item.openInNewTab ? '_blank' : undefined}
-                rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                className={`nav-link appear ${idx % 2 === 0 ? 'appear--scale' : 'appear--soft'}`}
-                style={{ ['--d' as string]: delays[idx % delays.length] }}
+                href="/projects"
+                className="hero-mobile-link"
                 onClick={() => setMenuOpen(false)}
               >
-                {item.label}
+                Projects
               </Link>
-            ))}
-          </nav>
-
-          <Link
-            href="/partnerships"
-            className="hero-btn btn-solid header-cta appear appear--scale"
-            style={{ ['--d' as string]: '0.34s' }}
-          >
-            Send enquiry
-          </Link>
-
-          <button
-            type="button"
-            className="burger appear appear--scale"
-            style={{ ['--d' as string]: '0.34s' }}
-            aria-controls="site-nav"
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <span className="burger-lines" aria-hidden="true">
-              <span className="burger-line" />
-              <span className="burger-line" />
-              <span className="burger-line" />
-            </span>
-          </button>
-        </header>
-
-        <div className="hero-main" id="top">
-          <div className="hero-copy">
-            <div
-              className="badge appear appear--pop"
-              style={{ ['--d' as string]: '0.22s' }}
-            >
-              <svg
-                className="badge-star"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z" />
-              </svg>
-              <span>Gaming, software, AI and enterprise</span>
-            </div>
-
-            <h1 className="hero-h1">
-              <span
-                className="headline-line appear appear--mask"
-                style={{ ['--d' as string]: '0.42s' }}
-              >
-                Games, <em>business software</em>
-              </span>
-              <span
-                className="headline-line appear appear--mask"
-                style={{ ['--d' as string]: '0.62s' }}
-              >
-                and AI systems.
-              </span>
-            </h1>
-
-            <p
-              className="lede appear appear--soft appear--lede"
-              style={{ ['--d' as string]: '0.82s' }}
-            >
-              OGS Softwares builds games, business software, AI systems, and enterprise projects,
-              starting with an annual target of {annualProjectTarget} gaming projects from OG-001 to
-              OG-{paddedTarget}.
-            </p>
-
-            <div className="hero-actions">
               <Link
                 href="/partnerships"
-                className="hero-btn btn-solid appear appear--btn"
-                style={{ ['--d' as string]: '0.96s' }}
+                className="hero-mobile-cta"
+                onClick={() => setMenuOpen(false)}
               >
                 Send enquiry
               </Link>
-              <Link
-                href={roadmapHref}
-                className="hero-btn btn-ghost appear appear--side"
-                style={{ ['--d' as string]: '1.10s' }}
-              >
-                View roadmap
-              </Link>
-            </div>
+            </nav>
+          )}
+        </header>
+
+        <div className="hero-center" id="top">
+          <div className="hero-badge">
+            <span className="hero-badge-pill">
+              <span className="hero-badge-dot" aria-hidden="true" />
+              <span>Live target</span>
+            </span>
+            <span className="hero-badge-text">Games, software, AI and enterprise.</span>
           </div>
+
+          <h1 className="hero-title">
+            <span>Games. Software,</span>
+            <span>AI &amp; Enterprise.</span>
+          </h1>
+
+          <p className="hero-subtitle">
+            OGS Softwares builds games, business software, and AI systems — starting with{' '}
+            {annualProjectTarget} gaming projects from OG-001 to OG-{paddedTarget}.
+          </p>
+
+          <div className="hero-actions">
+            <Link href="/partnerships" className="hero-btn-primary">
+              <span>Send enquiry</span>
+              <svg
+                className="hero-btn-arrow"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+            <Link href={roadmapHref} className="hero-btn-secondary">
+              View roadmap
+            </Link>
+          </div>
+
+          <p className="hero-trust">
+            {verticalCount} operating verticals and {platformCount} target gaming platforms.
+          </p>
         </div>
 
-        <div className="stats" role="region" aria-label="Company scope from CMS">
-          <div className="stat appear appear--stat" style={{ ['--d' as string]: '1.12s' }}>
-            <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <defs>
-                <linearGradient id="ogs-pill-a" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.38" />
-                  <stop offset="100%" stopColor="#3a3a3a" stopOpacity="0.62" />
-                </linearGradient>
-                <linearGradient id="ogs-pill-b" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#3a3a3a" stopOpacity="0.38" />
-                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0.62" />
-                </linearGradient>
-              </defs>
-              <rect x="3.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#ogs-pill-a)" />
-              <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#ogs-pill-b)" />
-              <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#4a4a4a" />
-            </svg>
-            <span>{verticalCount} operating verticals</span>
-          </div>
+        <div className="hero-showcase-wrap" aria-label="OGS Softwares overview preview">
+          <div className="hero-showcase-bezel">
+            <div className="hero-showcase-window">
+              <aside className="dash-sidebar" aria-label="Preview navigation">
+                <div className="dash-workspace">
+                  <span className="dash-workspace-left">
+                    <span className="dash-workspace-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M12 4.2L19.4 18.4H15.3L12 11.9L8.7 18.4H4.6L12 4.2Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </span>
+                    <span className="dash-workspace-name">OGS</span>
+                  </span>
+                  <svg className="dash-chev" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M5.5 6.5L8 4L10.5 6.5M5.5 9.5L8 12L10.5 9.5"
+                      stroke="currentColor"
+                      strokeWidth="1.3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
 
-          <div className="stat appear appear--stat" style={{ ['--d' as string]: '1.28s' }}>
-            <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#ffffff" />
-              <path
-                d="M8.5 12h7M13 8.5L16.5 12 13 15.5"
-                fill="none"
-                stroke="#111111"
-                strokeWidth="1.85"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span>
-              {annualProjectTarget} gaming project target (OG-001 to OG-{paddedTarget})
-            </span>
-          </div>
+                <div className="dash-nav-group">
+                  <button
+                    type="button"
+                    className="dash-nav-item"
+                    onClick={() => setActiveTab('overview')}
+                  >
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.3" />
+                      <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                    </svg>
+                    <span>Search</span>
+                    <span className="dash-key">/</span>
+                  </button>
+                  <Link href="/verticals/gaming/roadmap" className="dash-nav-item">
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="1.3" />
+                      <path d="M5.5 6H10.5M5.5 9.5H8.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                    </svg>
+                    <span>Roadmap</span>
+                  </Link>
+                  <Link href="/projects" className="dash-nav-item">
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M5.5 4.2L11.8 8L5.5 11.8V4.2Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+                    </svg>
+                    <span>Projects</span>
+                  </Link>
+                </div>
 
-          <div className="stat appear appear--stat" style={{ ['--d' as string]: '1.44s' }}>
-            <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="8" height="8" rx="2" fill="#ffffff" fillOpacity="0.9" />
-              <rect x="13" y="3" width="8" height="8" rx="2" fill="#ffffff" fillOpacity="0.45" />
-              <rect x="3" y="13" width="8" height="8" rx="2" fill="#ffffff" fillOpacity="0.45" />
-              <rect x="13" y="13" width="8" height="8" rx="2" fill="#ffffff" fillOpacity="0.9" />
-            </svg>
-            <span>{platformCount} target gaming platforms</span>
+                <div className="dash-divider" />
+
+                <div className="dash-nav-group">
+                  <button
+                    type="button"
+                    className={`dash-nav-item ${activeTab === 'overview' ? 'is-active' : ''}`}
+                    onClick={() => setActiveTab('overview')}
+                  >
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                      <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                      <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                      <rect x="9" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                    </svg>
+                    <span>Dashboard</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`dash-nav-item ${activeTab === 'verticals' ? 'is-active' : ''}`}
+                    onClick={() => setActiveTab('verticals')}
+                  >
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 12V8.5M8 12V4.5M13 12V6.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                    </svg>
+                    <span>Verticals</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`dash-nav-item ${activeTab === 'platforms' ? 'is-active' : ''}`}
+                    onClick={() => setActiveTab('platforms')}
+                  >
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="8" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.3" />
+                      <path d="M3.5 13C4.2 10.8 6 9.8 8 9.8C10 9.8 11.8 10.8 12.5 13" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                    </svg>
+                    <span>Platforms</span>
+                  </button>
+                  <Link href="/about" className="dash-nav-item">
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="4.5" cy="5" r="1.5" stroke="currentColor" strokeWidth="1.3" />
+                      <circle cx="11.5" cy="11" r="1.5" stroke="currentColor" strokeWidth="1.3" />
+                      <path d="M6 5H9C10.4 5 11.5 6.1 11.5 7.5V9.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                    </svg>
+                    <span>About</span>
+                  </Link>
+                  <Link href="/leadership" className="dash-nav-item">
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 2.5L13 5.2L8 8L3 5.2L8 2.5Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+                      <path d="M3 8.5L8 11.2L13 8.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span>Leadership</span>
+                  </Link>
+                  <Link href="/partnerships" className="dash-nav-item">
+                    <svg className="dash-nav-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="3.5" width="11" height="9" rx="1.8" stroke="currentColor" strokeWidth="1.3" />
+                      <path d="M6 7.2H10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                    </svg>
+                    <span>Partnerships</span>
+                  </Link>
+                </div>
+
+                <Link href={roadmapHref} className="dash-sidebar-foot">
+                  <span className="dash-foot-badge" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none">
+                      <rect x="2" y="2" width="10" height="10" rx="2.5" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span className="dash-foot-label">Gaming OG-001</span>
+                  <svg className="dash-foot-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M4.5 3.5L7.5 6L4.5 8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              </aside>
+
+              <div className="dash-main">
+                <div className="dash-topbar">
+                  <div className="dash-breadcrumb">
+                    <svg className="dash-top-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                      <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                      <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                      <rect x="9" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
+                    </svg>
+                    <span>Dashboard</span>
+                  </div>
+                  <span className="dash-updated">Synced from CMS</span>
+                </div>
+
+                <div className="dash-heading-row">
+                  <span className="dash-greeting">OGS Overview</span>
+                  <div className="dash-heading-actions">
+                    <Link href={roadmapHref} className="dash-btn-outline">
+                      <svg className="dash-btn-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M8 10.5V3.5M5.5 6L8 3.5L10.5 6M3.5 12.5H12.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span>Roadmap</span>
+                    </Link>
+                    <Link href="/partnerships" className="dash-btn-solid">
+                      <span>+ Send enquiry</span>
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="dash-kpi-grid">
+                  <div className="dash-kpi-card">
+                    <div className="dash-kpi-meta">
+                      <span className="dash-kpi-label">Verticals</span>
+                      <span className="dash-kpi-value">{verticalCount}</span>
+                    </div>
+                    <span className="dash-kpi-chip" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M4.5 5.5H11.5M4.5 8H11.5M4.5 10.5H8.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div className="dash-kpi-card">
+                    <div className="dash-kpi-meta">
+                      <span className="dash-kpi-label">Annual target</span>
+                      <span className="dash-kpi-value">{annualProjectTarget}</span>
+                    </div>
+                    <span className="dash-kpi-chip" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M4.5 8.5L7 11L11.5 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div className="dash-kpi-card">
+                    <div className="dash-kpi-meta">
+                      <span className="dash-kpi-label">Platforms</span>
+                      <span className="dash-kpi-value">{platformCount}</span>
+                    </div>
+                    <span className="dash-kpi-chip" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <rect x="3.5" y="4.5" width="9" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
+                        <path d="M6 11.5H10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div className="dash-kpi-card">
+                    <div className="dash-kpi-meta">
+                      <span className="dash-kpi-label">Published</span>
+                      <span className="dash-kpi-value">{publishedProjectCount}</span>
+                    </div>
+                    <span className="dash-kpi-chip dash-kpi-chip--dot" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <rect x="4" y="3.5" width="8" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
+                        <path d="M6.2 6.5H9.8M6.2 9H8.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                      </svg>
+                      <span className="dash-kpi-notif" />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="dash-panels">
+                  <div className="dash-panel">
+                    <div className="dash-panel-head">
+                      <div>
+                        <div className="dash-panel-title">Pipeline capacity</div>
+                        <div className="dash-panel-legend">
+                          <span className="dash-legend-item">
+                            <span className="dash-legend-line dash-legend-line--solid" />
+                            <span>Target</span>
+                          </span>
+                          <span className="dash-legend-item">
+                            <span className="dash-legend-line dash-legend-line--dashed" />
+                            <span>Slots</span>
+                          </span>
+                        </div>
+                      </div>
+                      <span className="dash-range-pill">
+                        <svg className="dash-range-ico" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                          <rect x="2" y="2.8" width="10" height="9" rx="1.6" stroke="currentColor" strokeWidth="1.2" />
+                          <path d="M4.5 1.8V3.6M9.5 1.8V3.6M2 5.6H12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                        </svg>
+                        <span>OG-001 – {paddedTarget}</span>
+                      </span>
+                    </div>
+
+                    <div className="dash-chart-wrap" aria-hidden="true">
+                      <svg viewBox="0 0 240 122" className="dash-chart-svg">
+                        <text x="2" y="14" className="dash-axis-label">50</text>
+                        <line x1="22" y1="11" x2="236" y2="11" stroke="#EAECEF" strokeWidth="1" />
+
+                        <text x="2" y="48" className="dash-axis-label">30</text>
+                        <line x1="22" y1="45" x2="236" y2="45" stroke="#EAECEF" strokeWidth="1" />
+
+                        <text x="2" y="82" className="dash-axis-label">15</text>
+                        <line x1="22" y1="79" x2="236" y2="79" stroke="#EAECEF" strokeWidth="1" />
+
+                        <text x="6" y="114" className="dash-axis-label">0</text>
+                        <line x1="22" y1="111" x2="236" y2="111" stroke="#EAECEF" strokeWidth="1" />
+
+                        <path
+                          d="M24 88 C46 88, 54 88, 68 68 C82 48, 108 48, 122 48 C136 48, 142 78, 156 78 C170 78, 178 42, 198 42 C214 42, 222 60, 234 60"
+                          fill="none"
+                          stroke="#D4D4D8"
+                          strokeWidth="1.35"
+                        />
+                        <path
+                          d="M24 96 C46 96, 54 52, 70 52 C86 52, 104 82, 122 82 C140 82, 146 32, 168 32 C190 32, 196 68, 214 68 C224 68, 228 56, 234 56"
+                          fill="none"
+                          stroke="#27272A"
+                          strokeWidth="1.5"
+                          strokeDasharray="3.2 2.6"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div className="dash-panel">
+                    <div className="dash-panel-head">
+                      <div className="dash-panel-title">
+                        {activeTab === 'platforms' ? 'Gaming platforms' : 'Operating verticals'}
+                      </div>
+                      <label className="dash-search-box">
+                        <svg className="dash-search-ico" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                          <circle cx="6.2" cy="6.2" r="3.8" stroke="currentColor" strokeWidth="1.2" />
+                          <path d="M9.2 9.2L11.8 11.8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                        </svg>
+                        <input
+                          type="text"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder="Search"
+                          aria-label="Filter preview rows"
+                          className="dash-search-input"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="dash-table">
+                      <div className="dash-table-head">
+                        <span>{activeTab === 'platforms' ? 'Platform' : 'Vertical'}</span>
+                        <span>{activeTab === 'platforms' ? 'Group' : 'Focus'}</span>
+                        <span>Status</span>
+                        <span className="text-right">Ref</span>
+                      </div>
+
+                      {activeTab === 'platforms'
+                        ? filteredPlatforms.slice(0, 4).map((p, idx) => (
+                            <div key={p.slug} className="dash-table-row">
+                              <span className="dash-cell-primary">
+                                <span className="dash-row-ico" aria-hidden="true">
+                                  <svg viewBox="0 0 12 12" fill="none">
+                                    <rect x="2" y="2" width="8" height="8" rx="2" stroke="currentColor" strokeWidth="1.1" />
+                                  </svg>
+                                </span>
+                                <span className="dash-truncate">{p.name}</span>
+                              </span>
+                              <span className="dash-cell-muted">{p.group}</span>
+                              <span>
+                                <span className="dash-status-pill">
+                                  {p.status === 'active' ? 'Active' : 'Pipeline'}
+                                </span>
+                              </span>
+                              <span className="dash-cell-time">0{idx + 1}</span>
+                            </div>
+                          ))
+                        : filteredVerticals.slice(0, 4).map((v) => {
+                            const isPriority = v.status === 'priority'
+                            const shortName = SHORT_VERTICAL_NAMES[v.slug] ?? v.name
+                            const scope = VERTICAL_SCOPE_TAGS[v.slug] ?? 'CMS'
+                            const refCode = VERTICAL_CODES[v.slug] ?? v.slug.slice(0, 4).toUpperCase()
+                            return (
+                              <Link
+                                key={v.slug}
+                                href={`/verticals/${v.slug}`}
+                                className="dash-table-row"
+                              >
+                                <span className="dash-cell-primary">
+                                  <span className="dash-row-ico" aria-hidden="true">
+                                    <svg viewBox="0 0 12 12" fill="none">
+                                      <rect x="2" y="2" width="8" height="8" rx="2" stroke="currentColor" strokeWidth="1.1" />
+                                      <path d="M4 5H8M4 7H6.5" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+                                    </svg>
+                                  </span>
+                                  <span className="dash-truncate">{shortName}</span>
+                                </span>
+                                <span className="dash-cell-muted dash-truncate">{scope}</span>
+                                <span>
+                                  <span
+                                    className={`dash-status-pill ${isPriority ? 'dash-status-pill--priority' : ''}`}
+                                  >
+                                    {isPriority && <span className="dash-status-dot" aria-hidden="true" />}
+                                    <span>{isPriority ? 'Priority' : 'Active'}</span>
+                                  </span>
+                                </span>
+                                <span className="dash-cell-time">{refCode}</span>
+                              </Link>
+                            )
+                          })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
