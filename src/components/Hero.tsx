@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useSyncExternalStore } from 'react'
 
 import type { NavLinkItem } from '@/lib/site-data'
 import './hero.css'
@@ -15,16 +15,26 @@ type HeroProps = {
   navItems: NavLinkItem[]
 }
 
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+  mq.addEventListener('change', cb)
+  return () => mq.removeEventListener('change', cb)
+}
+
+const getReducedMotionSnapshot = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const getReducedMotionServerSnapshot = () => false
+
 export function Hero({ brandLogoPath, navItems }: HeroProps) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(false)
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  )
 
   useEffect(() => {
-    const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReducedMotion(mqMotion.matches)
-    const onMotionChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches)
-    mqMotion.addEventListener('change', onMotionChange)
-
     const mqDesktop = window.matchMedia('(min-width: 901px)')
     const onResizeDesktop = (e: MediaQueryListEvent) => {
       if (e.matches) setMenuOpen(false)
@@ -67,7 +77,6 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
     })
 
     return () => {
-      mqMotion.removeEventListener('change', onMotionChange)
       mqDesktop.removeEventListener('change', onResizeDesktop)
       window.removeEventListener('keydown', onKeyDown)
       for (const { el, fn } of handlers) {
