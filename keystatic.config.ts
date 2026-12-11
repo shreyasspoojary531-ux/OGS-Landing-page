@@ -492,6 +492,11 @@ export default config({
           label: 'Annual Target Year',
           validation: { min: 2020, max: 2100 },
         }),
+        showUnassignedRoadmapSlots: fields.checkbox({
+          label: 'Show unassigned roadmap slots (OG-001..OG-050)',
+          description: 'When enabled, unassigned codes show as quiet reserved slots; when disabled, they are hidden.',
+          defaultValue: true,
+        }),
         defaultSeo: fields.object(
           {
             title: fields.text({ label: 'Default SEO Title' }),

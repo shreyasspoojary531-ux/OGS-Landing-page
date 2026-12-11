@@ -13,6 +13,10 @@ const envSchema = z
     KEYSTATIC_GITHUB_CLIENT_ID: z.string().optional(),
     KEYSTATIC_GITHUB_CLIENT_SECRET: z.string().optional(),
     KEYSTATIC_SECRET: z.string().optional(),
+    RESEND_API_KEY: z.string().optional(),
+    ENQUIRY_FROM_EMAIL: z.string().optional(),
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().optional(),
+    TURNSTILE_SECRET_KEY: z.string().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.NEXT_PUBLIC_KEYSTATIC_STORAGE_KIND === 'github') {
@@ -73,6 +77,10 @@ export function validateEnv(): Env {
     KEYSTATIC_GITHUB_CLIENT_ID: process.env.KEYSTATIC_GITHUB_CLIENT_ID,
     KEYSTATIC_GITHUB_CLIENT_SECRET: process.env.KEYSTATIC_GITHUB_CLIENT_SECRET,
     KEYSTATIC_SECRET: process.env.KEYSTATIC_SECRET,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    ENQUIRY_FROM_EMAIL: process.env.ENQUIRY_FROM_EMAIL,
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
   })
 
   if (!parsed.success) {

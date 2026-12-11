@@ -1,0 +1,242 @@
+'use client'
+
+import Link from 'next/link'
+import Script from 'next/script'
+import React, { useRef, useState } from 'react'
+
+import { Button } from '@/components/ui/Button'
+import {
+  SelectField,
+  TextAreaField,
+  TextField,
+} from '@/components/ui/FormFields'
+
+export type EnquiryType =
+  | 'general'
+  | 'partnership'
+  | 'enterprise-government'
+  | 'careers'
+  | 'press'
+
+type EnquiryFormProps = {
+  defaultType?: EnquiryType
+  turnstileSiteKey?: string
+}
+
+type FieldErrors = Partial<
+  Record<'type' | 'name' | 'organisation' | 'email' | 'phone' | 'message' | 'consent' | 'form', string>
+>
+
+export function EnquiryForm({
+  defaultType = 'general',
+  turnstileSiteKey,
+}: EnquiryFormProps) {
+  const formRef = useRef<HTMLFormElement>(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [errors, setErrors] = useState<FieldErrors>({})
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setSubmitting(true)
+    setSuccessMessage(null)
+    setErrors({})
+
+    const formData = new FormData(e.currentTarget)
+    const payload = {
+      type: String(formData.get('type') || defaultType),
+      name: String(formData.get('name') || ''),
+      organisation: String(formData.get('organisation') || ''),
+      email: String(formData.get('email') || ''),
+      phone: String(formData.get('phone') || ''),
+      message: String(formData.get('message') || ''),
+      consent: formData.get('consent') === 'on',
+      companyWebsite: String(formData.get('companyWebsite') || ''),
+      turnstileToken: String(formData.get('cf-turnstile-response') || ''),
+    }
+
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+
+      const data = (await response.json()) as {
+        ok?: boolean
+        message?: string
+        fieldErrors?: FieldErrors
+      }
+
+      if (!response.ok || !data.ok) {
+        setErrors({
+          ...(data.fieldErrors || {}),
+          form: data.message || 'Unable to send enquiry. Check the highlighted fields and try again.',
+        })
+        return
+      }
+
+      setSuccessMessage(
+        data.message || 'Your enquiry has been sent to OGS Softwares.',
+      )
+      formRef.current?.reset()
+    } catch {
+      setErrors({
+        form: 'Network error while sending your enquiry. Check your connection and try again.',
+      })
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      noValidate
+      className="max-w-xl space-y-5"
+    >
+      {turnstileSiteKey && (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          strategy="lazyOnload"
+        />
+      )}
+
+      {/* Honeypot field hidden from assistive tech and sighted users */}
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="enquiry-company-website">Company website</label>
+        <input
+          id="enquiry-company-website"
+          name="companyWebsite"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
+      <SelectField
+        id="enquiry-type"
+        name="type"
+        label="Enquiry type"
+        required
+        defaultValue={defaultType}
+        error={errors.type}
+        options={[
+          { label: 'General', value: 'general' },
+          { label: 'Business partnership', value: 'partnership' },
+          { label: 'Enterprise or government project', value: 'enterprise-government' },
+          { label: 'Careers', value: 'careers' },
+          { label: 'Press', value: 'press' },
+        ]}
+      />
+
+      <TextField
+        id="enquiry-name"
+        name="name"
+        label="Full name"
+        required
+        autoComplete="name"
+        error={errors.name}
+      />
+
+      <TextField
+        id="enquiry-organisation"
+        name="organisation"
+        label="Organisation"
+        autoComplete="organization"
+        error={errors.organisation}
+      />
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <TextField
+          id="enquiry-email"
+          name="email"
+          type="email"
+          label="Email address"
+          required
+          autoComplete="email"
+          error={errors.email}
+        />
+
+        <TextField
+          id="enquiry-phone"
+          name="phone"
+          type="tel"
+          label="Phone number"
+          autoComplete="tel"
+          error={errors.phone}
+        />
+      </div>
+
+      <TextAreaField
+        id="enquiry-message"
+        name="message"
+        label="Message"
+        required
+        rows={5}
+        error={errors.message}
+      />
+
+      <div className="space-y-1">
+        <label
+          htmlFor="enquiry-consent"
+          className="flex items-start gap-2.5 text-sm text-[var(--color-ink)]"
+        >
+          <input
+            id="enquiry-consent"
+            name="consent"
+            type="checkbox"
+            required
+            aria-invalid={Boolean(errors.consent)}
+            aria-describedby={errors.consent ? 'enquiry-consent-error' : undefined}
+            className="mt-1 h-4 w-4 rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] accent-[var(--color-accent)]"
+          />
+          <span>
+            I agree to OGS Softwares using these details to respond to my enquiry in line with the{' '}
+            <Link
+              href="/legal/privacy-policy"
+              className="text-[var(--color-accent)] underline underline-offset-4"
+            >
+              privacy policy
+            </Link>
+            .
+          </span>
+        </label>
+        {errors.consent && (
+          <p id="enquiry-consent-error" role="alert" className="text-xs text-[#f3a6a6]">
+            {errors.consent}
+          </p>
+        )}
+      </div>
+
+      {turnstileSiteKey && (
+        <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" />
+      )}
+
+      {errors.form && (
+        <div
+          role="alert"
+          className="rounded-[4px] border border-[#7c3535] bg-[#2a1515] px-4 py-3 text-sm text-[#f3b6b6]"
+        >
+          {errors.form}
+        </div>
+      )}
+
+      {successMessage && (
+        <div
+          role="status"
+          className="rounded-[4px] border border-[var(--color-accent)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-ink)]"
+        >
+          {successMessage}
+        </div>
+      )}
+
+      <div>
+        <Button type="submit" variant="primary" disabled={submitting}>
+          {submitting ? 'Sending enquiry...' : 'Send enquiry'}
+        </Button>
+      </div>
+    </form>
+  )
+}
