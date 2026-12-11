@@ -24,9 +24,9 @@ export function StatusLabel({ status }: StatusLabelProps) {
     <span
       className="inline-flex items-center rounded-[4px] border px-2 py-1 text-xs font-medium"
       style={{
-        borderColor: isPriority ? 'var(--color-accent)' : 'var(--color-border)',
-        backgroundColor: isPriority ? 'rgba(186, 208, 255, 0.1)' : 'var(--color-surface)',
-        color: isPriority ? 'var(--color-accent)' : 'var(--color-ink-muted)',
+        borderColor: isPriority ? '#c7d2fe' : 'var(--color-border)',
+        backgroundColor: isPriority ? '#eef2ff' : 'var(--color-surface)',
+        color: isPriority ? '#3b55e6' : 'var(--color-ink-muted)',
       }}
     >
       {label}

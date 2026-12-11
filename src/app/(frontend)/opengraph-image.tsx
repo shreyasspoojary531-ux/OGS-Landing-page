@@ -17,20 +17,20 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#090A0C',
-          color: '#F5F6F8',
+          backgroundColor: '#FAFAFA',
+          color: '#18181B',
           padding: '72px',
           fontFamily: 'sans-serif',
         }}
       >
-        <div style={{ fontSize: 28, color: '#BAD0FF', letterSpacing: '-0.02em' }}>
+        <div style={{ fontSize: 28, color: '#3B55E6', letterSpacing: '-0.02em' }}>
           OGS Softwares
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ fontSize: 56, fontWeight: 600, letterSpacing: '-0.03em' }}>
             Gaming, Software, AI and Enterprise
           </div>
-          <div style={{ fontSize: 26, color: '#9A9CA2' }}>
+          <div style={{ fontSize: 26, color: '#52525B' }}>
             Diversified technology engineering and product delivery.
           </div>
         </div>

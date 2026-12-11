@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --color-canvas: #090a0c;
-  --color-surface: #121418;
-  --color-surface-hover: #181b21;
-  --color-ink: #f5f6f8;
-  --color-ink-muted: #9a9ca2;
-  --color-border: #262a32;
-  --color-accent: #bad0ff;
-  --color-accent-ink: #090a0c;
-  --color-status-priority: #bad0ff;
-  --color-status-active: #c8d3e0;
-  --color-status-planned: #8b909a;
-  --color-missing-bg: #261b12;
-  --color-missing-border: #8c5a2b;
-  --color-missing-ink: #f3c89b;
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f4f4f5;
+  --color-ink: #18181b;
+  --color-ink-muted: #52525b;
+  --color-border: #e4e4e7;
+  --color-accent: #18181b;
+  --color-accent-ink: #ffffff;
+  --color-status-priority: #3b55e6;
+  --color-status-active: #3f3f46;
+  --color-status-planned: #71717a;
+  --color-missing-bg: #fffbeb;
+  --color-missing-border: #f59e0b;
+  --color-missing-ink: #92400e;
 
   --radius-sm: 4px;
   --radius-md: 6px;
