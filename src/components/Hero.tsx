@@ -162,7 +162,8 @@ export function Hero({
 
             <p className="hero-subtitle">
               OGS Softwares builds games, business software, and AI systems — starting with{' '}
-              {annualProjectTarget} gaming projects from OG-001 to OG-{paddedTarget}.
+              {annualProjectTarget} gaming projects from <span className="whitespace-nowrap">OG-001</span> to{' '}
+              <span className="whitespace-nowrap">OG-{paddedTarget}</span>.
             </p>
 
             <div className="hero-actions">
