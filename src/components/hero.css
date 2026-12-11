@@ -118,11 +118,12 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(180deg, #ffffff 0%, #f3f3f5 100%);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
   box-shadow:
+    inset 0 1px 2px #ffffff,
+    inset 0 -1px 2px rgba(0, 0, 0, 0.04),
     0 2px 6px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 #ffffff;
+    0 0 0 1px rgba(0, 0, 0, 0.035);
   color: #18181b;
 }
 
@@ -184,32 +185,32 @@
   justify-content: center;
   height: 44px;
   padding: 0 22px;
+  border: 0;
   border-radius: 13px;
-  background: linear-gradient(180deg, #35353a 0%, #232327 55%, #1d1d20 100%);
-  border: 1px solid rgba(30, 30, 34, 0.85);
+  background: linear-gradient(180deg, #323236 0%, #232327 55%, #1c1c20 100%);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
-    inset 0 -1.5px 2px rgba(0, 0, 0, 0.45),
-    0 8px 20px -4px rgba(0, 0, 0, 0.28),
-    0 2px 6px rgba(0, 0, 0, 0.14);
+    inset 0 2px 3px rgba(255, 255, 255, 0.34),
+    inset 0 0 5px rgba(255, 255, 255, 0.16),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.38),
+    0 8px 18px -4px rgba(0, 0, 0, 0.26),
+    0 2px 6px rgba(0, 0, 0, 0.12);
   color: #ffffff;
   font-size: 14.5px;
   font-weight: 500;
   letter-spacing: -0.015em;
   white-space: nowrap;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 .hero-root .hero-nav-cta::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  inset: -0.5px;
+  border-radius: 13.5px;
   background: linear-gradient(180deg, #6272ff 0%, #4854ff 55%, #3d48f5 100%);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+    inset 0 2px 3px rgba(255, 255, 255, 0.42),
+    inset 0 0 6px rgba(255, 255, 255, 0.2);
   opacity: 0;
   transition: opacity 0.25s ease;
   pointer-events: none;
@@ -221,10 +222,9 @@
 }
 
 .hero-root .hero-nav-cta:hover {
-  border-color: #3c47eb;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.2),
+    inset 0 2px 3px rgba(255, 255, 255, 0.42),
+    inset 0 0 6px rgba(255, 255, 255, 0.2),
     0 14px 30px -4px rgba(72, 84, 255, 0.5),
     0 4px 14px -2px rgba(72, 84, 255, 0.32),
     0 0 22px rgba(92, 108, 255, 0.28);
@@ -342,12 +342,12 @@
   gap: 11px;
   padding: 5px 18px 5px 5px;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #f8f8fa 0%, #f1f1f4 100%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: linear-gradient(180deg, #f8f8fa 0%, #f2f2f5 100%);
   box-shadow:
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.92),
-    0 6px 18px -4px rgba(0, 0, 0, 0.07),
-    0 2px 5px rgba(0, 0, 0, 0.035);
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    0 6px 18px -4px rgba(0, 0, 0, 0.065),
+    0 2px 5px rgba(0, 0, 0, 0.03),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
 }
 
 .hero-badge-pill {
@@ -356,11 +356,11 @@
   gap: 7px;
   padding: 5px 12px 5px 10px;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
-  border: 1px solid rgba(0, 0, 0, 0.045);
+  background: linear-gradient(180deg, #ffffff 0%, #fafafd 100%);
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.07),
-    inset 0 1px 0 #ffffff;
+    inset 0 1px 2px #ffffff,
+    0 2px 6px rgba(0, 0, 0, 0.065),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
   color: #4663ff;
   font-size: 13.5px;
   font-weight: 500;
@@ -382,7 +382,7 @@
   color: #27272a;
 }
 
-/* Sculpted two-line hero headline with subtle tonal depth */
+/* Continuous vertical gradient fade across the full two-line H1 */
 .hero-title {
   margin: 28px 0 0;
   display: flex;
@@ -392,20 +392,21 @@
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.045em;
-}
-
-.hero-title-top {
-  background: linear-gradient(180deg, #56565e 0%, #34343a 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 28, 0.66) 0%,
+    rgba(20, 20, 24, 0.84) 48%,
+    rgba(16, 16, 20, 0.96) 86%,
+    #101014 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.hero-title-top,
 .hero-title-bottom {
-  background: linear-gradient(180deg, #2b2b30 0%, #141417 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  display: block;
 }
 
 .hero-subtitle {
@@ -427,7 +428,7 @@
   gap: 14px;
 }
 
-/* Smooth machined dark bevel CTA + electric cobalt-indigo hover bloom */
+/* Smooth feathered dark bevel CTA (zero hard border) + electric cobalt-indigo hover bloom */
 .hero-root .hero-btn-primary {
   position: relative;
   overflow: hidden;
@@ -437,32 +438,32 @@
   gap: 9px;
   height: 54px;
   padding: 0 28px;
+  border: 0;
   border-radius: 15px;
-  background: linear-gradient(180deg, #35353a 0%, #232327 55%, #1d1d20 100%);
-  border: 1px solid rgba(30, 30, 34, 0.85);
+  background: linear-gradient(180deg, #323236 0%, #232327 55%, #1c1c20 100%);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
-    inset 0 -1.5px 2px rgba(0, 0, 0, 0.45),
-    0 12px 26px -6px rgba(0, 0, 0, 0.32),
-    0 4px 10px -2px rgba(0, 0, 0, 0.16);
+    inset 0 2px 3.5px rgba(255, 255, 255, 0.34),
+    inset 0 0 6px rgba(255, 255, 255, 0.16),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.38),
+    0 12px 24px -4px rgba(0, 0, 0, 0.28),
+    0 4px 10px -2px rgba(0, 0, 0, 0.14);
   color: #ffffff;
   font-size: 15.5px;
   font-weight: 500;
   letter-spacing: -0.015em;
   white-space: nowrap;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 .hero-root .hero-btn-primary::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  inset: -0.5px;
+  border-radius: 15.5px;
   background: linear-gradient(180deg, #6272ff 0%, #4854ff 55%, #3d48f5 100%);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+    inset 0 2px 3.5px rgba(255, 255, 255, 0.42),
+    inset 0 0 7px rgba(255, 255, 255, 0.2);
   opacity: 0;
   transition: opacity 0.25s ease;
   pointer-events: none;
@@ -474,10 +475,9 @@
 }
 
 .hero-root .hero-btn-primary:hover {
-  border-color: #3c47eb;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.2),
+    inset 0 2px 3.5px rgba(255, 255, 255, 0.42),
+    inset 0 0 7px rgba(255, 255, 255, 0.2),
     0 18px 38px -4px rgba(72, 84, 255, 0.54),
     0 6px 16px -2px rgba(72, 84, 255, 0.35),
     0 0 28px rgba(92, 108, 255, 0.34);
@@ -498,36 +498,38 @@
   transform: translateX(2px);
 }
 
-/* Smooth porcelain double-rim bevel secondary CTA */
+/* Smooth borderless porcelain bevel secondary CTA */
 .hero-root .hero-btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 54px;
   padding: 0 28px;
+  border: 0;
   border-radius: 15px;
-  background: linear-gradient(180deg, #f9f9fb 0%, #f1f1f4 100%);
-  border: 1px solid rgba(0, 0, 0, 0.095);
+  background: linear-gradient(180deg, #ffffff 0%, #f9f9fb 100%);
   box-shadow:
-    inset 0 0 0 2.5px #ffffff,
-    inset 0 3px 6px rgba(0, 0, 0, 0.025),
-    0 10px 22px -6px rgba(0, 0, 0, 0.1),
-    0 3px 8px -2px rgba(0, 0, 0, 0.05);
+    inset 0 2px 4px #ffffff,
+    inset 0 -2px 5px rgba(0, 0, 0, 0.03),
+    0 10px 22px -6px rgba(0, 0, 0, 0.095),
+    0 2px 6px -1px rgba(0, 0, 0, 0.045),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
   color: #18181b;
   font-size: 15.5px;
   font-weight: 500;
   letter-spacing: -0.015em;
   white-space: nowrap;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hero-root .hero-btn-secondary:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f5f8 100%);
-  border-color: rgba(0, 0, 0, 0.14);
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
   box-shadow:
-    inset 0 0 0 2.5px #ffffff,
-    0 14px 28px -6px rgba(0, 0, 0, 0.13),
-    0 4px 10px -2px rgba(0, 0, 0, 0.06);
+    inset 0 2px 4px #ffffff,
+    inset 0 -2px 5px rgba(0, 0, 0, 0.025),
+    0 14px 28px -6px rgba(0, 0, 0, 0.12),
+    0 4px 10px -2px rgba(0, 0, 0, 0.055),
+    0 0 0 1px rgba(0, 0, 0, 0.045);
 }
 
 .hero-trust {
