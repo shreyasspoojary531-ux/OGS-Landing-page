@@ -234,7 +234,7 @@ export function EnquiryForm({
 
       <div>
         <Button type="submit" variant="primary" disabled={submitting}>
-          {submitting ? 'Sending enquiry...' : 'Send enquiry'}
+          {submitting ? 'Sending enquiry' : 'Send enquiry'}
         </Button>
       </div>
     </form>

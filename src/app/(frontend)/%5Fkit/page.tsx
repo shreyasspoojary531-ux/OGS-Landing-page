@@ -37,7 +37,10 @@ export default async function ComponentKitPage() {
       <SiteHeader brandLogoPath={brandLogoPath} navItems={siteData.navItems} />
 
       <main>
-        <SectionWrapper heading="Component kit (dev only)" bordered={false}>
+        <SectionWrapper bordered={false}>
+          <h1 className="mb-4 text-3xl font-semibold tracking-tight text-[var(--color-ink)] md:text-4xl">
+            Component kit (dev only)
+          </h1>
           <p className="max-w-[68ch] text-[var(--color-ink-muted)]">
             Core UI primitives implementing the design tokens in{' '}
             <code className="font-code text-xs text-[var(--color-ink)]">docs/design-plan.md</code>.

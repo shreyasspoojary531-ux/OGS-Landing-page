@@ -22,7 +22,7 @@ const enquirySchema = z.object({
     .min(10, 'Provide a brief message (at least 10 characters).')
     .max(5000),
   consent: z.literal(true, {
-    errorMap: () => ({ message: 'Confirm consent to submit your enquiry.' }),
+    message: 'Confirm consent to submit your enquiry.',
   }),
   companyWebsite: z.string().optional().default(''),
   turnstileToken: z.string().optional().default(''),

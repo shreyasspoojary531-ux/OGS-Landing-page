@@ -241,14 +241,14 @@ export function Hero({ brandLogoPath, navItems }: HeroProps) {
 
             <div className="hero-actions">
               <Link
-                href="/chat"
+                href="/partnerships"
                 className="hero-btn btn-solid appear appear--btn"
                 style={{ ['--d' as string]: '0.96s' }}
               >
                 Start for Free
               </Link>
               <Link
-                href="/dashboard"
+                href="/projects"
                 className="hero-btn btn-ghost appear appear--side"
                 style={{ ['--d' as string]: '1.10s' }}
               >

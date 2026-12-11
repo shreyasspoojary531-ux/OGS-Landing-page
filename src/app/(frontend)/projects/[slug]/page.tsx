@@ -205,14 +205,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                           m.done ? 'text-[var(--color-ink)]' : 'text-[var(--color-ink-muted)]'
                         }
                       >
-                        {m.done ? '[Done] ' : '[Pending] '}
                         {m.label}
                       </span>
-                      {m.date && (
-                        <span className="shrink-0 text-xs text-[var(--color-ink-muted)]">
-                          {m.date}
-                        </span>
-                      )}
+                      <span className="shrink-0 text-xs text-[var(--color-ink-muted)]">
+                        {m.done ? 'Done' : 'Pending'}
+                        {m.date ? ` (${m.date})` : ''}
+                      </span>
                     </li>
                   ))}
                 </ul>

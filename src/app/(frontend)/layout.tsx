@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif, Inter } from 'next/font/google'
 import React from 'react'
 
+import { getSiteUrl } from '@/lib/seo'
 import './globals.css'
 
 const inter = Inter({
@@ -34,6 +35,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: 'OGS Softwares',
   description:
     'OGS Softwares builds games, business software, AI systems, and enterprise projects.',
