@@ -39,6 +39,12 @@ const DEAL_CARDS: DealCard[] = OGS_PILLARS.map((item) => ({
   ),
 }))
 
+const TOP_EASED_BLEND =
+  'linear-gradient(180deg, #fafafa 0%, rgba(248, 249, 253, 0.96) 14%, rgba(235, 240, 255, 0.85) 28%, rgba(196, 212, 255, 0.62) 44%, rgba(112, 146, 255, 0.34) 60%, rgba(28, 66, 200, 0.14) 76%, rgba(8, 22, 82, 0.04) 90%, rgba(4, 10, 38, 0) 100%)'
+
+const BOTTOM_EASED_BLEND =
+  'linear-gradient(180deg, rgba(4, 10, 38, 0) 0%, rgba(8, 22, 82, 0.04) 10%, rgba(28, 66, 200, 0.14) 24%, rgba(112, 146, 255, 0.34) 40%, rgba(196, 212, 255, 0.62) 56%, rgba(235, 240, 255, 0.85) 72%, rgba(248, 249, 253, 0.96) 86%, #fafafa 100%)'
+
 export function EcosystemShowcase() {
   return (
     <div
@@ -60,23 +66,28 @@ export function EcosystemShowcase() {
       >
         <div className="absolute inset-0 bg-[#040a26]" />
         <div
-          className="absolute inset-x-0 top-0 h-[18svh] bg-[linear-gradient(180deg,#fafafa_0%,rgba(250,250,250,0.4)_50%,transparent_100%)]"
-          aria-hidden="true"
-        />
-        <div
           className="absolute inset-x-[-20%] bottom-0 h-[110svh]"
           style={{
-            opacity: 'calc(0.08 + var(--form) * 0.92)',
+            opacity: 'calc(0.14 + var(--form) * 0.86)',
             translate: '0 calc((1 - var(--form)) * 18svh)',
           }}
         >
-          <div className="absolute inset-0 bg-[radial-gradient(55%_62%_at_50%_100%,#dfe7ff_0%,#7d9bff_16%,#2f63ff_32%,#0a45ff_46%,#0a2a9e_64%,#071547_82%,transparent_96%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(58%_64%_at_50%_100%,#dfe7ff_0%,#7d9bff_16%,#2f63ff_32%,#0a45ff_46%,#0a2a9e_64%,#071547_82%,transparent_96%)]" />
         </div>
         <div
-          className="absolute inset-x-0 bottom-0 h-[24svh] bg-[linear-gradient(180deg,rgba(250,250,250,0)_0%,rgba(250,250,250,0.12)_25%,rgba(250,250,250,0.45)_55%,rgba(250,250,250,0.88)_84%,#fafafa_100%)]"
-          style={{ opacity: 'clamp(0, (var(--form) - 0.6) * 2.5, 1)' }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[36svh]"
+          style={{ background: TOP_EASED_BLEND }}
+          aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pb-[6svh] text-center text-white">
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[30svh]"
+          style={{
+            background: BOTTOM_EASED_BLEND,
+            opacity: 'clamp(0.4, 0.4 + var(--form) * 0.6, 1)',
+          }}
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pt-[10svh] pb-[4svh] text-center text-white">
           <h2
             className="text-[clamp(2rem,5vw,4rem)] font-medium leading-[1.04] tracking-[-0.035em] text-balance"
             style={{
@@ -86,7 +97,7 @@ export function EcosystemShowcase() {
             }}
           >
             <span className="block">Four Core Pillars.</span>
-            <span className="block text-white/55">Built for the Future.</span>
+            <span className="block text-white/60">Built for the Future.</span>
           </h2>
         </div>
       </CardDeal>
