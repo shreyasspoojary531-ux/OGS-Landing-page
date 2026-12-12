@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import React from 'react'
 
+import ShinyText from '@/components/ui/ShinyText'
+
 import './hero.css'
 
 type HeroProps = {
@@ -28,8 +30,28 @@ export function Hero({ supportingCopy }: HeroProps) {
             </div>
 
             <h1 className="hero-title">
-              <span className="hero-title-top">Building a Diversified Technology</span>
-              <span className="hero-title-bottom">Ecosystem for the Future.</span>
+              <ShinyText
+                text="Building a Diversified Technology"
+                color="#18181b"
+                shineColor="#71717a"
+                speed={2.4}
+                shineWidth={38}
+                softness={0.85}
+                trigger="loop"
+                delay={1.5}
+                className="hero-title-top"
+              />
+              <ShinyText
+                text="Ecosystem for the Future."
+                color="#18181b"
+                shineColor="#71717a"
+                speed={2.4}
+                shineWidth={38}
+                softness={0.85}
+                trigger="loop"
+                delay={1.5}
+                className="hero-title-bottom"
+              />
             </h1>
 
             <p className="hero-subtitle">

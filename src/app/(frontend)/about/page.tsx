@@ -3,6 +3,7 @@ import React from 'react'
 
 import { PageShell } from '@/components/layout/PageShell'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
+import ShinyText from '@/components/ui/ShinyText'
 import { readCopyDeck } from '@/lib/copy'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
@@ -101,7 +102,16 @@ export default async function AboutPage() {
               Company profile
             </p>
             <h1 className="mt-3 text-[2.25rem] font-medium leading-[1.06] tracking-[-0.03em] text-[#18181b] md:text-[3.125rem]">
-              About OGS Softwares
+              <ShinyText
+                text="About OGS Softwares"
+                color="#18181b"
+                shineColor="#71717a"
+                speed={2.2}
+                shineWidth={40}
+                softness={0.8}
+                trigger="loop"
+                delay={1.2}
+              />
             </h1>
             {aboutIntro && (
               <p className="mt-5 max-w-[54ch] text-[1.0625rem] leading-[1.6] text-[#52525b]">
