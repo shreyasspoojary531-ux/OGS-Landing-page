@@ -38,7 +38,7 @@ const DEAL_CARDS: DealCard[] = OGS_PILLARS.map((item) => ({
         fill
         priority
         sizes="(max-width: 640px) 92vw, 540px"
-        className="object-cover object-center"
+        className="object-cover object-center opacity-25"
       />
       <div
         className="pointer-events-none absolute inset-0"

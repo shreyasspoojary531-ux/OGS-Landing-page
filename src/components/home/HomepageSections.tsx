@@ -4,7 +4,9 @@ import React from 'react'
 import { EcosystemShowcase } from '@/components/home/EcosystemShowcase'
 import { ObjectivesAccordion } from '@/components/home/ObjectivesAccordion'
 import { Reveal } from '@/components/ui/Reveal'
+import { ScrollBox } from '@/components/ui/ScrollBox'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
+import SplitText from '@/components/ui/SplitText'
 import type { CopyDeck } from '@/lib/copy'
 
 type HomepageSectionsProps = {
@@ -65,20 +67,18 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
               <span className="ogs-badge-text">Three core focus areas</span>
             </div>
 
-            <ScrollReveal
-              mode="enter"
+            <SplitText
+              tag="h2"
+              text="One Technology Ecosystem. Multiple Possibilities."
               effect="rise"
-              splitBy="words"
-              duration={0.5}
-              stagger={0.045}
-              baseOpacity={0}
-              baseRotation={0}
-              blurStrength={3}
-              containerClassName="mt-6 max-w-[48.75rem]"
-              textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
-            >
-              One Technology Ecosystem. Multiple Possibilities.
-            </ScrollReveal>
+              splitType="words"
+              delay={45}
+              duration={0.85}
+              hoverEffect="lift"
+              rootMargin="-60px"
+              textAlign="center"
+              className="mt-6 max-w-[48.75rem] text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+            />
             <p className="mt-4 max-w-[36.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]">
               {whatWeBuildIntro}
             </p>
@@ -86,7 +86,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
         </Reveal>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
-          <Reveal delayMs={0}>
+          <ScrollBox delay={0} className="h-full">
             <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
               <span className="ogs-icon-bevel" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none">
@@ -104,9 +104,9 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
               </h3>
               <p className="mt-2.5 text-[0.90625rem] leading-[1.6] text-[#52525b]">{gamingCopy}</p>
             </div>
-          </Reveal>
+          </ScrollBox>
 
-          <Reveal delayMs={80}>
+          <ScrollBox delay={0.1} className="h-full">
             <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
               <span className="ogs-icon-bevel" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none">
@@ -124,9 +124,9 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
               </h3>
               <p className="mt-2.5 text-[0.90625rem] leading-[1.6] text-[#52525b]">{softwareCopy}</p>
             </div>
-          </Reveal>
+          </ScrollBox>
 
-          <Reveal delayMs={160}>
+          <ScrollBox delay={0.2} className="h-full">
             <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
               <span className="ogs-icon-bevel" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none">
@@ -150,13 +150,14 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
               </h3>
               <p className="mt-2.5 text-[0.90625rem] leading-[1.6] text-[#52525b]">{aiCopy}</p>
             </div>
-          </Reveal>
+          </ScrollBox>
         </div>
       </section>
 
       {/* 2. Company Introduction */}
       <section id="introduction" className="mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-24">
-        <div className="ogs-surface-card p-8 md:p-12">
+        <ScrollBox y={44} scale={0.96} duration={0.9}>
+          <div className="ogs-surface-card p-8 md:p-12">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="space-y-4 md:col-span-5">
               <div className="ogs-badge">
@@ -189,6 +190,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
             </div>
           </div>
         </div>
+        </ScrollBox>
       </section>
 
       {/* 3. Scroll-Dealt Interactive Ecosystem Cards */}
@@ -204,27 +206,25 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
             </span>
             <span className="ogs-badge-text">Frequently asked questions</span>
           </div>
-          <ScrollReveal
-            mode="enter"
+          <SplitText
+            tag="h2"
+            text="Questions, answered."
             effect="rise"
-            splitBy="words"
-            duration={0.5}
-            stagger={0.05}
-            baseOpacity={0}
-            baseRotation={0}
-            blurStrength={3}
-            containerClassName="mt-6 max-w-[46.25rem]"
-            textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
-          >
-            Questions, answered.
-          </ScrollReveal>
+            splitType="chars"
+            delay={25}
+            duration={0.8}
+            hoverEffect="wave"
+            rootMargin="-60px"
+            textAlign="center"
+            className="mt-6 max-w-[46.25rem] text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+          />
         </div>
 
-        <Reveal delayMs={80}>
+        <ScrollBox y={32} duration={0.85}>
           <div className="mt-12">
             <ObjectivesAccordion items={FAQ_ITEMS} />
           </div>
-        </Reveal>
+        </ScrollBox>
 
         <Reveal delayMs={100}>
           <div className="mt-10 flex flex-col items-center gap-2 text-center">
@@ -254,20 +254,19 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
       <section id="connect" className="ogs-closing-band">
         <div className="ogs-closing-grid" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex max-w-[47.5rem] flex-col items-center text-center">
-          <ScrollReveal
-            mode="enter"
+          <SplitText
+            tag="h2"
+            text="Ideas Become Possibilities When We Build Together."
             effect="rise"
-            splitBy="words"
-            duration={0.5}
-            stagger={0.045}
-            baseOpacity={0}
-            baseRotation={0}
-            blurStrength={3}
-            textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
-          >
-            Ideas Become Possibilities When We Build Together.
-          </ScrollReveal>
-          <Reveal delayMs={80}>
+            splitType="words"
+            delay={45}
+            duration={0.85}
+            hoverEffect="lift"
+            rootMargin="-60px"
+            textAlign="center"
+            className="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+          />
+          <ScrollBox delay={0.12} y={28} duration={0.8}>
             <p className="mt-4 max-w-[31.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]">
               {closingCopy}
             </p>
@@ -288,7 +287,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
                 About OGS Softwares
               </Link>
             </div>
-          </Reveal>
+          </ScrollBox>
         </div>
       </section>
     </>
