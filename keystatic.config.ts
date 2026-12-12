@@ -1,7 +1,5 @@
 import { collection, config, fields, singleton } from '@keystatic/core'
 
-import { pageBlocks } from './src/lib/blocks'
-
 const storageKind = process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE_KIND
 const githubRepo = process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO
 
@@ -31,7 +29,7 @@ export default config({
     },
     navigation: {
       Content: ['projects', 'platforms', 'categories'],
-      Company: ['people', 'news', 'jobs', 'pages'],
+      Company: ['people', 'news', 'jobs'],
       Settings: ['siteSettings', 'navigation', 'footer', 'redirects'],
     },
   },
@@ -340,52 +338,6 @@ export default config({
           defaultValue: 'open',
         }),
         isFixture: fields.checkbox({ label: 'Development Fixture', defaultValue: false }),
-        published: fields.checkbox({ label: 'Published', defaultValue: false }),
-        publishDate: fields.date({ label: 'Publish Date' }),
-      },
-    }),
-
-    pages: collection({
-      label: 'Pages',
-      slugField: 'title',
-      path: 'content/pages/*',
-      columns: ['title', 'type', 'published'],
-      schema: {
-        title: fields.slug({
-          name: {
-            label: 'Title',
-            validation: { isRequired: true },
-          },
-        }),
-        type: fields.select({
-          label: 'Type',
-          options: [
-            { label: 'Standard', value: 'standard' },
-            { label: 'Legal', value: 'legal' },
-          ],
-          defaultValue: 'standard',
-        }),
-        seo: fields.object(
-          {
-            title: fields.text({ label: 'SEO Title' }),
-            description: fields.text({ label: 'SEO Description', multiline: true }),
-            ogImage: fields.object(
-              {
-                image: fields.image({
-                  label: 'OG Image',
-                  directory: 'public/images/seo',
-                  publicPath: '/images/seo/',
-                }),
-                alt: fields.text({ label: 'OG Image Alt Text' }),
-              },
-              { label: 'OG Image' },
-            ),
-          },
-          { label: 'SEO' },
-        ),
-        layout: fields.blocks(pageBlocks, {
-          label: 'Layout Blocks',
-        }),
         published: fields.checkbox({ label: 'Published', defaultValue: false }),
         publishDate: fields.date({ label: 'Publish Date' }),
       },

@@ -14,9 +14,6 @@ importers:
       '@keystatic/next':
         specifier: 5.0.5
         version: 5.0.5(@keystatic/core@0.6.10(@keystar/ui@0.10.2(next@16.5.0(@babel/core@7.29.17(supports-color@7.2.0))(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1))(react-aria@3.50.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(supports-color@7.2.0))(next@16.5.0(@babel/core@7.29.17(supports-color@7.2.0))(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@markdoc/markdoc':
-        specifier: ^0.5.4
-        version: 0.5.14(@types/react@19.3.3)(react@19.3.1)
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
@@ -674,16 +671,6 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
-      react:
-        optional: true
-
-  '@markdoc/markdoc@0.5.14':
-    resolution: {integrity: sha512-3t0YGkTW+ZecVcJgX/5/RLYC6ufpBOW7W/D2OG6M5ctBYbiGQeZ3VCp5dle7T3ptHdKv5QBOg0742OBZOrRUIg==}
-    engines: {node: '>=14.7.0'}
-    peerDependencies:
-      '@types/react': '*'
-      react: '*'
-    peerDependenciesMeta:
       react:
         optional: true
 
@@ -3531,12 +3518,6 @@ snapshots:
     optionalDependencies:
       '@types/markdown-it': 12.2.3
       '@types/react': 19.3.3
-      react: 19.3.1
-
-  '@markdoc/markdoc@0.5.14(@types/react@19.3.3)(react@19.3.1)':
-    dependencies:
-      '@types/react': 19.3.3
-    optionalDependencies:
       react: 19.3.1
 
   '@next/env@16.5.0': {}

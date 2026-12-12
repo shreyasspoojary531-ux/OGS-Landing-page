@@ -62,73 +62,6 @@ async function scanPublicImagesDirectory(errors: string[]): Promise<void> {
   await walk(imagesDir)
 }
 
-function validateBlocks(
-  blocks: ReadonlyArray<{
-    discriminant: string
-    value: Record<string, unknown>
-  }>,
-  contextLabel: string,
-  projectMap: Map<string, { published: boolean }>,
-  peopleSlugs: Set<string>,
-  parentIsPublished: boolean,
-  errors: string[],
-  checkImages: Array<Promise<void>>,
-): void {
-  blocks.forEach((block, index) => {
-    const label = `${contextLabel} block[${index}] (${block.discriminant})`
-    const val = block.value
-
-    if (block.discriminant === 'textWithMedia') {
-      const image = typeof val.image === 'string' ? val.image : null
-      const alt = typeof val.alt === 'string' ? val.alt : null
-      checkImages.push(checkImageAsset(image, alt, label, errors))
-    }
-
-    if (block.discriminant === 'projectList') {
-      const projects = Array.isArray(val.projects) ? val.projects : []
-      for (const slug of projects) {
-        if (typeof slug !== 'string') continue
-        const target = projectMap.get(slug)
-        if (!target) {
-          errors.push(`${label}: broken project reference "${slug}"`)
-        } else if (parentIsPublished && !target.published) {
-          errors.push(
-            `${label}: published entry references unpublished project "${slug}"`,
-          )
-        }
-      }
-    }
-
-    if (block.discriminant === 'peopleList') {
-      const people = Array.isArray(val.people) ? val.people : []
-      for (const slug of people) {
-        if (typeof slug === 'string' && !peopleSlugs.has(slug)) {
-          errors.push(`${label}: broken person reference "${slug}"`)
-        }
-      }
-    }
-
-    if (block.discriminant === 'partnerList') {
-      const partners = Array.isArray(val.partners) ? val.partners : []
-      for (const partner of partners) {
-        if (!partner || typeof partner !== 'object') continue
-        const p = partner as {
-          name?: string
-          logo?: string | null
-          alt?: string | null
-          permissionGranted?: boolean
-        }
-        if (!p.permissionGranted) {
-          errors.push(
-            `${label}: partner "${p.name || 'unknown'}" listed without permissionGranted`,
-          )
-        }
-        checkImages.push(checkImageAsset(p.logo, p.alt, `${label} (${p.name || 'partner'})`, errors))
-      }
-    }
-  })
-}
-
 async function main(): Promise<void> {
   validateEnv()
 
@@ -145,7 +78,6 @@ async function main(): Promise<void> {
     people,
     newsItems,
     jobs,
-    pages,
     siteSettings,
   ] = await Promise.all([
     reader.collections.projects.all(),
@@ -154,16 +86,11 @@ async function main(): Promise<void> {
     reader.collections.people.all(),
     reader.collections.news.all(),
     reader.collections.jobs.all(),
-    reader.collections.pages.all(),
     reader.singletons.siteSettings.read(),
   ])
 
   const platformSlugs = new Set(platforms.map((p) => p.slug))
   const categorySlugs = new Set(categories.map((c) => c.slug))
-  const peopleSlugs = new Set(people.map((p) => p.slug))
-  const projectMap = new Map(
-    projects.map((p) => [p.slug, { published: Boolean(p.entry.published) }]),
-  )
 
   for (const { slug, entry } of platforms) {
     const label = `platform "${slug}"`
@@ -245,24 +172,6 @@ async function main(): Promise<void> {
     }
   }
 
-  for (const { slug, entry } of pages) {
-    const label = `page "${slug}"`
-    if (!entry.title?.trim()) errors.push(`${label}: missing required field "title"`)
-    if (!entry.type) errors.push(`${label}: missing required field "type"`)
-    imageChecks.push(
-      checkImageAsset(entry.seo?.ogImage?.image, entry.seo?.ogImage?.alt, label, errors),
-    )
-    validateBlocks(
-      entry.layout as ReadonlyArray<{ discriminant: string; value: Record<string, unknown> }>,
-      label,
-      projectMap,
-      peopleSlugs,
-      Boolean(entry.published),
-      errors,
-      imageChecks,
-    )
-  }
-
   if (siteSettings?.defaultSeo?.ogImage?.image) {
     imageChecks.push(
       checkImageAsset(
@@ -282,7 +191,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Content validation passed (${platforms.length} platforms, ${projects.length} projects, ${pages.length} pages).`,
+    `Content validation passed (${platforms.length} platforms, ${projects.length} projects).`,
   )
 }
 
