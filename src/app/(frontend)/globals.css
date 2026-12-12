@@ -6,17 +6,10 @@
 :root {
   --color-canvas: #fafafa;
   --color-surface: #ffffff;
-  --color-surface-hover: #f4f4f5;
   --color-ink: #18181b;
   --color-ink-muted: #52525b;
   --color-border: #e4e4e7;
   --color-accent: #18181b;
-  --color-accent-ink: #ffffff;
-  --color-missing-bg: #fffbeb;
-  --color-missing-border: #f59e0b;
-  --color-missing-ink: #92400e;
-
-  --container-max: 75rem;
 }
 
 @layer base {

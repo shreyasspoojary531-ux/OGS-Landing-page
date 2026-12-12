@@ -1,14 +1,12 @@
 import type { MetadataRoute } from 'next'
 
 import { getSiteUrl } from '@/lib/seo'
-import { getSiteData } from '@/lib/site-data'
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl()
-  const siteData = await getSiteData()
   const now = new Date()
 
-  const staticRoutes: MetadataRoute.Sitemap = [
+  return [
     {
       url: siteUrl,
       lastModified: now,
@@ -28,15 +26,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
   ]
-
-  const legalRoutes: MetadataRoute.Sitemap = siteData.pages
-    .filter((p) => p.entry.type === 'legal')
-    .map((p) => ({
-      url: `${siteUrl}/legal/${p.slug}`,
-      lastModified: p.entry.publishDate ? new Date(p.entry.publishDate) : now,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    }))
-
-  return [...staticRoutes, ...legalRoutes]
 }

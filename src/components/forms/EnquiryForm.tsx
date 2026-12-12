@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import Script from 'next/script'
 import React, { useRef, useState } from 'react'
 
@@ -247,14 +246,7 @@ export function EnquiryForm({
             className="mt-1 h-4 w-4 rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] accent-[var(--color-accent)]"
           />
           <span>
-            I agree to OGS Softwares using these details to respond to my enquiry in line with the{' '}
-            <Link
-              href="/legal/privacy-policy"
-              className="text-[var(--color-accent)] underline underline-offset-4"
-            >
-              privacy policy
-            </Link>
-            .
+            I agree to OGS Softwares using these details to respond to my enquiry.
           </span>
         </label>
         {errors.consent && (
