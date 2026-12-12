@@ -19,21 +19,24 @@ export function ObjectivesAccordion({ items }: ObjectivesAccordionProps) {
       {items.map((item, idx) => {
         const isOpen = openIndex === idx
         return (
-          <div key={item.title} className="ogs-accordion-item px-5 py-4 md:px-6 md:py-5">
+          <div
+            key={item.title}
+            className={`ogs-accordion-item px-5 py-4 md:px-6 md:py-5 ${isOpen ? 'is-open' : ''}`}
+          >
             <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpenIndex(isOpen ? null : idx)}
+                className="flex flex-1 items-center gap-4 text-left"
+              >
                 <span className="ogs-accordion-num" aria-hidden="true">
                   {idx + 1}
                 </span>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="text-left text-[15.5px] font-medium tracking-[-0.015em] text-[#18181b] md:text-[16.5px]"
-                >
+                <span className="text-[15.5px] font-medium tracking-[-0.015em] text-[#18181b] md:text-[16.5px]">
                   {item.title}
-                </button>
-              </div>
+                </span>
+              </button>
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -43,32 +46,30 @@ export function ObjectivesAccordion({ items }: ObjectivesAccordionProps) {
                   isOpen ? 'ogs-accordion-toggle--open' : 'ogs-accordion-toggle--closed'
                 }`}
               >
-                {isOpen ? (
-                  <svg className="h-3.5 w-3.5" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path
-                      d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ) : (
-                  <svg className="h-3.5 w-3.5" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path
-                      d="M7 2.8V11.2M2.8 7H11.2"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                )}
+                <svg
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    isOpen ? 'rotate-45' : 'rotate-0'
+                  }`}
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 2.8V11.2M2.8 7H11.2"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </button>
             </div>
-            {isOpen && (
-              <p className="mt-3 pl-12 pr-10 text-[14.5px] leading-relaxed text-[#52525b]">
-                {item.description}
-              </p>
-            )}
+            <div className={`ogs-accordion-body ${isOpen ? 'is-open' : ''}`}>
+              <div className="ogs-accordion-inner">
+                <p className="pt-3 pl-12 pr-10 text-[14.5px] leading-relaxed text-[#52525b]">
+                  {item.description}
+                </p>
+              </div>
+            </div>
           </div>
         )
       })}

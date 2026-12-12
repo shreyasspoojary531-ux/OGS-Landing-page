@@ -86,10 +86,15 @@ export function SiteFooter({ siteSettings, footer }: SiteFooterProps) {
           </p>
           <a
             href="#top"
-            className="inline-flex items-center gap-1.5 font-medium text-[#52525b] transition-colors hover:text-[#18181b]"
+            className="group inline-flex items-center gap-1.5 font-medium text-[#52525b] transition-colors hover:text-[#18181b]"
           >
             <span>Back to top</span>
-            <span aria-hidden="true">↑</span>
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-150 group-hover:-translate-y-0.5"
+            >
+              ↑
+            </span>
           </a>
         </div>
       </div>

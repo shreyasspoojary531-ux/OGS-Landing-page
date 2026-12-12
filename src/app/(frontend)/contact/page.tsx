@@ -2,6 +2,7 @@ import React from 'react'
 
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageShell } from '@/components/layout/PageShell'
+import { Reveal } from '@/components/ui/Reveal'
 import { readCopyDeck } from '@/lib/copy'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
@@ -47,87 +48,91 @@ export default async function ContactPage() {
         </div>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12">
-          <div className="ogs-surface-card p-7 md:p-8 lg:col-span-5">
-            <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#18181b]">
-              Contact details
-            </h2>
-            <dl className="mt-6 space-y-5 text-sm">
-              {settings?.legalCompanyName && (
-                <div>
-                  <dt className="text-xs font-medium text-[#71717a]">Company</dt>
-                  <dd className="mt-1 font-medium text-[#18181b]">{settings.legalCompanyName}</dd>
-                </div>
-              )}
-              {settings?.businessEmail && (
-                <div>
-                  <dt className="text-xs font-medium text-[#71717a]">Business email</dt>
-                  <dd className="mt-1">
-                    <a
-                      href={`mailto:${settings.businessEmail}`}
-                      className="font-medium text-[#18181b] underline decoration-black/15 underline-offset-4 hover:text-[#4663ff]"
-                    >
-                      {settings.businessEmail}
-                    </a>
-                  </dd>
-                </div>
-              )}
-              {settings?.phone && (
-                <div>
-                  <dt className="text-xs font-medium text-[#71717a]">Primary 24/7 contact</dt>
-                  <dd className="mt-1">
-                    <a
-                      href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                      className="font-medium text-[#18181b] hover:text-[#4663ff]"
-                    >
-                      {settings.phone}
-                    </a>
-                  </dd>
-                </div>
-              )}
-              {additionalPhones.length > 0 && (
-                <div>
-                  <dt className="text-xs font-medium text-[#71717a]">
-                    Additional contact numbers
-                  </dt>
-                  <dd className="mt-1.5 flex flex-col gap-1.5">
-                    {additionalPhones.map((num) => (
+          <Reveal delayMs={0} className="lg:col-span-5">
+            <div className="ogs-surface-card h-full p-7 md:p-8">
+              <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#18181b]">
+                Contact details
+              </h2>
+              <dl className="mt-6 space-y-5 text-sm">
+                {settings?.legalCompanyName && (
+                  <div>
+                    <dt className="text-xs font-medium text-[#71717a]">Company</dt>
+                    <dd className="mt-1 font-medium text-[#18181b]">{settings.legalCompanyName}</dd>
+                  </div>
+                )}
+                {settings?.businessEmail && (
+                  <div>
+                    <dt className="text-xs font-medium text-[#71717a]">Business email</dt>
+                    <dd className="mt-1">
                       <a
-                        key={num}
-                        href={`tel:${num.replace(/\s+/g, '')}`}
-                        className="text-[#3f3f46] hover:text-[#18181b]"
+                        href={`mailto:${settings.businessEmail}`}
+                        className="font-medium text-[#18181b] underline decoration-black/15 underline-offset-4 transition-colors hover:text-[#4663ff]"
                       >
-                        {num}
+                        {settings.businessEmail}
                       </a>
-                    ))}
-                  </dd>
-                </div>
-              )}
-              {settings?.publicLocation && (
-                <div>
-                  <dt className="text-xs font-medium text-[#71717a]">Location</dt>
-                  <dd className="mt-1 text-[#3f3f46]">{settings.publicLocation}</dd>
-                </div>
-              )}
-              {settings?.registeredAddress && (
-                <div>
-                  <dt className="text-xs font-medium text-[#71717a]">Registered address</dt>
-                  <dd className="mt-1 whitespace-pre-line text-[#3f3f46]">
-                    {settings.registeredAddress}
-                  </dd>
-                </div>
-              )}
-            </dl>
-          </div>
+                    </dd>
+                  </div>
+                )}
+                {settings?.phone && (
+                  <div>
+                    <dt className="text-xs font-medium text-[#71717a]">Primary 24/7 contact</dt>
+                    <dd className="mt-1">
+                      <a
+                        href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                        className="font-medium text-[#18181b] transition-colors hover:text-[#4663ff]"
+                      >
+                        {settings.phone}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                {additionalPhones.length > 0 && (
+                  <div>
+                    <dt className="text-xs font-medium text-[#71717a]">
+                      Additional contact numbers
+                    </dt>
+                    <dd className="mt-1.5 flex flex-col gap-1.5">
+                      {additionalPhones.map((num) => (
+                        <a
+                          key={num}
+                          href={`tel:${num.replace(/\s+/g, '')}`}
+                          className="text-[#3f3f46] transition-colors hover:text-[#18181b]"
+                        >
+                          {num}
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+                {settings?.publicLocation && (
+                  <div>
+                    <dt className="text-xs font-medium text-[#71717a]">Location</dt>
+                    <dd className="mt-1 text-[#3f3f46]">{settings.publicLocation}</dd>
+                  </div>
+                )}
+                {settings?.registeredAddress && (
+                  <div>
+                    <dt className="text-xs font-medium text-[#71717a]">Registered address</dt>
+                    <dd className="mt-1 whitespace-pre-line text-[#3f3f46]">
+                      {settings.registeredAddress}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+          </Reveal>
 
-          <div className="ogs-surface-card p-7 md:p-8 lg:col-span-7">
-            <h2 className="mb-6 text-lg font-semibold tracking-[-0.02em] text-[#18181b]">
-              Send an enquiry
-            </h2>
-            <EnquiryForm
-              defaultType="general"
-              turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-            />
-          </div>
+          <Reveal delayMs={80} className="lg:col-span-7">
+            <div className="ogs-surface-card p-7 md:p-8">
+              <h2 className="mb-6 text-lg font-semibold tracking-[-0.02em] text-[#18181b]">
+                Send an enquiry
+              </h2>
+              <EnquiryForm
+                defaultType="general"
+                turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
     </PageShell>

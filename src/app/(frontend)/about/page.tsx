@@ -3,6 +3,7 @@ import React from 'react'
 
 import { ObjectivesAccordion } from '@/components/home/ObjectivesAccordion'
 import { PageShell } from '@/components/layout/PageShell'
+import { Reveal } from '@/components/ui/Reveal'
 import { readCopyDeck } from '@/lib/copy'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 
@@ -81,56 +82,66 @@ export default async function AboutPage() {
           </p>
         </div>
 
-        <div className="ogs-surface-card mt-14 p-8 md:p-12">
-          <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#18181b]">
-            Company overview
-          </h2>
-          <p className="mt-4 max-w-[72ch] whitespace-pre-line text-[15px] leading-[1.7] text-[#52525b]">
-            {aboutBody}
-          </p>
-        </div>
+        <Reveal>
+          <div className="ogs-surface-card mt-14 p-8 md:p-12">
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#18181b]">
+              Company overview
+            </h2>
+            <p className="mt-4 max-w-[72ch] whitespace-pre-line text-[15px] leading-[1.7] text-[#52525b]">
+              {aboutBody}
+            </p>
+          </div>
+        </Reveal>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="ogs-surface-card p-7 md:p-8">
-            <span className="text-xs font-medium text-[#4663ff]">Our vision</span>
-            <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{vision}</p>
-          </div>
-          <div className="ogs-surface-card p-7 md:p-8">
-            <span className="text-xs font-medium text-[#4663ff]">Our mission</span>
-            <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{mission}</p>
-          </div>
+          <Reveal delayMs={0}>
+            <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
+              <span className="text-xs font-medium text-[#4663ff]">Our vision</span>
+              <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{vision}</p>
+            </div>
+          </Reveal>
+          <Reveal delayMs={80}>
+            <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
+              <span className="text-xs font-medium text-[#4663ff]">Our mission</span>
+              <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{mission}</p>
+            </div>
+          </Reveal>
         </div>
 
-        <div className="mt-16">
-          <h2 className="mb-8 text-center text-2xl font-medium tracking-[-0.03em] text-[#18181b]">
-            Our objectives
-          </h2>
-          <ObjectivesAccordion items={OBJECTIVES} />
-        </div>
+        <Reveal delayMs={80}>
+          <div className="mt-16">
+            <h2 className="mb-8 text-center text-2xl font-medium tracking-[-0.03em] text-[#18181b]">
+              Our objectives
+            </h2>
+            <ObjectivesAccordion items={OBJECTIVES} />
+          </div>
+        </Reveal>
 
         {peopleTrust && (
-          <div className="ogs-surface-card mt-12 p-7 text-center md:p-9">
-            <h2 className="text-lg font-semibold text-[#18181b]">
-              People, trust and relationships
-            </h2>
-            <p className="mx-auto mt-3 max-w-[68ch] text-[14.5px] leading-relaxed text-[#52525b]">
-              {peopleTrust}
-            </p>
-            <div className="mt-7 flex justify-center">
-              <Link href="/contact" className="ogs-btn-dark">
-                <span>Contact Us</span>
-                <svg className="ogs-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path
-                    d="M3.2 8H12.4M8.8 4.4L12.4 8L8.8 11.6"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
+          <Reveal delayMs={100}>
+            <div className="ogs-surface-card mt-12 p-7 text-center md:p-9">
+              <h2 className="text-lg font-semibold text-[#18181b]">
+                People, trust and relationships
+              </h2>
+              <p className="mx-auto mt-3 max-w-[68ch] text-[14.5px] leading-relaxed text-[#52525b]">
+                {peopleTrust}
+              </p>
+              <div className="mt-7 flex justify-center">
+                <Link href="/contact" className="ogs-btn-dark">
+                  <span>Contact Us</span>
+                  <svg className="ogs-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3.2 8H12.4M8.8 4.4L12.4 8L8.8 11.6"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+              </div>
             </div>
-          </div>
+          </Reveal>
         )}
       </section>
     </PageShell>
