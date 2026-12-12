@@ -40,7 +40,7 @@ const DEAL_CARDS: DealCard[] = OGS_PILLARS.map((item) => ({
 }))
 
 const TOP_EASED_BLEND =
-  'linear-gradient(180deg, #fafafa 0%, rgba(248, 249, 253, 0.96) 14%, rgba(235, 240, 255, 0.85) 28%, rgba(196, 212, 255, 0.62) 44%, rgba(112, 146, 255, 0.34) 60%, rgba(28, 66, 200, 0.14) 76%, rgba(8, 22, 82, 0.04) 90%, rgba(4, 10, 38, 0) 100%)'
+  'linear-gradient(180deg, #fafafa 0%, #f2f5fe 16%, rgba(220, 230, 255, 0.92) 32%, rgba(148, 176, 255, 0.68) 50%, rgba(47, 99, 255, 0.34) 68%, rgba(12, 34, 118, 0.12) 84%, rgba(4, 10, 38, 0) 100%)'
 
 const BOTTOM_EASED_BLEND =
   'linear-gradient(180deg, rgba(4, 10, 38, 0) 0%, rgba(8, 22, 82, 0.04) 10%, rgba(28, 66, 200, 0.14) 24%, rgba(112, 146, 255, 0.34) 40%, rgba(196, 212, 255, 0.62) 56%, rgba(235, 240, 255, 0.85) 72%, rgba(248, 249, 253, 0.96) 86%, #fafafa 100%)'
@@ -66,6 +66,14 @@ export function EcosystemShowcase() {
       >
         <div className="absolute inset-0 bg-[#040a26]" />
         <div
+          className="pointer-events-none absolute inset-x-[-15%] top-0 h-[56svh]"
+          style={{
+            background:
+              'radial-gradient(80% 42% at 50% 0%, rgba(47, 99, 255, 0.36) 0%, rgba(10, 69, 255, 0.14) 48%, transparent 88%)',
+          }}
+          aria-hidden="true"
+        />
+        <div
           className="absolute inset-x-[-20%] bottom-0 h-[110svh]"
           style={{
             opacity: 'calc(0.14 + var(--form) * 0.86)',
@@ -75,7 +83,7 @@ export function EcosystemShowcase() {
           <div className="absolute inset-0 bg-[radial-gradient(58%_64%_at_50%_100%,#dfe7ff_0%,#7d9bff_16%,#2f63ff_32%,#0a45ff_46%,#0a2a9e_64%,#071547_82%,transparent_96%)]" />
         </div>
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[36svh]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[42svh]"
           style={{ background: TOP_EASED_BLEND }}
           aria-hidden="true"
         />
@@ -87,7 +95,7 @@ export function EcosystemShowcase() {
           }}
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pt-[10svh] pb-[4svh] text-center text-white">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pt-[14svh] pb-[4svh] text-center text-white">
           <h2
             className="text-[clamp(2rem,5vw,4rem)] font-medium leading-[1.04] tracking-[-0.035em] text-balance"
             style={{
