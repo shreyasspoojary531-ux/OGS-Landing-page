@@ -65,6 +65,10 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  compress: true,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
   turbopack: {
     root: path.resolve(dirname),
   },
@@ -76,6 +80,15 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: '/images/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, stale-while-revalidate=86400',
+          },
+        ],
       },
     ]
   },
