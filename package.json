@@ -15,6 +15,7 @@
     "validate:content": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/validate-content.ts"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@keystatic/core": "0.6.10",
     "@keystatic/next": "5.0.5",
     "@markdoc/markdoc": "^0.5.4",
