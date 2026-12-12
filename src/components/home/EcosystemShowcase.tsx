@@ -4,7 +4,6 @@ import Image from 'next/image'
 import React from 'react'
 
 import { CardDeal, type DealCard } from '@/components/ui/card-deal'
-import ShinyText from '@/components/ui/ShinyText'
 
 const OGS_PILLARS = [
   {
@@ -134,17 +133,7 @@ export function EcosystemShowcase() {
               filter: 'blur(calc(clamp(0, var(--p) - 0.01, 0.1) * 60px))',
             }}
           >
-            <ShinyText
-              text="Four Core Pillars."
-              color="#d4d4d8"
-              shineColor="#ffffff"
-              speed={2.2}
-              shineWidth={40}
-              softness={0.85}
-              trigger="loop"
-              delay={1.2}
-              className="block"
-            />
+            <span className="block">Four Core Pillars.</span>
             <span className="block text-white/60">Built for the Future.</span>
           </h2>
         </div>

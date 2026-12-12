@@ -3,7 +3,6 @@ import React from 'react'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageShell } from '@/components/layout/PageShell'
 import { Reveal } from '@/components/ui/Reveal'
-import ShinyText from '@/components/ui/ShinyText'
 import { readCopyDeck } from '@/lib/copy'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
@@ -40,18 +39,7 @@ export default async function ContactPage() {
             <span className="ogs-badge-text">Direct enquiry</span>
           </div>
 
-          <h1 className="ogs-section-title mt-6 max-w-[48.75rem]">
-            <ShinyText
-              text={contactHeading}
-              color="#18181b"
-              shineColor="#71717a"
-              speed={2.2}
-              shineWidth={40}
-              softness={0.8}
-              trigger="loop"
-              delay={1.2}
-            />
-          </h1>
+          <h1 className="ogs-section-title mt-6 max-w-[48.75rem]">{contactHeading}</h1>
           {contactCopy && (
             <p className="mt-5 max-w-[38.75rem] whitespace-pre-line text-[0.96875rem] leading-relaxed text-[#52525b]">
               {contactCopy}

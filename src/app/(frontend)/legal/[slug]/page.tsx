@@ -5,7 +5,6 @@ import { BlockRenderer, type CMSBlock } from '@/components/blocks/BlockRenderer'
 import { PageShell } from '@/components/layout/PageShell'
 import { MissingMarker } from '@/components/ui/MissingMarker'
 import { SectionWrapper } from '@/components/ui/SectionWrapper'
-import ShinyText from '@/components/ui/ShinyText'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
 
@@ -72,16 +71,7 @@ export default async function LegalPage({ params }: PageProps) {
       />
       <SectionWrapper bordered={false}>
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-ink)] md:text-4xl">
-          <ShinyText
-            text={page.entry.title}
-            color="#18181b"
-            shineColor="#71717a"
-            speed={2.2}
-            shineWidth={40}
-            softness={0.8}
-            trigger="loop"
-            delay={1.2}
-          />
+          {page.entry.title}
         </h1>
       </SectionWrapper>
       {page.entry.layout.length > 0 && (
