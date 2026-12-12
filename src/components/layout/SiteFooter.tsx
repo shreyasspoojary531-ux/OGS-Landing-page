@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import React from 'react'
 
+import { ObfuscatedEmail } from '@/components/ui/ObfuscatedEmail'
+import { encodeEmail } from '@/lib/email-obfuscation'
+
 type FooterColumn = {
   heading: string
   links: ReadonlyArray<{ label: string; href: string }>
@@ -56,12 +59,12 @@ export function SiteFooter({ siteSettings, footer }: SiteFooterProps) {
 
         <div className="mt-5 flex flex-col gap-2 text-[0.84375rem] text-[#52525b] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
           {siteSettings?.businessEmail && (
-            <a
-              href={`mailto:${siteSettings.businessEmail}`}
+            <ObfuscatedEmail
+              codes={encodeEmail(siteSettings.businessEmail)}
+              prefix="Email: "
+              fallbackLabel="Email: contact via enquiry form"
               className="transition-colors hover:text-[#18181b]"
-            >
-              Email: {siteSettings.businessEmail}
-            </a>
+            />
           )}
           {siteSettings?.phone && (
             <a

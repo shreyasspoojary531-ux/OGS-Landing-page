@@ -2,8 +2,10 @@ import React from 'react'
 
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageShell } from '@/components/layout/PageShell'
+import { ObfuscatedEmail } from '@/components/ui/ObfuscatedEmail'
 import { Reveal } from '@/components/ui/Reveal'
 import { readCopyDeck } from '@/lib/copy'
+import { encodeEmail } from '@/lib/email-obfuscation'
 import { buildBreadcrumbJsonLd, buildMetadata, buildWebPageJsonLd, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
 
@@ -73,12 +75,11 @@ export default async function ContactPage() {
                   <div>
                     <dt className="text-xs font-medium text-[#71717a]">Business email</dt>
                     <dd className="mt-1">
-                      <a
-                        href={`mailto:${settings.businessEmail}`}
+                      <ObfuscatedEmail
+                        codes={encodeEmail(settings.businessEmail)}
+                        fallbackLabel="Use the enquiry form"
                         className="font-medium text-[#18181b] underline decoration-black/15 underline-offset-4 transition-colors hover:text-[#4663ff]"
-                      >
-                        {settings.businessEmail}
-                      </a>
+                      />
                     </dd>
                   </div>
                 )}

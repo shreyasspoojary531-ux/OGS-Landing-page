@@ -224,7 +224,10 @@ export function buildBreadcrumbJsonLd(items: ReadonlyArray<{ name: string; pathn
 }
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
-  const json = JSON.stringify(data).replace(/</g, '\\u003c')
+  const json = JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
   return React.createElement('script', {
     type: 'application/ld+json',
     dangerouslySetInnerHTML: { __html: json },
