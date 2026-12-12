@@ -73,6 +73,7 @@ const nextConfig: NextConfig = {
     inlineCss: true,
     optimizePackageImports: ['gsap', 'lenis'],
     globalNotFound: true,
+    authInterrupts: true,
   },
   turbopack: {
     root: path.resolve(dirname),

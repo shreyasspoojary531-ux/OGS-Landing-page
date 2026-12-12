@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif, Inter } from 'next/font/google'
+import { IBM_Plex_Mono, Instrument_Sans, Inter } from 'next/font/google'
 import React from 'react'
 
+import { RuntimeErrorShield } from '@/components/errors/RuntimeErrorShield'
 import { SmoothScroll } from '@/components/ui/SmoothScroll'
 import { DEFAULT_KEYWORDS, getSiteUrl } from '@/lib/seo'
 import './globals.css'
@@ -10,14 +11,6 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
-  display: 'swap',
-})
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: 'italic',
-  variable: '--font-instrument-serif',
   display: 'swap',
 })
 
@@ -95,10 +88,20 @@ export default function FrontendLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <body>
+        <noscript>
+          <div
+            role="note"
+            className="border-b border-[#e4e4e7] bg-[#ffffff] px-4 py-3 text-center text-sm text-[#18181b]"
+          >
+            JavaScript is disabled in your browser. Core pages remain readable, while interactive
+            animations and the enquiry form require JavaScript.
+          </div>
+        </noscript>
         <SmoothScroll />
+        <RuntimeErrorShield />
         {children}
       </body>
     </html>
