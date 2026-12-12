@@ -37,7 +37,7 @@ type Props = {
   className?: string;
 };
 
-const SEG = 24; // strips per card, so the curl reads as one smooth bend
+const SEG = 12; // strips per card, balanced for smooth 60fps curl and lean DOM
 const HALF = SEG / 2;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -278,6 +278,7 @@ export function CardDeal({
         const rz = -s * 58 * v ** 1.2;
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
         el.style.visibility = t <= 0 ? "hidden" : "visible";
+        el.style.willChange = t > 0 && t < 1 ? "transform" : "auto";
 
         // Curled on its inner edge (the side facing the middle of the grid), bending away like a sheet caught by
         // the wind, and still a little curled until it's down.
@@ -415,7 +416,7 @@ export function CardDeal({
             <div
               key={i}
               data-card
-              className="absolute top-0 left-0 will-change-transform [transform-style:preserve-3d]"
+              className="absolute top-0 left-0 [transform-style:preserve-3d]"
               style={{ visibility: "hidden" }}
             >
               {/* Bent, the card is a chain of strips; flat, it's one face, so no seam shows along its edges. */}

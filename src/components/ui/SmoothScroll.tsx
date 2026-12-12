@@ -1,18 +1,10 @@
 'use client'
 
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
-
 export function SmoothScroll() {
-  const lenisRef = useRef<Lenis | null>(null)
+  const lenisRef = useRef<{ resize: () => void; destroy: () => void } | null>(null)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -20,42 +12,59 @@ export function SmoothScroll() {
       return undefined
     }
 
-    const lenis = new Lenis({
-      lerp: 0.16,
-      smoothWheel: true,
-      wheelMultiplier: 1.05,
-      touchMultiplier: 1.1,
-      autoRaf: false,
-      anchors: {
-        offset: -96,
-      },
-    })
+    let cancelled = false
+    let cleanupFn: (() => void) | null = null
 
-    lenisRef.current = lenis
+    const init = async () => {
+      if (cancelled || lenisRef.current) return
 
-    const onScroll = () => {
-      ScrollTrigger.update()
+      const { default: Lenis } = await import('lenis')
+      if (cancelled || lenisRef.current) return
+
+      const lenis = new Lenis({
+        lerp: 0.16,
+        smoothWheel: true,
+        wheelMultiplier: 1.05,
+        touchMultiplier: 1.1,
+        autoRaf: true,
+        anchors: {
+          offset: -96,
+        },
+      })
+
+      lenisRef.current = lenis
+
+      const onScroll = () => {
+        window.__ogsScrollTriggerUpdate?.()
+      }
+      lenis.on('scroll', onScroll)
+
+      cleanupFn = () => {
+        lenis.off('scroll', onScroll)
+        lenis.destroy()
+        lenisRef.current = null
+      }
     }
-    lenis.on('scroll', onScroll)
 
-    const update = (time: number) => {
-      lenis.raf(time * 1000)
+    const triggerInit = () => {
+      void init()
     }
 
-    gsap.ticker.add(update)
-    gsap.ticker.lagSmoothing(0)
+    window.addEventListener('wheel', triggerInit, { passive: true, once: true })
+    window.addEventListener('touchstart', triggerInit, { passive: true, once: true })
+    window.addEventListener('scroll', triggerInit, { passive: true, once: true })
 
     return () => {
-      gsap.ticker.remove(update)
-      lenis.off('scroll', onScroll)
-      lenis.destroy()
-      lenisRef.current = null
+      cancelled = true
+      window.removeEventListener('wheel', triggerInit)
+      window.removeEventListener('touchstart', triggerInit)
+      window.removeEventListener('scroll', triggerInit)
+      cleanupFn?.()
     }
   }, [])
 
   useEffect(() => {
     lenisRef.current?.resize()
-    ScrollTrigger.refresh()
   }, [pathname])
 
   return null

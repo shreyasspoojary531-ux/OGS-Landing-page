@@ -2,7 +2,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-import { loadGsap } from '@/lib/gsap-loader'
+import { loadGsap, onFirstInteraction, shouldReduceMotion } from '@/lib/gsap-loader'
 
 const DEFAULT_FROM = { opacity: 0, y: 40 }
 const DEFAULT_TO = { opacity: 1, y: 0 }
@@ -131,21 +131,31 @@ const SplitText: React.FC<SplitTextProps> = ({
   useEffect(() => {
     if (inRange) return undefined
     const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      const id = requestAnimationFrame(() => setInRange(true))
-      return () => cancelAnimationFrame(id)
+    if (!el) return undefined
+
+    let observer: IntersectionObserver | null = null
+    const cancelInteraction = onFirstInteraction(() => {
+      if (typeof IntersectionObserver === 'undefined') {
+        setInRange(true)
+        return
+      }
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting) {
+            setInRange(true)
+            observer?.disconnect()
+            observer = null
+          }
+        },
+        { rootMargin: '180px 0px' },
+      )
+      observer.observe(el)
+    })
+
+    return () => {
+      cancelInteraction()
+      observer?.disconnect()
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setInRange(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '40px 0px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
   }, [inRange])
 
   useEffect(() => {
@@ -189,7 +199,7 @@ const SplitText: React.FC<SplitTextProps> = ({
       onCompleteRef.current?.()
     }
 
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (shouldReduceMotion()) {
       finish()
       return undefined
     }

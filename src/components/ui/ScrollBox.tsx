@@ -1,13 +1,8 @@
 'use client'
 
-import { useGSAP } from '@gsap/react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger, useGSAP)
-}
+import { loadGsapCore, onFirstInteraction, shouldReduceMotion } from '@/lib/gsap-loader'
 
 type ScrollBoxProps = {
   children: React.ReactNode
@@ -30,16 +25,19 @@ export function ScrollBox({
 }: ScrollBoxProps) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useGSAP(
-    () => {
-      const el = ref.current
-      if (!el) return
+  useEffect(() => {
+    const el = ref.current
+    if (!el || shouldReduceMotion()) return undefined
 
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-        return
-      }
+    let cancelled = false
+    let tween: { scrollTrigger?: { kill: () => void }; kill: () => void } | null = null
+    let observer: IntersectionObserver | null = null
+    let cancelInteraction: (() => void) | null = null
 
-      gsap.fromTo(
+    const initAnimation = async () => {
+      const { gsap } = await loadGsapCore()
+      if (cancelled || !el.isConnected) return
+      tween = gsap.fromTo(
         el,
         { opacity: 0, y, scale, willChange: 'transform, opacity' },
         {
@@ -58,9 +56,35 @@ export function ScrollBox({
           },
         },
       )
-    },
-    { scope: ref, dependencies: [delay, duration, y, scale, start] },
-  )
+    }
+
+    cancelInteraction = onFirstInteraction(() => {
+      if (cancelled) return
+      if (typeof IntersectionObserver !== 'undefined') {
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0]?.isIntersecting) {
+              observer?.disconnect()
+              observer = null
+              void initAnimation()
+            }
+          },
+          { rootMargin: '180px 0px' },
+        )
+        observer.observe(el)
+      } else {
+        void initAnimation()
+      }
+    })
+
+    return () => {
+      cancelled = true
+      cancelInteraction?.()
+      observer?.disconnect()
+      tween?.scrollTrigger?.kill()
+      tween?.kill()
+    }
+  }, [delay, duration, y, scale, start])
 
   return (
     <div ref={ref} className={className}>

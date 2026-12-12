@@ -1,25 +1,15 @@
 'use client'
 
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import React, {
   Children,
   type ReactNode,
   type RefObject,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
 } from 'react'
 
-import './ScrollReveal.css'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
-
-const useIsomorphicLayoutEffect =
-  typeof window !== 'undefined' ? useLayoutEffect : useEffect
+import { loadGsapCore, onFirstInteraction, shouldReduceMotion } from '@/lib/gsap-loader'
 
 const SCRUB_SPAN = 0.5
 const RISE_MASK = 'inset(-1em -1em -0.15em -1em)'
@@ -168,213 +158,263 @@ export function ScrollReveal({
       : null
   }, [children])
 
-  const splitText = useMemo(() => {
-    if (text === null) return null
-    return text.split(/(\s+)/).map((word, index) =>
-      word.trim() === '' ? (
-        word
-      ) : (
-        <span className="scroll-reveal-word" key={index}>
-          {splitBy === 'chars' ? (
-            Array.from(word).map((char, charIndex) => (
-              <span className="scroll-reveal-piece" key={charIndex}>
-                {char}
-              </span>
-            ))
-          ) : (
-            <span className="scroll-reveal-piece">{word}</span>
-          )}
-        </span>
-      ),
-    )
-  }, [text, splitBy])
-
   const safeHighlight = highlightColor ?? ''
 
-  useIsomorphicLayoutEffect(() => {
+  useEffect(() => {
     const el = containerRef.current
     const textEl = textRef.current
-    if (!el || !textEl) return
-    if (scrollContainerRef && !scrollContainerRef.current) return
-
-    const scroller = scrollContainerRef?.current || window
-    const wrappers = Array.from(
-      el.querySelectorAll<HTMLElement>('.scroll-reveal-word'),
-    )
-    const pieces = wrappers.length
-      ? Array.from(el.querySelectorAll<HTMLElement>('.scroll-reveal-piece'))
-      : [textEl]
-    const viewportHeight = () =>
-      scroller instanceof HTMLElement
-        ? scroller.clientHeight
-        : window.innerHeight
-    const scrub = smoothing > 0 ? smoothing : true
-    const span = mode === 'enter' ? Math.max(0.05, duration) : SCRUB_SPAN
-    const gap = Math.max(0, stagger)
-    const look: PieceLook = {
-      effect,
-      masked: effect === 'rise' && wrappers.length > 0,
-      baseOpacity,
-      blur: enableBlur ? blurStrength : 0,
-      offset: baseOffset,
-      highlightColor: safeHighlight,
+    if (!el || !textEl) return undefined
+    if (scrollContainerRef && !scrollContainerRef.current) return undefined
+    if (shouldReduceMotion()) {
+      return undefined
     }
-    const mm = gsap.matchMedia()
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const order = pieces.map((_, index) => index)
-      const last = pieces.map(() => -1)
-      const state = { p: 0 }
-      let count = pieces.length
+    let cancelled = false
+    let cleanupFn: (() => void) | null = null
+    let observer: IntersectionObserver | null = null
+    let cancelInteraction: (() => void) | null = null
 
-      const measure = () => {
-        if (splitBy !== 'lines' || !wrappers.length) return
-        let line = -1
-        let top = -Infinity
-        wrappers.forEach((wrapper, index) => {
-          const next = wrapper.offsetTop
-          if (Math.abs(next - top) > 2) {
-            line += 1
-            top = next
+    const init = async () => {
+      const { gsap, ScrollTrigger } = await loadGsapCore()
+      if (cancelled || !el.isConnected) return
+
+      if (text !== null) {
+        const frag = document.createDocumentFragment()
+        for (const token of text.split(/(\s+)/)) {
+          if (token.trim() === '') {
+            frag.appendChild(document.createTextNode(token))
+          } else {
+            const wordSpan = document.createElement('span')
+            wordSpan.className = 'scroll-reveal-word'
+            if (splitBy === 'chars') {
+              for (const ch of Array.from(token)) {
+                const pieceSpan = document.createElement('span')
+                pieceSpan.className = 'scroll-reveal-piece'
+                pieceSpan.textContent = ch
+                wordSpan.appendChild(pieceSpan)
+              }
+            } else {
+              const pieceSpan = document.createElement('span')
+              pieceSpan.className = 'scroll-reveal-piece'
+              pieceSpan.textContent = token
+              wordSpan.appendChild(pieceSpan)
+            }
+            frag.appendChild(wordSpan)
           }
-          order[index] = line
-        })
-        count = line + 1
+        }
+        textEl.replaceChildren(frag)
       }
 
-      const total = () => span + Math.max(0, count - 1) * gap
-
-      const render = () => {
-        const at = state.p * total()
-        pieces.forEach((piece, index) => {
-          const t = clamp01((at - (order[index] ?? index) * gap) / span)
-          if (t === last[index]) return
-          last[index] = t
-          paintPiece(piece, t, look)
-        })
+      const scroller = scrollContainerRef?.current || window
+      const wrappers = Array.from(
+        el.querySelectorAll<HTMLElement>('.scroll-reveal-word'),
+      )
+      const pieces = wrappers.length
+        ? Array.from(el.querySelectorAll<HTMLElement>('.scroll-reveal-piece'))
+        : [textEl]
+      const viewportHeight = () =>
+        scroller instanceof HTMLElement
+          ? scroller.clientHeight
+          : window.innerHeight
+      const scrub = smoothing > 0 ? smoothing : true
+      const span = mode === 'enter' ? Math.max(0.05, duration) : SCRUB_SPAN
+      const gap = Math.max(0, stagger)
+      const look: PieceLook = {
+        effect,
+        masked: effect === 'rise' && wrappers.length > 0,
+        baseOpacity,
+        blur: enableBlur ? blurStrength : 0,
+        offset: baseOffset,
+        highlightColor: safeHighlight,
       }
+      const mm = gsap.matchMedia()
 
-      measure()
-      pieces.forEach((piece) => {
-        piece.style.willChange =
-          pieces.length > 80
-            ? ''
-            : effect === 'fade' && !baseOffset
-              ? 'opacity'
-              : 'opacity, transform'
-        piece.style.transformOrigin = effect === 'flip' ? '50% 100%' : ''
-      })
-      if (look.masked) {
-        wrappers.forEach((wrapper) => {
-          wrapper.style.clipPath = RISE_MASK
-        })
-      }
-      render()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const order = pieces.map((_, index) => index)
+        const last = pieces.map(() => -1)
+        const state = { p: 0 }
+        let count = pieces.length
 
-      if (mode === 'enter') {
-        let played = false
-        const play = () => {
-          if (played) return
-          played = true
-          gsap.to(state, {
-            p: 1,
-            duration: total(),
-            ease: 'none',
-            onUpdate: render,
+        const measure = () => {
+          if (splitBy !== 'lines' || !wrappers.length) return
+          let line = -1
+          let top = -Infinity
+          wrappers.forEach((wrapper, index) => {
+            const next = wrapper.offsetTop
+            if (Math.abs(next - top) > 2) {
+              line += 1
+              top = next
+            }
+            order[index] = line
           })
-          if (baseRotation) {
-            gsap.to(el, {
-              rotate: 0,
-              duration: Math.min(total(), 1.4),
-              ease: 'power3.out',
-            })
-          }
+          count = line + 1
         }
-        const startAt = () => {
-          const view = viewportHeight()
-          const top =
-            el.getBoundingClientRect().top -
-            (scroller instanceof HTMLElement
-              ? scroller.getBoundingClientRect().top +
-                scroller.clientTop -
-                scroller.scrollTop
-              : -window.scrollY)
-          const raw = top - view + 0.2 * Math.min(el.offsetHeight, view)
-          return Math.min(raw, ScrollTrigger.maxScroll(scroller) - 1)
+
+        const total = () => span + Math.max(0, count - 1) * gap
+
+        const render = () => {
+          const at = state.p * total()
+          pieces.forEach((piece, index) => {
+            const t = clamp01((at - (order[index] ?? index) * gap) / span)
+            if (t === last[index]) return
+            last[index] = t
+            paintPiece(piece, t, look)
+          })
         }
-        if (baseRotation) {
-          gsap.set(el, { transformOrigin: '0% 50%', rotate: baseRotation })
-        }
-        ScrollTrigger.create({
-          trigger: el,
-          scroller,
-          start: startAt,
-          onEnter: play,
-          onLeave: play,
-          onRefresh: (self) => {
-            if (self.progress > 0) play()
-          },
+
+        measure()
+        pieces.forEach((piece) => {
+          piece.style.willChange =
+            pieces.length > 80
+              ? ''
+              : effect === 'fade' && !baseOffset
+                ? 'opacity'
+                : 'opacity, transform'
+          piece.style.transformOrigin = effect === 'flip' ? '50% 100%' : ''
         })
-      } else {
-        if (baseRotation) {
-          gsap.fromTo(
-            el,
-            { transformOrigin: '0% 50%', rotate: baseRotation },
-            {
-              ease: 'none',
-              rotate: 0,
-              scrollTrigger: {
-                trigger: el,
-                scroller,
-                start: 'top bottom',
-                end: clampToScroll(rotationEnd),
-                scrub,
-              },
-            },
-          )
+        if (look.masked) {
+          wrappers.forEach((wrapper) => {
+            wrapper.style.clipPath = RISE_MASK
+          })
         }
-        gsap.to(state, {
-          p: 1,
-          ease: 'none',
-          onUpdate: render,
-          scrollTrigger: {
+        render()
+
+        if (mode === 'enter') {
+          let played = false
+          const play = () => {
+            if (played) return
+            played = true
+            gsap.to(state, {
+              p: 1,
+              duration: total(),
+              ease: 'none',
+              onUpdate: render,
+            })
+            if (baseRotation) {
+              gsap.to(el, {
+                rotate: 0,
+                duration: Math.min(total(), 1.4),
+                ease: 'power3.out',
+              })
+            }
+          }
+          const startAt = () => {
+            const view = viewportHeight()
+            const top =
+              el.getBoundingClientRect().top -
+              (scroller instanceof HTMLElement
+                ? scroller.getBoundingClientRect().top +
+                  scroller.clientTop -
+                  scroller.scrollTop
+                : -window.scrollY)
+            const raw = top - view + 0.2 * Math.min(el.offsetHeight, view)
+            return Math.min(raw, ScrollTrigger.maxScroll(scroller) - 1)
+          }
+          if (baseRotation) {
+            gsap.set(el, { transformOrigin: '0% 50%', rotate: baseRotation })
+          }
+          ScrollTrigger.create({
             trigger: el,
             scroller,
-            start: () =>
-              `top bottom-=${0.2 * Math.min(el.offsetHeight, viewportHeight())}`,
-            end: clampToScroll(wordAnimationEnd),
-            scrub,
-          },
-        })
+            start: startAt,
+            onEnter: play,
+            onLeave: play,
+            onRefresh: (self) => {
+              if (self.progress > 0) play()
+            },
+          })
+        } else {
+          if (baseRotation) {
+            gsap.fromTo(
+              el,
+              { transformOrigin: '0% 50%', rotate: baseRotation },
+              {
+                ease: 'none',
+                rotate: 0,
+                scrollTrigger: {
+                  trigger: el,
+                  scroller,
+                  start: 'top bottom',
+                  end: clampToScroll(rotationEnd),
+                  scrub,
+                },
+              },
+            )
+          }
+          gsap.to(state, {
+            p: 1,
+            ease: 'none',
+            onUpdate: render,
+            scrollTrigger: {
+              trigger: el,
+              scroller,
+              start: () =>
+                `top bottom-=${0.2 * Math.min(el.offsetHeight, viewportHeight())}`,
+              end: clampToScroll(wordAnimationEnd),
+              scrub,
+            },
+          })
+        }
+
+        const resizeObserver =
+          splitBy === 'lines' && typeof ResizeObserver !== 'undefined'
+            ? new ResizeObserver(() => {
+                measure()
+                last.fill(-1)
+                render()
+              })
+            : null
+        resizeObserver?.observe(textEl)
+
+        return () => {
+          resizeObserver?.disconnect()
+          pieces.forEach((piece) => {
+            piece.style.opacity = ''
+            piece.style.transform = ''
+            piece.style.transformOrigin = ''
+            piece.style.filter = ''
+            piece.style.color = ''
+            piece.style.willChange = ''
+          })
+          wrappers.forEach((wrapper) => {
+            wrapper.style.clipPath = ''
+          })
+        }
+      })
+
+      cleanupFn = () => {
+        mm.revert()
+        if (text !== null) {
+          textEl.textContent = text
+        }
       }
+    }
 
-      const resizeObserver =
-        splitBy === 'lines' && typeof ResizeObserver !== 'undefined'
-          ? new ResizeObserver(() => {
-              measure()
-              last.fill(-1)
-              render()
-            })
-          : null
-      resizeObserver?.observe(textEl)
-
-      return () => {
-        resizeObserver?.disconnect()
-        pieces.forEach((piece) => {
-          piece.style.opacity = ''
-          piece.style.transform = ''
-          piece.style.transformOrigin = ''
-          piece.style.filter = ''
-          piece.style.color = ''
-          piece.style.willChange = ''
-        })
-        wrappers.forEach((wrapper) => {
-          wrapper.style.clipPath = ''
-        })
+    cancelInteraction = onFirstInteraction(() => {
+      if (cancelled) return
+      if (typeof IntersectionObserver !== 'undefined') {
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0]?.isIntersecting) {
+              observer?.disconnect()
+              observer = null
+              void init()
+            }
+          },
+          { rootMargin: '180px 0px' },
+        )
+        observer.observe(el)
+      } else {
+        void init()
       }
     })
 
-    return () => mm.revert()
+    return () => {
+      cancelled = true
+      cancelInteraction?.()
+      observer?.disconnect()
+      cleanupFn?.()
+    }
   }, [
     scrollContainerRef,
     text,
@@ -398,19 +438,22 @@ export function ScrollReveal({
     containerRef.current = node
   }
 
+  const supportsAriaLabel =
+    Tag === 'h1' || Tag === 'h2' || Tag === 'h3'
+
   return (
     <Tag
       ref={setRef}
       id={id}
       className={`scroll-reveal ${containerClassName}`.trim()}
-      aria-label={text ?? undefined}
+      aria-label={supportsAriaLabel ? (text ?? undefined) : undefined}
     >
       <span
         ref={textRef}
         className={`scroll-reveal-text ${textClassName}`.trim()}
-        aria-hidden={text === null ? undefined : true}
+        aria-hidden={supportsAriaLabel && text !== null ? true : undefined}
       >
-        {splitText ?? children}
+        {children}
       </span>
     </Tag>
   )

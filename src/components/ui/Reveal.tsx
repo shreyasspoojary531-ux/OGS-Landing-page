@@ -21,19 +21,6 @@ export function Reveal({ children, delayMs = 0, className = '' }: RevealProps) {
       return () => cancelAnimationFrame(frame)
     }
 
-    const revealIfPastOrInView = () => {
-      const rect = el.getBoundingClientRect()
-      if (rect.top <= window.innerHeight * 0.96) {
-        setVisible(true)
-        return true
-      }
-      return false
-    }
-
-    if (revealIfPastOrInView()) {
-      return
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0]
@@ -41,25 +28,15 @@ export function Reveal({ children, delayMs = 0, className = '' }: RevealProps) {
         if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.96) {
           setVisible(true)
           observer.disconnect()
-          window.removeEventListener('scroll', onScroll)
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' },
     )
 
-    const onScroll = () => {
-      if (revealIfPastOrInView()) {
-        observer.disconnect()
-        window.removeEventListener('scroll', onScroll)
-      }
-    }
-
     observer.observe(el)
-    window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
       observer.disconnect()
-      window.removeEventListener('scroll', onScroll)
     }
   }, [])
 
