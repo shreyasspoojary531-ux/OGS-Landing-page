@@ -1,2 +1,11 @@
-includeVerticals: true
-items: []
+includeVerticals: false
+items:
+  - label: What We Build
+    href: /#what-we-build
+    openInNewTab: false
+  - label: About
+    href: /about
+    openInNewTab: false
+  - label: Contact
+    href: /contact
+    openInNewTab: false

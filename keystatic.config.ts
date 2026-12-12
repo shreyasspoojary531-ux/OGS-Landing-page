@@ -457,12 +457,17 @@ export default config({
       path: 'content/settings/site-settings',
       schema: {
         legalCompanyName: fields.text({ label: 'Legal Company Name' }),
+        publicLocation: fields.text({ label: 'Public Location' }),
         registeredAddress: fields.text({
           label: 'Registered Address',
           multiline: true,
         }),
         businessEmail: fields.text({ label: 'Business Email' }),
-        phone: fields.text({ label: 'Phone' }),
+        phone: fields.text({ label: 'Primary 24/7 Phone' }),
+        additionalPhones: fields.array(fields.text({ label: 'Phone Number' }), {
+          label: 'Additional Contact Numbers',
+          itemLabel: (props) => props.value || 'Phone',
+        }),
         registrationNumbers: fields.array(
           fields.object({
             label: fields.text({ label: 'Label', validation: { isRequired: true } }),

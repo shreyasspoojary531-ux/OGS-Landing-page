@@ -1,1 +1,12 @@
-columns: []
+columns:
+  - heading: Navigation
+    links:
+      - label: Home
+        href: /
+      - label: About
+        href: /about
+      - label: What We Build
+        href: /#what-we-build
+      - label: Contact
+        href: /contact
+legalNote: Technology for Everyone. Solutions for Every Industry.

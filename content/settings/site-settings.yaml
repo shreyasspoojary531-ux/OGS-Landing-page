@@ -1,4 +1,18 @@
+legalCompanyName: OGS Softwares PVT LTD
+publicLocation: Mangaluru, Karnataka, India
+businessEmail: ogssoftwares@gmail.com
+phone: '+91 76195 36983'
+additionalPhones:
+  - '+91 77608 27758'
+  - '+91 63667 69045'
+  - '+91 63614 54197'
 registrationNumbers: []
 socialLinks: []
 annualProjectTarget: 50
-showUnassignedRoadmapSlots: true
+annualTargetYear: 2027
+showUnassignedRoadmapSlots: false
+defaultSeo:
+  title: OGS Softwares | Building Technology for the Future
+  description: >-
+    OGS Softwares is a diversified technology company building games, applications, business
+    software and emerging technology solutions, with a global vision and a people-first approach.
