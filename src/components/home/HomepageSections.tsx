@@ -157,7 +157,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
 
       <div className="mx-auto w-full max-w-[90rem] px-2 text-[#18181b]/85">
         <CurvedLoop
-          marqueeText=" ✦ OGS SOFTWARES  "
+          marqueeText="OGS SOFTWARES"
           shape="arc"
           speed={2}
           curveAmount={160}
@@ -165,7 +165,8 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
           fontSize={96}
           fontWeight={700}
           letterSpacing={0}
-          separator=""
+          separator="✦"
+          separatorColor="#0a45ff"
           outline={false}
           scrollBoost={0}
           edgeFade={0.25}
