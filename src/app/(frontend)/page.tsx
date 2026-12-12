@@ -6,9 +6,13 @@ import { FloatingNavbar } from '@/components/layout/FloatingNavbar'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { getBrandLogoPath } from '@/lib/brand'
 import { readCopyDeck } from '@/lib/copy'
+import { HOMEPAGE_FAQ_ITEMS } from '@/lib/faq'
 import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildMetadata,
   buildOrganizationJsonLd,
+  buildWebPageJsonLd,
   buildWebSiteJsonLd,
   JsonLd,
 } from '@/lib/seo'
@@ -34,10 +38,26 @@ export default async function HomePage() {
     readCopyDeck(),
   ])
 
+  const pageTitle =
+    siteData.siteSettings?.defaultSeo?.title ||
+    'OGS Softwares | Building Technology for the Future'
+  const pageDescription =
+    siteData.siteSettings?.defaultSeo?.description ||
+    'OGS Softwares builds games, business software, AI systems, and enterprise projects.'
+
   return (
-    <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink)]">
-      <JsonLd data={buildOrganizationJsonLd(siteData.siteSettings)} />
+    <div id="top" className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink)]">
+      <JsonLd data={buildOrganizationJsonLd(siteData.siteSettings, brandLogoPath)} />
       <JsonLd data={buildWebSiteJsonLd()} />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          title: pageTitle,
+          description: pageDescription,
+          pathname: '/',
+        })}
+      />
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: 'Home', pathname: '/' }])} />
+      <JsonLd data={buildFaqJsonLd(HOMEPAGE_FAQ_ITEMS)} />
       <FloatingNavbar brandLogoPath={brandLogoPath} navItems={siteData.navItems} />
       <main>
         <Hero supportingCopy={copy['Hero Supporting Copy']} />

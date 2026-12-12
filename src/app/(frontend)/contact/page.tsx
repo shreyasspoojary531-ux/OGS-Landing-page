@@ -4,7 +4,7 @@ import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageShell } from '@/components/layout/PageShell'
 import { Reveal } from '@/components/ui/Reveal'
 import { readCopyDeck } from '@/lib/copy'
-import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
+import { buildBreadcrumbJsonLd, buildMetadata, buildWebPageJsonLd, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
 
 export const metadata = buildMetadata({
@@ -27,6 +27,15 @@ export default async function ContactPage() {
           { name: 'Home', pathname: '/' },
           { name: 'Contact', pathname: '/contact' },
         ])}
+      />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          type: 'ContactPage',
+          title: 'Contact OGS Softwares',
+          description:
+            'Contact OGS Softwares for general enquiries, gaming, software, and collaborations.',
+          pathname: '/contact',
+        })}
       />
 
       <section className="mx-auto w-full max-w-[72rem] px-4 pt-14 pb-20 md:px-6 md:pt-20">

@@ -4,7 +4,7 @@ import React from 'react'
 import { PageShell } from '@/components/layout/PageShell'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
 import { readCopyDeck } from '@/lib/copy'
-import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
+import { buildBreadcrumbJsonLd, buildMetadata, buildWebPageJsonLd, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
 
 const OBJECTIVES = [
@@ -91,6 +91,15 @@ export default async function AboutPage() {
           { name: 'Home', pathname: '/' },
           { name: 'About', pathname: '/about' },
         ])}
+      />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          type: 'AboutPage',
+          title: 'About OGS Softwares',
+          description:
+            'About OGS Softwares — company overview, vision, mission, and strategic objectives.',
+          pathname: '/about',
+        })}
       />
 
       <article className="mx-auto w-full max-w-[72rem] px-4 pt-10 pb-20 md:px-6 md:pt-14 md:pb-24">
