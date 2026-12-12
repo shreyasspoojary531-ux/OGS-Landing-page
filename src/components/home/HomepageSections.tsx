@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 
+import { EcosystemShowcase } from '@/components/home/EcosystemShowcase'
 import { ObjectivesAccordion } from '@/components/home/ObjectivesAccordion'
 import type { CopyDeck } from '@/lib/copy'
 
@@ -178,7 +179,10 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
         </div>
       </section>
 
-      {/* 3. Who We Serve */}
+      {/* 3. Scroll-Dealt Interactive Ecosystem Cards */}
+      <EcosystemShowcase />
+
+      {/* 4. Who We Serve */}
       <section id="who-we-serve" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-24">
         <div className="flex flex-col items-center text-center">
           <div className="ogs-badge">
