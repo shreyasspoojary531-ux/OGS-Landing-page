@@ -17,7 +17,7 @@ type TextFieldProps = FieldBaseProps & {
 }
 
 const inputBase =
-  'w-full rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-[var(--color-accent)] focus:outline-none'
+  'w-full rounded-[12px] border border-black/[0.08] bg-white px-3.5 py-2.5 text-sm text-[#18181b] placeholder:text-[#a1a1aa] shadow-[inset_0_1px_2px_rgba(0,0,0,0.025)] focus:border-[#4663ff] focus:outline-none'
 
 export function TextField({
   id,
@@ -34,7 +34,7 @@ export function TextField({
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[var(--color-ink)]">
+      <label htmlFor={id} className="block text-sm font-medium text-[#18181b]">
         {label}
         {required ? ' *' : ''}
       </label>
@@ -51,12 +51,12 @@ export function TextField({
         className={inputBase}
       />
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-xs text-[var(--color-ink-muted)]">
+        <p id={`${id}-hint`} className="text-xs text-[#71717a]">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-[#f3a6a6]">
+        <p id={`${id}-error`} role="alert" className="text-xs text-[#b91c1c]">
           {error}
         </p>
       )}
@@ -84,7 +84,7 @@ export function TextAreaField({
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[var(--color-ink)]">
+      <label htmlFor={id} className="block text-sm font-medium text-[#18181b]">
         {label}
         {required ? ' *' : ''}
       </label>
@@ -100,12 +100,12 @@ export function TextAreaField({
         className={inputBase}
       />
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-xs text-[var(--color-ink-muted)]">
+        <p id={`${id}-hint`} className="text-xs text-[#71717a]">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-[#f3a6a6]">
+        <p id={`${id}-error`} role="alert" className="text-xs text-[#b91c1c]">
           {error}
         </p>
       )}
@@ -131,7 +131,7 @@ export function SelectField({
 }: SelectFieldProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[var(--color-ink)]">
+      <label htmlFor={id} className="block text-sm font-medium text-[#18181b]">
         {label}
         {required ? ' *' : ''}
       </label>
@@ -151,48 +151,7 @@ export function SelectField({
         ))}
       </select>
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-[#f3a6a6]">
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
-
-type CheckboxFieldProps = {
-  id: string
-  name: string
-  label: string
-  required?: boolean
-  error?: string
-  defaultChecked?: boolean
-}
-
-export function CheckboxField({
-  id,
-  name,
-  label,
-  required,
-  error,
-  defaultChecked,
-}: CheckboxFieldProps) {
-  return (
-    <div className="space-y-1">
-      <label htmlFor={id} className="flex items-start gap-2.5 text-sm text-[var(--color-ink)]">
-        <input
-          id={id}
-          name={name}
-          type="checkbox"
-          required={required}
-          defaultChecked={defaultChecked}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-1 h-4 w-4 rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] accent-[var(--color-accent)]"
-        />
-        <span>{label}</span>
-      </label>
-      {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-[#f3a6a6]">
+        <p id={`${id}-error`} role="alert" className="text-xs text-[#b91c1c]">
           {error}
         </p>
       )}

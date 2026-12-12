@@ -1,6 +1,5 @@
+import Link from 'next/link'
 import React from 'react'
-
-import { SiteLink } from '@/components/ui/SiteLink'
 
 type FooterColumn = {
   heading: string
@@ -14,7 +13,6 @@ type SiteFooterProps = {
     registeredAddress?: string | null
     businessEmail?: string | null
     phone?: string | null
-    registrationNumbers?: ReadonlyArray<{ label: string; value: string }> | null
   } | null
   footer: {
     columns?: ReadonlyArray<FooterColumn> | null
@@ -23,95 +21,77 @@ type SiteFooterProps = {
 }
 
 export function SiteFooter({ siteSettings, footer }: SiteFooterProps) {
-  const defaultLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'What We Build', href: '/#what-we-build' },
-    { label: 'Contact', href: '/contact' },
-  ]
-
-  const columns =
-    footer?.columns && footer.columns.length > 0
-      ? footer.columns
-      : [{ heading: 'Navigation', links: defaultLinks }]
+  const links =
+    footer?.columns && footer.columns[0]?.links?.length
+      ? footer.columns[0].links
+      : [
+          { label: 'Home', href: '/' },
+          { label: 'About', href: '/about' },
+          { label: 'What We Build', href: '/#what-we-build' },
+          { label: 'Contact', href: '/contact' },
+        ]
 
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-canvas)] py-14 text-sm text-[var(--color-ink-muted)]">
-      <div className="mx-auto w-full max-w-[var(--container-max)] space-y-10 px-5 md:px-10">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="space-y-3 md:col-span-2">
-            <p className="font-semibold text-[var(--color-ink)]">OGS Softwares</p>
-            <p className="max-w-[52ch]">
-              Building products, platforms and technology solutions across gaming, applications,
-              business software and emerging technologies.
-            </p>
-            {siteSettings?.legalCompanyName && (
-              <p className="text-xs text-[var(--color-ink-muted)]">
-                {siteSettings.legalCompanyName}
-                {siteSettings.publicLocation ? ` · ${siteSettings.publicLocation}` : ''}
-              </p>
-            )}
-            {siteSettings?.registeredAddress && (
-              <p className="max-w-[44ch] whitespace-pre-line text-xs">
-                {siteSettings.registeredAddress}
-              </p>
-            )}
-            {siteSettings?.registrationNumbers && siteSettings.registrationNumbers.length > 0 && (
-              <dl className="space-y-1 pt-2 text-xs">
-                {siteSettings.registrationNumbers.map((reg) => (
-                  <div key={`${reg.label}-${reg.value}`} className="flex gap-2">
-                    <dt className="text-[var(--color-ink-muted)]">{reg.label}:</dt>
-                    <dd className="text-[var(--color-ink)]">{reg.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </div>
-
-          <div className="space-y-3">
-            {columns.map((col) => (
-              <div key={col.heading} className="space-y-2">
-                <p className="font-medium text-[var(--color-ink)]">{col.heading}</p>
-                <ul className="space-y-2">
-                  {col.links.map((link) => (
-                    <li key={link.href}>
-                      <SiteLink href={link.href} variant="nav">
-                        {link.label}
-                      </SiteLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <footer className="border-t border-black/[0.06] bg-[#fafafa] pt-14 pb-8">
+      <div className="mx-auto w-full max-w-[1152px] px-4 md:px-6">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-7">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-[15px] font-medium tracking-[-0.01em] text-[#18181b] transition-colors hover:text-[#4663ff]"
+              >
+                {link.label}
+              </Link>
             ))}
-          </div>
+          </nav>
 
-          <div className="space-y-3">
-            <p className="font-medium text-[var(--color-ink)]">Contact</p>
-            <ul className="space-y-2">
-              {siteSettings?.businessEmail && (
-                <li>
-                  <SiteLink href={`mailto:${siteSettings.businessEmail}`} variant="nav">
-                    {siteSettings.businessEmail}
-                  </SiteLink>
-                </li>
-              )}
-              {siteSettings?.phone && (
-                <li>
-                  <SiteLink
-                    href={`tel:${siteSettings.phone.replace(/\s+/g, '')}`}
-                    variant="nav"
-                  >
-                    {siteSettings.phone}
-                  </SiteLink>
-                </li>
-              )}
-            </ul>
-          </div>
+          {siteSettings?.legalCompanyName && (
+            <span className="text-[13px] text-[#71717a]">
+              {siteSettings.legalCompanyName}
+            </span>
+          )}
         </div>
 
-        <p className="border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-ink-muted)]">
-          {footer?.legalNote || 'Technology for Everyone. Solutions for Every Industry.'}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-[#52525b]">
+          {siteSettings?.businessEmail && (
+            <a
+              href={`mailto:${siteSettings.businessEmail}`}
+              className="transition-colors hover:text-[#18181b]"
+            >
+              Email: {siteSettings.businessEmail}
+            </a>
+          )}
+          {siteSettings?.phone && (
+            <a
+              href={`tel:${siteSettings.phone.replace(/\s+/g, '')}`}
+              className="transition-colors hover:text-[#18181b]"
+            >
+              Phone: {siteSettings.phone}
+            </a>
+          )}
+          {siteSettings?.publicLocation && <span>{siteSettings.publicLocation}</span>}
+          {siteSettings?.registeredAddress && <span>{siteSettings.registeredAddress}</span>}
+        </div>
+
+        <div className="mt-12 overflow-hidden text-center md:mt-16" aria-hidden="true">
+          <div className="ogs-footer-watermark">OGS Softwares</div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.05] pt-6 text-[12.5px] text-[#71717a]">
+          <p>
+            © {new Date().getFullYear()} {siteSettings?.legalCompanyName || 'OGS Softwares'}.{' '}
+            {footer?.legalNote || 'Technology for Everyone. Solutions for Every Industry.'}
+          </p>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1.5 font-medium text-[#52525b] transition-colors hover:text-[#18181b]"
+          >
+            <span>Back to top</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
       </div>
     </footer>
   )

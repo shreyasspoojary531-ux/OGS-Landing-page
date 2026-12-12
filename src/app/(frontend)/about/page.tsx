@@ -1,39 +1,39 @@
+import Link from 'next/link'
 import React from 'react'
 
+import { ObjectivesAccordion } from '@/components/home/ObjectivesAccordion'
 import { PageShell } from '@/components/layout/PageShell'
-import { Button } from '@/components/ui/Button'
-import { SectionWrapper } from '@/components/ui/SectionWrapper'
 import { readCopyDeck } from '@/lib/copy'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 
 const OBJECTIVES = [
   {
-    title: '1. Innovation',
+    title: 'Innovation',
     description:
       'Explore new ideas, technologies and approaches, turning them into products and solutions that create practical value.',
   },
   {
-    title: '2. Global expansion',
+    title: 'Global expansion',
     description:
       'Build products, capabilities and relationships with the ambition to serve customers and markets internationally.',
   },
   {
-    title: '3. Diversification',
+    title: 'Diversification',
     description:
       'Develop across gaming, AI, applications, software and specialised technology sectors to build a resilient and varied ecosystem.',
   },
   {
-    title: '4. Industry transformation',
+    title: 'Industry transformation',
     description:
       'Support individuals and organisations in using technology to improve products, services, experiences and operations.',
   },
   {
-    title: '5. Excellence',
+    title: 'Excellence',
     description:
       'Maintain a strong focus on quality, performance, security, reliability and user experience.',
   },
   {
-    title: '6. Sustainable growth',
+    title: 'Sustainable growth',
     description:
       'Build long-term capabilities, trusted relationships and a business that can evolve across industries and generations of technology.',
   },
@@ -63,63 +63,76 @@ export default async function AboutPage() {
         ])}
       />
 
-      <SectionWrapper bordered={false}>
-        <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-ink)] md:text-4xl">
-          About OGS Softwares
-        </h1>
-        <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-[var(--color-ink-muted)]">
-          {aboutIntro}
-        </p>
-      </SectionWrapper>
-
-      <SectionWrapper heading="Company overview">
-        <p className="max-w-[68ch] whitespace-pre-line text-base leading-relaxed text-[var(--color-ink-muted)]">
-          {aboutBody}
-        </p>
-      </SectionWrapper>
-
-      <SectionWrapper heading="Our vision and mission">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-            <h3 className="text-xs font-medium text-[var(--color-ink-muted)]">Our vision</h3>
-            <p className="mt-3 text-base leading-relaxed text-[var(--color-ink)]">{vision}</p>
+      <section className="mx-auto w-full max-w-[1152px] px-4 pt-14 pb-16 md:px-6 md:pt-20">
+        <div className="flex flex-col items-center text-center">
+          <div className="ogs-badge">
+            <span className="ogs-badge-pill">
+              <span className="ogs-badge-dot" aria-hidden="true" />
+              <span>About</span>
+            </span>
+            <span className="ogs-badge-text">Company profile &amp; purpose</span>
           </div>
-          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-            <h3 className="text-xs font-medium text-[var(--color-ink-muted)]">Our mission</h3>
-            <p className="mt-3 text-base leading-relaxed text-[var(--color-ink)]">{mission}</p>
+
+          <h1 className="ogs-section-title mt-6 max-w-[780px]">
+            About OGS Softwares
+          </h1>
+          <p className="mt-5 max-w-[640px] text-[16.5px] leading-relaxed text-[#52525b]">
+            {aboutIntro}
+          </p>
+        </div>
+
+        <div className="ogs-surface-card mt-14 p-8 md:p-12">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#18181b]">
+            Company overview
+          </h2>
+          <p className="mt-4 max-w-[72ch] whitespace-pre-line text-[15px] leading-[1.7] text-[#52525b]">
+            {aboutBody}
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="ogs-surface-card p-7 md:p-8">
+            <span className="text-xs font-medium text-[#4663ff]">Our vision</span>
+            <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{vision}</p>
+          </div>
+          <div className="ogs-surface-card p-7 md:p-8">
+            <span className="text-xs font-medium text-[#4663ff]">Our mission</span>
+            <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{mission}</p>
           </div>
         </div>
-      </SectionWrapper>
 
-      <SectionWrapper heading="Our objectives">
-        <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {OBJECTIVES.map((obj) => (
-            <div key={obj.title} className="border-t border-[var(--color-border)] pt-4">
-              <dt className="text-base font-semibold text-[var(--color-ink)]">{obj.title}</dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                {obj.description}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-16">
+          <h2 className="mb-8 text-center text-2xl font-medium tracking-[-0.03em] text-[#18181b]">
+            Our objectives
+          </h2>
+          <ObjectivesAccordion items={OBJECTIVES} />
+        </div>
 
         {peopleTrust && (
-          <div className="mt-10 border-t border-[var(--color-border)] pt-8">
-            <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+          <div className="ogs-surface-card mt-12 p-7 text-center md:p-9">
+            <h2 className="text-lg font-semibold text-[#18181b]">
               People, trust and relationships
-            </h3>
-            <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-muted)]">
+            </h2>
+            <p className="mx-auto mt-3 max-w-[68ch] text-[14.5px] leading-relaxed text-[#52525b]">
               {peopleTrust}
             </p>
+            <div className="mt-7 flex justify-center">
+              <Link href="/contact" className="ogs-btn-dark">
+                <span>Contact Us</span>
+                <svg className="ogs-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.2 8H12.4M8.8 4.4L12.4 8L8.8 11.6"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            </div>
           </div>
         )}
-
-        <div className="mt-10">
-          <Button href="/contact" variant="primary">
-            Contact Us
-          </Button>
-        </div>
-      </SectionWrapper>
+      </section>
     </PageShell>
   )
 }

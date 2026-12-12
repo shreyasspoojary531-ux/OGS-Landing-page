@@ -2,8 +2,6 @@ import React from 'react'
 
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageShell } from '@/components/layout/PageShell'
-import { SectionWrapper } from '@/components/ui/SectionWrapper'
-import { SiteLink } from '@/components/ui/SiteLink'
 import { readCopyDeck } from '@/lib/copy'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
@@ -29,74 +27,91 @@ export default async function ContactPage() {
           { name: 'Contact', pathname: '/contact' },
         ])}
       />
-      <SectionWrapper bordered={false}>
-        <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-ink)] md:text-4xl">
-          {contactHeading}
-        </h1>
-        {contactCopy && (
-          <p className="mt-4 max-w-[68ch] whitespace-pre-line text-base leading-relaxed text-[var(--color-ink-muted)]">
-            {contactCopy}
-          </p>
-        )}
-      </SectionWrapper>
 
-      <SectionWrapper>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
-            <h2 className="text-xl font-semibold text-[var(--color-ink)]">Contact details</h2>
-            <dl className="space-y-4 text-sm">
+      <section className="mx-auto w-full max-w-[1152px] px-4 pt-14 pb-20 md:px-6 md:pt-20">
+        <div className="flex flex-col items-center text-center">
+          <div className="ogs-badge">
+            <span className="ogs-badge-pill">
+              <span className="ogs-badge-dot" aria-hidden="true" />
+              <span>Contact</span>
+            </span>
+            <span className="ogs-badge-text">Direct enquiry</span>
+          </div>
+
+          <h1 className="ogs-section-title mt-6 max-w-[780px]">{contactHeading}</h1>
+          {contactCopy && (
+            <p className="mt-5 max-w-[620px] whitespace-pre-line text-[15.5px] leading-relaxed text-[#52525b]">
+              {contactCopy}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-14 grid gap-8 lg:grid-cols-12">
+          <div className="ogs-surface-card p-7 md:p-8 lg:col-span-5">
+            <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#18181b]">
+              Contact details
+            </h2>
+            <dl className="mt-6 space-y-5 text-sm">
               {settings?.legalCompanyName && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">Company</dt>
-                  <dd className="mt-1 font-medium text-[var(--color-ink)]">
-                    {settings.legalCompanyName}
-                  </dd>
+                  <dt className="text-xs font-medium text-[#71717a]">Company</dt>
+                  <dd className="mt-1 font-medium text-[#18181b]">{settings.legalCompanyName}</dd>
                 </div>
               )}
               {settings?.businessEmail && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">Business email</dt>
+                  <dt className="text-xs font-medium text-[#71717a]">Business email</dt>
                   <dd className="mt-1">
-                    <SiteLink href={`mailto:${settings.businessEmail}`}>
+                    <a
+                      href={`mailto:${settings.businessEmail}`}
+                      className="font-medium text-[#18181b] underline decoration-black/15 underline-offset-4 hover:text-[#4663ff]"
+                    >
                       {settings.businessEmail}
-                    </SiteLink>
+                    </a>
                   </dd>
                 </div>
               )}
               {settings?.phone && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">Primary 24/7 contact</dt>
+                  <dt className="text-xs font-medium text-[#71717a]">Primary 24/7 contact</dt>
                   <dd className="mt-1">
-                    <SiteLink href={`tel:${settings.phone.replace(/\s+/g, '')}`}>
+                    <a
+                      href={`tel:${settings.phone.replace(/\s+/g, '')}`}
+                      className="font-medium text-[#18181b] hover:text-[#4663ff]"
+                    >
                       {settings.phone}
-                    </SiteLink>
+                    </a>
                   </dd>
                 </div>
               )}
               {additionalPhones.length > 0 && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">
+                  <dt className="text-xs font-medium text-[#71717a]">
                     Additional contact numbers
                   </dt>
-                  <dd className="mt-1 flex flex-col gap-1">
+                  <dd className="mt-1.5 flex flex-col gap-1.5">
                     {additionalPhones.map((num) => (
-                      <SiteLink key={num} href={`tel:${num.replace(/\s+/g, '')}`}>
+                      <a
+                        key={num}
+                        href={`tel:${num.replace(/\s+/g, '')}`}
+                        className="text-[#3f3f46] hover:text-[#18181b]"
+                      >
                         {num}
-                      </SiteLink>
+                      </a>
                     ))}
                   </dd>
                 </div>
               )}
               {settings?.publicLocation && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">Location</dt>
-                  <dd className="mt-1 text-[var(--color-ink)]">{settings.publicLocation}</dd>
+                  <dt className="text-xs font-medium text-[#71717a]">Location</dt>
+                  <dd className="mt-1 text-[#3f3f46]">{settings.publicLocation}</dd>
                 </div>
               )}
               {settings?.registeredAddress && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">Registered address</dt>
-                  <dd className="mt-1 whitespace-pre-line text-[var(--color-ink)]">
+                  <dt className="text-xs font-medium text-[#71717a]">Registered address</dt>
+                  <dd className="mt-1 whitespace-pre-line text-[#3f3f46]">
                     {settings.registeredAddress}
                   </dd>
                 </div>
@@ -104,8 +119,8 @@ export default async function ContactPage() {
             </dl>
           </div>
 
-          <div className="lg:col-span-7">
-            <h2 className="mb-6 text-xl font-semibold text-[var(--color-ink)]">
+          <div className="ogs-surface-card p-7 md:p-8 lg:col-span-7">
+            <h2 className="mb-6 text-lg font-semibold tracking-[-0.02em] text-[#18181b]">
               Send an enquiry
             </h2>
             <EnquiryForm
@@ -114,7 +129,7 @@ export default async function ContactPage() {
             />
           </div>
         </div>
-      </SectionWrapper>
+      </section>
     </PageShell>
   )
 }

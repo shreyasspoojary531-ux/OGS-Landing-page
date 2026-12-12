@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Script from 'next/script'
 import React, { useRef, useState } from 'react'
 
-import { Button } from '@/components/ui/Button'
 import {
   SelectField,
   TextAreaField,
@@ -240,9 +239,18 @@ export function EnquiryForm({
       )}
 
       <div>
-        <Button type="submit" variant="primary" disabled={submitting}>
-          {submitting ? 'Sending Enquiry' : 'Send Enquiry'}
-        </Button>
+        <button type="submit" className="ogs-btn-dark" disabled={submitting}>
+          <span>{submitting ? 'Sending Enquiry' : 'Send Enquiry'}</span>
+          <svg className="ogs-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3.2 8H12.4M8.8 4.4L12.4 8L8.8 11.6"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </div>
     </form>
   )

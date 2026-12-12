@@ -1,7 +1,7 @@
+import Link from 'next/link'
 import React from 'react'
 
-import { Button } from '@/components/ui/Button'
-import { SectionWrapper } from '@/components/ui/SectionWrapper'
+import { ObjectivesAccordion } from '@/components/home/ObjectivesAccordion'
 import type { CopyDeck } from '@/lib/copy'
 
 type HomepageSectionsProps = {
@@ -51,187 +51,240 @@ const AUDIENCES = [
 ] as const
 
 export function HomepageSections({ copy }: HomepageSectionsProps) {
-  const introHeading =
-    copy['Homepage Introduction Heading'] ||
-    'Technology Built Around People, Possibilities and Progress.'
   const introBody = copy['Homepage'] || ''
-  const whatWeBuildHeading =
-    copy['What We Build Heading'] || 'One Technology Ecosystem. Multiple Possibilities.'
   const whatWeBuildIntro =
     copy['What We Build Intro'] ||
     'Our current work is focused on three broad areas, with room to expand into new technologies and industries as opportunities develop.'
   const gamingCopy = copy['Gaming and Game Development'] || ''
   const softwareCopy = copy['Applications and Business Software'] || ''
   const aiCopy = copy['AI and Emerging Technologies'] || ''
-  const whoWeServeHeading =
-    copy['Who We Serve Heading'] ||
-    'Technology for Different People, Needs and Industries.'
   const whoWeServeIntro = copy['Who We Serve Intro'] || ''
   const whoWeServeNote = copy['Who We Serve Note'] || ''
   const vision = copy['Vision'] || ''
   const mission = copy['Mission'] || ''
   const peopleTrust = copy['People and Trust'] || ''
-  const closingHeading =
-    copy['Closing CTA Heading'] ||
-    'Ideas Become Possibilities When We Build Together.'
-  const closingCopy = copy['Closing CTA Copy'] || ''
+  const closingCopy =
+    copy['Closing CTA Copy'] ||
+    'Whether you are exploring a product idea, looking for a technology solution or interested in collaborating, connect with OGS Softwares.'
 
   return (
     <>
-      <SectionWrapper id="introduction">
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-ink)] md:text-3xl">
-              {introHeading}
-            </h2>
+      {/* 1. What We Build — 3 sculpted porcelain cards (Image 1) */}
+      <section id="what-we-build" className="mx-auto w-full max-w-[1152px] px-4 py-20 md:px-6 md:py-28">
+        <div className="flex flex-col items-center text-center">
+          <div className="ogs-badge">
+            <span className="ogs-badge-pill">
+              <span className="ogs-badge-dot" aria-hidden="true" />
+              <span>What We Build</span>
+            </span>
+            <span className="ogs-badge-text">Three core focus areas</span>
           </div>
-          <div className="md:col-span-7">
-            <p className="max-w-[68ch] whitespace-pre-line text-base leading-relaxed text-[var(--color-ink-muted)]">
-              {introBody}
-            </p>
-          </div>
-        </div>
-      </SectionWrapper>
 
-      <SectionWrapper id="what-we-build" heading={whatWeBuildHeading}>
-        <p className="mb-10 max-w-[68ch] text-base text-[var(--color-ink-muted)]">
-          {whatWeBuildIntro}
-        </p>
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[#3b55e6]">Primary focus</span>
-              <span className="font-code text-xs text-[var(--color-ink-muted)]">OG-001–050</span>
-            </div>
-            <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+          <h2 className="ogs-section-title mt-6 max-w-[780px]">
+            One Technology Ecosystem.
+            <br />
+            Multiple Possibilities.
+          </h2>
+          <p className="mt-4 max-w-[580px] text-[15.5px] leading-relaxed text-[#52525b]">
+            {whatWeBuildIntro}
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <div className="ogs-surface-card p-7 md:p-8">
+            <span className="ogs-icon-bevel" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M10 3.2L11.4 7.6L15.8 9L11.4 10.4L10 14.8L8.6 10.4L4.2 9L8.6 7.6L10 3.2Z"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinejoin="round"
+                />
+                <circle cx="15" cy="4.5" r="1" fill="currentColor" />
+              </svg>
+            </span>
+            <h3 className="mt-7 text-[18px] font-medium tracking-[-0.02em] text-[#18181b]">
               Gaming and Game Development
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-              {gamingCopy}
-            </p>
+            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#52525b]">{gamingCopy}</p>
           </div>
 
-          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[var(--color-ink-muted)]">
-                Second priority
-              </span>
-            </div>
-            <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+          <div className="ogs-surface-card p-7 md:p-8">
+            <span className="ogs-icon-bevel" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M3.5 13.5L8 9L11 12L16.5 6.5M16.5 6.5H12.5M16.5 6.5V10.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <h3 className="mt-7 text-[18px] font-medium tracking-[-0.02em] text-[#18181b]">
               Applications and Business Software
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-              {softwareCopy}
-            </p>
+            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#52525b]">{softwareCopy}</p>
           </div>
 
-          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[var(--color-ink-muted)]">
-                Strategic stream
-              </span>
-            </div>
-            <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+          <div className="ogs-surface-card p-7 md:p-8">
+            <span className="ogs-icon-bevel" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M10 3L15.5 5.4V9.8C15.5 13.2 13.1 16 10 17C6.9 16 4.5 13.2 4.5 9.8V5.4L10 3Z"
+                  stroke="currentColor"
+                  strokeWidth="1.45"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M7.8 10L9.4 11.6L12.6 8.4"
+                  stroke="currentColor"
+                  strokeWidth="1.45"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <h3 className="mt-7 text-[18px] font-medium tracking-[-0.02em] text-[#18181b]">
               AI and Emerging Technologies
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-              {aiCopy}
-            </p>
+            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#52525b]">{aiCopy}</p>
           </div>
         </div>
-      </SectionWrapper>
+      </section>
 
-      <SectionWrapper id="who-we-serve" heading={whoWeServeHeading}>
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-4 md:col-span-5">
-            <p className="max-w-[68ch] text-base leading-relaxed text-[var(--color-ink-muted)]">
-              {whoWeServeIntro}
-            </p>
-            {whoWeServeNote && (
-              <p className="max-w-[68ch] text-sm text-[var(--color-ink-muted)]">
-                {whoWeServeNote}
-              </p>
-            )}
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2 md:col-span-7">
-            {AUDIENCES.map((item) => (
-              <li
-                key={item}
-                className="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-ink)]"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </SectionWrapper>
-
-      <SectionWrapper id="vision" heading="Vision, mission and objectives">
-        <div className="space-y-12">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-              <h3 className="text-xs font-medium text-[var(--color-ink-muted)]">Vision</h3>
-              <p className="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
-                {vision}
-              </p>
-            </div>
-            <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-              <h3 className="text-xs font-medium text-[var(--color-ink-muted)]">Mission</h3>
-              <p className="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
-                {mission}
-              </p>
-            </div>
-          </div>
-
-          <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {STRATEGIC_OBJECTIVES.map((obj) => (
-              <div
-                key={obj.title}
-                className="border-t border-[var(--color-border)] pt-4"
-              >
-                <dt className="text-base font-semibold text-[var(--color-ink)]">
-                  {obj.title}
-                </dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                  {obj.description}
-                </dd>
+      {/* 2. Company Introduction & Audience */}
+      <section id="introduction" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-24">
+        <div className="ogs-surface-card p-8 md:p-12">
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="space-y-4 md:col-span-5">
+              <div className="ogs-badge">
+                <span className="ogs-badge-pill">
+                  <span className="ogs-badge-dot" aria-hidden="true" />
+                  <span>About OGS</span>
+                </span>
+                <span className="ogs-badge-text">Company overview</span>
               </div>
-            ))}
-          </dl>
-
-          {peopleTrust && (
-            <div className="border-t border-[var(--color-border)] pt-8">
-              <h3 className="text-lg font-semibold text-[var(--color-ink)]">
-                People, trust and relationships
-              </h3>
-              <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-muted)]">
-                {peopleTrust}
+              <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#18181b] md:text-3xl">
+                Technology Built Around People, Possibilities and Progress.
+              </h2>
+            </div>
+            <div className="md:col-span-7">
+              <p className="whitespace-pre-line text-[15px] leading-[1.7] text-[#52525b]">
+                {introBody}
               </p>
             </div>
-          )}
+          </div>
         </div>
-      </SectionWrapper>
+      </section>
 
-      <SectionWrapper id="connect">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <div className="space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-ink)] md:text-3xl">
-              {closingHeading}
-            </h2>
-            <p className="max-w-[62ch] text-base text-[var(--color-ink-muted)]">
-              {closingCopy}
-            </p>
+      {/* 3. Who We Serve */}
+      <section id="who-we-serve" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-24">
+        <div className="flex flex-col items-center text-center">
+          <div className="ogs-badge">
+            <span className="ogs-badge-pill">
+              <span className="ogs-badge-dot" aria-hidden="true" />
+              <span>Who We Serve</span>
+            </span>
+            <span className="ogs-badge-text">Broad, purpose-built reach</span>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button href="/contact" variant="primary">
-              Get in Touch
-            </Button>
-            <Button href="/about" variant="secondary">
-              About OGS Softwares
-            </Button>
+          <h2 className="ogs-section-title mt-6 max-w-[780px]">
+            Technology for Different People,
+            <br />
+            Needs and Industries.
+          </h2>
+          <p className="mt-4 max-w-[620px] text-[15.5px] leading-relaxed text-[#52525b]">
+            {whoWeServeIntro}
+          </p>
+        </div>
+
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {AUDIENCES.map((item, idx) => (
+            <li
+              key={item}
+              className="ogs-accordion-item flex items-center gap-3.5 px-5 py-4 text-[14.5px] font-medium text-[#18181b]"
+            >
+              <span className="ogs-accordion-num" aria-hidden="true">
+                {idx + 1}
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        {whoWeServeNote && (
+          <p className="mt-6 text-center text-[13.5px] text-[#71717a]">{whoWeServeNote}</p>
+        )}
+      </section>
+
+      {/* 4. Purpose: Vision, Mission & Interactive Objectives Accordion (Image 3) */}
+      <section id="vision" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-28">
+        <div className="flex flex-col items-center text-center">
+          <div className="ogs-badge">
+            <span className="ogs-badge-pill">
+              <span className="ogs-badge-dot" aria-hidden="true" />
+              <span>Objectives</span>
+            </span>
+            <span className="ogs-badge-text">Vision, mission &amp; six pillars</span>
+          </div>
+          <h2 className="ogs-section-title mt-6 max-w-[740px]">
+            Purpose &amp; strategic direction.
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="ogs-surface-card p-7 md:p-8">
+            <span className="text-xs font-medium text-[#4663ff]">Our Vision</span>
+            <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{vision}</p>
+          </div>
+          <div className="ogs-surface-card p-7 md:p-8">
+            <span className="text-xs font-medium text-[#4663ff]">Our Mission</span>
+            <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{mission}</p>
           </div>
         </div>
-      </SectionWrapper>
+
+        <div className="mt-12">
+          <ObjectivesAccordion items={STRATEGIC_OBJECTIVES} />
+        </div>
+
+        {peopleTrust && (
+          <p className="mx-auto mt-10 max-w-[680px] text-center text-[14px] leading-relaxed text-[#71717a]">
+            {peopleTrust}
+          </p>
+        )}
+      </section>
+
+      {/* 5. Grid-Framed Closing CTA (Image 2) */}
+      <section id="connect" className="ogs-closing-band">
+        <div className="ogs-closing-grid" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center text-center">
+          <h2 className="ogs-section-title">
+            Ideas Become Possibilities
+            <br />
+            When We Build Together.
+          </h2>
+          <p className="mt-4 max-w-[500px] text-[15.5px] leading-relaxed text-[#52525b]">
+            {closingCopy}
+          </p>
+          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row">
+            <Link href="/contact" className="ogs-btn-dark">
+              <span>Get in Touch</span>
+              <svg className="ogs-btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M3.2 8H12.4M8.8 4.4L12.4 8L8.8 11.6"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+            <Link href="/about" className="ogs-btn-light">
+              About OGS Softwares
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
