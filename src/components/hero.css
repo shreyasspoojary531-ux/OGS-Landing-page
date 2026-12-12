@@ -114,6 +114,10 @@
   color: #36363c;
 }
 
+.hero-subtitle-mobile {
+  display: none;
+}
+
 .hero-actions {
   margin-top: 2.125rem;
   display: flex;
@@ -216,6 +220,14 @@
     max-width: 344px;
     font-size: 15px;
     line-height: 1.5;
+  }
+
+  .hero-subtitle-desktop {
+    display: none;
+  }
+
+  .hero-subtitle-mobile {
+    display: inline;
   }
 
   .hero-actions {

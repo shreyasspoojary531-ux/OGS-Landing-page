@@ -3,9 +3,19 @@ import React from 'react'
 
 type HeroProps = {
   supportingCopy?: string | null
+  mobileSupportingCopy?: string | null
 }
 
-export function Hero({ supportingCopy }: HeroProps) {
+const DEFAULT_SUPPORTING_COPY =
+  'OGS Softwares builds products, platforms and solutions across gaming, artificial intelligence, software, applications and emerging industries. We bring people, technology and ideas together to create useful experiences, support businesses and open new possibilities.'
+
+const DEFAULT_MOBILE_SUPPORTING_COPY =
+  'OGS Softwares builds products and solutions across gaming, AI, software and emerging industries.'
+
+export function Hero({ supportingCopy, mobileSupportingCopy }: HeroProps) {
+  const fullCopy = supportingCopy || DEFAULT_SUPPORTING_COPY
+  const shortCopy = mobileSupportingCopy || DEFAULT_MOBILE_SUPPORTING_COPY
+
   return (
     <section className="hero-root" aria-label="Hero">
       <div className="hero-grid-bg" aria-hidden="true" />
@@ -29,8 +39,8 @@ export function Hero({ supportingCopy }: HeroProps) {
             </h1>
 
             <p className="hero-subtitle">
-              {supportingCopy ||
-                'OGS Softwares builds products, platforms and solutions across gaming, artificial intelligence, software, applications and emerging industries. We bring people, technology and ideas together to create useful experiences, support businesses and open new possibilities.'}
+              <span className="hero-subtitle-desktop">{fullCopy}</span>
+              <span className="hero-subtitle-mobile">{shortCopy}</span>
             </p>
 
             <div className="hero-actions">
