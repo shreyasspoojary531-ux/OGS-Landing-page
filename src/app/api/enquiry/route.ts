@@ -52,14 +52,19 @@ async function verifyTurnstile(token: string, secret: string, ip: string): Promi
     response: token,
     remoteip: ip,
   })
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: body.toString(),
-  })
-  if (!res.ok) return false
-  const data = (await res.json()) as { success?: boolean }
-  return Boolean(data.success)
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!res.ok) return false
+    const data = (await res.json()) as { success?: boolean }
+    return Boolean(data.success)
+  } catch {
+    return false
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -170,20 +175,32 @@ export async function POST(req: NextRequest) {
     .filter((line): line is string => line !== null)
     .join('\n')
 
-  const resendResponse = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: env.ENQUIRY_FROM_EMAIL,
-      to: [recipient],
-      reply_to: data.email,
-      subject: `[OGS Softwares] ${data.type} enquiry from ${data.name}`,
-      text: emailText,
-    }),
-  })
+  let resendResponse: Response
+  try {
+    resendResponse = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: env.ENQUIRY_FROM_EMAIL,
+        to: [recipient],
+        reply_to: data.email,
+        subject: `[OGS Softwares] ${data.type} enquiry from ${data.name}`,
+        text: emailText,
+      }),
+      signal: AbortSignal.timeout(8000),
+    })
+  } catch {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: 'Email service did not respond in time. Try again shortly.',
+      },
+      { status: 504 },
+    )
+  }
 
   if (!resendResponse.ok) {
     return NextResponse.json(

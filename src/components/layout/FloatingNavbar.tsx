@@ -1,9 +1,9 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 
+import { SafeImage } from '@/components/ui/SafeImage'
 import type { NavLinkItem } from '@/lib/site-data'
 
 type FloatingNavbarProps = {
@@ -41,28 +41,33 @@ export function FloatingNavbar({ brandLogoPath, navItems }: FloatingNavbarProps)
           { label: 'Contact', href: '/contact' },
         ]
 
+  const defaultBrandMark = (
+    <svg className="ogs-brand-svg" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M12 4.5L19.6 18.8H15.3L12 12.1L8.7 18.8H4.4L12 4.5Z"
+        fill="currentColor"
+      />
+      <circle cx="12" cy="17.6" r="1.7" fill="currentColor" />
+    </svg>
+  )
+
   return (
     <header className="ogs-nav-wrap">
       <div className="ogs-nav-pill">
         <Link href="/" className="ogs-brand" aria-label="OGS Softwares">
           <span className="ogs-brand-badge" aria-hidden="true">
             {brandLogoPath ? (
-              <Image
+              <SafeImage
                 src={brandLogoPath}
                 alt="OGS Softwares"
                 width={18}
                 height={18}
                 className="ogs-brand-img"
                 priority
+                fallback={defaultBrandMark}
               />
             ) : (
-              <svg className="ogs-brand-svg" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M12 4.5L19.6 18.8H15.3L12 12.1L8.7 18.8H4.4L12 4.5Z"
-                  fill="currentColor"
-                />
-                <circle cx="12" cy="17.6" r="1.7" fill="currentColor" />
-              </svg>
+              defaultBrandMark
             )}
           </span>
           <span className="ogs-brand-text">OGS Softwares</span>

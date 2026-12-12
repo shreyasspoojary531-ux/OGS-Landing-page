@@ -1,17 +1,11 @@
 'use client'
 
-import { useGSAP } from '@gsap/react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText as GSAPSplitText } from 'gsap/SplitText'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP)
-}
+import { loadGsap } from '@/lib/gsap-loader'
 
-const DEFAULT_FROM: gsap.TweenVars = { opacity: 0, y: 40 }
-const DEFAULT_TO: gsap.TweenVars = { opacity: 1, y: 0 }
+const DEFAULT_FROM = { opacity: 0, y: 40 }
+const DEFAULT_TO = { opacity: 1, y: 0 }
 const STIFFNESS = 180
 const DAMPING = 19
 const KICK = 0.024
@@ -36,8 +30,8 @@ export type SplitTextProps = {
   duration?: number
   ease?: string | ((t: number) => number)
   splitType?: string
-  from?: gsap.TweenVars
-  to?: gsap.TweenVars
+  from?: Record<string, unknown>
+  to?: Record<string, unknown>
   threshold?: number
   rootMargin?: string
   textAlign?: React.CSSProperties['textAlign']
@@ -57,7 +51,11 @@ export type SplitTextProps = {
 const getEffect = (
   effect: SplitTextEffect,
   em: number,
-): { from: gsap.TweenVars; to: gsap.TweenVars; ease: string | ((t: number) => number) } => {
+): {
+  from: Record<string, unknown>
+  to: Record<string, unknown>
+  ease: string | ((t: number) => number)
+} => {
   switch (effect) {
     case 'fade':
       return { from: { opacity: 0 }, to: { opacity: 1 }, ease: 'power2.inOut' }
@@ -123,7 +121,7 @@ const SplitText: React.FC<SplitTextProps> = ({
   const onCompleteRef = useRef(onLetterAnimationComplete)
   const liveRef = useRef({ trigger, hoverEffect, accentColor })
   const [fontsLoaded, setFontsLoaded] = useState(fontsAreLoaded)
-  const [ready, setReady] = useState(false)
+  const [inRange, setInRange] = useState(trigger === 'load')
 
   useIsoLayoutEffect(() => {
     onCompleteRef.current = onLetterAnimationComplete
@@ -131,11 +129,44 @@ const SplitText: React.FC<SplitTextProps> = ({
   })
 
   useEffect(() => {
+    if (inRange) return undefined
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      const id = requestAnimationFrame(() => setInRange(true))
+      return () => cancelAnimationFrame(id)
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInRange(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '40px 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [inRange])
+
+  useEffect(() => {
     if (fontsLoaded) return undefined
     let active = true
-    document.fonts.ready.then(() => {
-      if (active) setFontsLoaded(true)
-    })
+    if (!document.fonts?.ready) {
+      const id = requestAnimationFrame(() => {
+        if (active) setFontsLoaded(true)
+      })
+      return () => {
+        active = false
+        cancelAnimationFrame(id)
+      }
+    }
+    document.fonts.ready
+      .then(() => {
+        if (active) setFontsLoaded(true)
+      })
+      .catch(() => {
+        if (active) setFontsLoaded(true)
+      })
     return () => {
       active = false
     }
@@ -144,27 +175,30 @@ const SplitText: React.FC<SplitTextProps> = ({
   const serializedFrom = from ? JSON.stringify(from) : ''
   const serializedTo = to ? JSON.stringify(to) : ''
 
-  useGSAP(
-    () => {
-      const el = ref.current
-      if (!el || !text || !fontsLoaded) return
-      el.getBoundingClientRect()
-      if (!fontsAreLoaded()) {
-        setFontsLoaded(false)
-        return
-      }
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !text || !fontsLoaded || !inRange) return undefined
+    if (!fontsAreLoaded()) {
+      const id = requestAnimationFrame(() => setFontsLoaded(false))
+      return () => cancelAnimationFrame(id)
+    }
 
-      const finish = () => {
-        if (completedTextRef.current === text) return
-        completedTextRef.current = text
-        onCompleteRef.current?.()
-      }
+    const finish = () => {
+      if (completedTextRef.current === text) return
+      completedTextRef.current = text
+      onCompleteRef.current?.()
+    }
 
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-        setReady(true)
-        finish()
-        return
-      }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      finish()
+      return undefined
+    }
+
+    let cancelled = false
+    let cleanupFn: (() => void) | null = null
+
+    void loadGsap().then(({ gsap, ScrollTrigger, SplitText: GSAPSplitText }) => {
+      if (cancelled || !el.isConnected) return
 
       const startPct = (1 - threshold) * 100
       const marginMatch = /^(-?\d+(?:\.\d+)?)(px|em|rem|%)?$/.exec(rootMargin)
@@ -380,6 +414,7 @@ const SplitText: React.FC<SplitTextProps> = ({
         smartWrap: true,
         autoSplit: splitType === 'lines',
         mask: mask ? unit : undefined,
+        aria: tag === 'p' || tag === 'span' ? 'none' : 'auto',
         linesClass: 'split-line',
         wordsClass: 'split-word',
         charsClass: 'split-char',
@@ -415,7 +450,6 @@ const SplitText: React.FC<SplitTextProps> = ({
           return intro
         },
       })
-      setReady(true)
       if (revealed) queue()
 
       el.addEventListener('pointerenter', onEnter)
@@ -423,7 +457,7 @@ const SplitText: React.FC<SplitTextProps> = ({
       el.addEventListener('pointerleave', onLeave)
       el.addEventListener('click', onClick)
 
-      return () => {
+      cleanupFn = () => {
         cancelAnimationFrame(raf)
         queued?.kill()
         busy?.kill()
@@ -439,30 +473,34 @@ const SplitText: React.FC<SplitTextProps> = ({
         })
         splitInstance.revert()
       }
-    },
-    {
-      dependencies: [
-        text,
-        delay,
-        duration,
-        ease,
-        splitType,
-        serializedFrom,
-        serializedTo,
-        threshold,
-        rootMargin,
-        staggerFrom,
-        mask,
-        effect,
-        trigger,
-        loop,
-        loopDelay,
-        fontsLoaded,
-      ],
-      scope: ref,
-      revertOnUpdate: true,
-    },
-  )
+    })
+
+    return () => {
+      cancelled = true
+      cleanupFn?.()
+    }
+  }, [
+    text,
+    delay,
+    duration,
+    ease,
+    splitType,
+    serializedFrom,
+    serializedTo,
+    from,
+    to,
+    threshold,
+    rootMargin,
+    staggerFrom,
+    mask,
+    effect,
+    trigger,
+    loop,
+    loopDelay,
+    tag,
+    fontsLoaded,
+    inRange,
+  ])
 
   const Tag = (tag || 'p') as React.ElementType
   const clip =
@@ -482,7 +520,6 @@ const SplitText: React.FC<SplitTextProps> = ({
         wordWrap: 'break-word',
         color,
         cursor: trigger === 'click' ? 'pointer' : undefined,
-        visibility: ready ? undefined : 'hidden',
       }}
     >
       {text}

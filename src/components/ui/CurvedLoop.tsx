@@ -215,9 +215,13 @@ const CurvedLoop: React.FC<CurvedLoopProps> = ({
     measure()
     let active = true
     const fonts = document.fonts
-    fonts?.ready.then(() => {
-      if (active) measure()
-    })
+    fonts?.ready
+      .then(() => {
+        if (active) measure()
+      })
+      .catch(() => {
+        if (active) measure()
+      })
     fonts?.addEventListener?.('loadingdone', measure)
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
     if (observer && svgRef.current) observer.observe(svgRef.current)

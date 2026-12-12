@@ -38,34 +38,74 @@ export function EnquiryForm({
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSubmitting(true)
     setSuccessMessage(null)
     setErrors({})
 
     const formData = new FormData(e.currentTarget)
     const payload = {
       type: String(formData.get('type') || defaultType),
-      name: String(formData.get('name') || ''),
-      organisation: String(formData.get('organisation') || ''),
-      email: String(formData.get('email') || ''),
-      phone: String(formData.get('phone') || ''),
-      message: String(formData.get('message') || ''),
+      name: String(formData.get('name') || '').trim(),
+      organisation: String(formData.get('organisation') || '').trim(),
+      email: String(formData.get('email') || '').trim(),
+      phone: String(formData.get('phone') || '').trim(),
+      message: String(formData.get('message') || '').trim(),
       consent: formData.get('consent') === 'on',
       companyWebsite: String(formData.get('companyWebsite') || ''),
       turnstileToken: String(formData.get('cf-turnstile-response') || ''),
     }
+
+    const clientErrors: FieldErrors = {}
+    if (payload.name.length < 2) {
+      clientErrors.name = 'Enter your full name (at least 2 characters).'
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      clientErrors.email = 'Enter a valid email address.'
+    }
+    if (payload.message.length < 10) {
+      clientErrors.message = 'Provide a brief message (at least 10 characters).'
+    }
+    if (!payload.consent) {
+      clientErrors.consent = 'Confirm consent to submit your enquiry.'
+    }
+
+    if (Object.keys(clientErrors).length > 0) {
+      setErrors({
+        ...clientErrors,
+        form: 'Check the highlighted fields and try again.',
+      })
+      return
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      window.dispatchEvent(new CustomEvent('ogs:network-error'))
+      setErrors({
+        form: 'You appear to be offline. Reconnect to the internet and try again.',
+      })
+      return
+    }
+
+    setSubmitting(true)
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000)
 
     try {
       const response = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       })
 
-      const data = (await response.json()) as {
+      let data: {
         ok?: boolean
         message?: string
         fieldErrors?: FieldErrors
+      } = {}
+
+      try {
+        data = (await response.json()) as typeof data
+      } catch {
+        data = {}
       }
 
       if (!response.ok || !data.ok) {
@@ -80,11 +120,19 @@ export function EnquiryForm({
         data.message || 'Your enquiry has been sent to OGS Softwares.',
       )
       formRef.current?.reset()
-    } catch {
-      setErrors({
-        form: 'Network error while sending your enquiry. Check your connection and try again.',
-      })
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setErrors({
+          form: 'The request timed out before completing. Check your connection and try again.',
+        })
+      } else {
+        window.dispatchEvent(new CustomEvent('ogs:network-error'))
+        setErrors({
+          form: 'Network error while sending your enquiry. Check your connection and try again.',
+        })
+      }
     } finally {
+      window.clearTimeout(timeoutId)
       setSubmitting(false)
     }
   }
