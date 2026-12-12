@@ -1,7 +1,7 @@
 import React from 'react'
 
+import { FloatingNavbar } from '@/components/layout/FloatingNavbar'
 import { SiteFooter } from '@/components/layout/SiteFooter'
-import { SiteHeader } from '@/components/layout/SiteHeader'
 import { getBrandLogoPath } from '@/lib/brand'
 import { getSiteData } from '@/lib/site-data'
 
@@ -16,9 +16,9 @@ export async function PageShell({ children }: PageShellProps) {
   ])
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink)]">
-      <SiteHeader brandLogoPath={brandLogoPath} navItems={siteData.navItems} />
-      <main className="flex-1">{children}</main>
+    <div id="top" className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink)]">
+      <FloatingNavbar brandLogoPath={brandLogoPath} navItems={siteData.navItems} />
+      <main className="flex-1 pt-[76px] md:pt-[90px]">{children}</main>
       <SiteFooter
         siteSettings={siteData.siteSettings}
         footer={siteData.footer}

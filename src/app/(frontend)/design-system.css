@@ -1,26 +1,31 @@
 /* Shared Sculpted Bevel & Architectural Design System */
 
 .ogs-nav-wrap {
-  position: relative;
-  width: 100%;
-  max-width: 1152px;
-  margin: 0 auto;
-  z-index: 40;
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  padding: 0 24px;
+  z-index: 50;
+  pointer-events: none;
 }
 
 .ogs-nav-pill {
+  pointer-events: auto;
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
   height: 64px;
   padding: 8px 10px 8px 16px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.94);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    0 14px 36px -6px rgba(0, 0, 0, 0.07),
+    0 14px 36px -6px rgba(0, 0, 0, 0.075),
     0 4px 12px -2px rgba(0, 0, 0, 0.035),
     0 0 0 1px rgba(0, 0, 0, 0.045);
   backdrop-filter: blur(14px);
@@ -269,10 +274,11 @@
 }
 
 .ogs-mobile-drawer {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-  right: 0;
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: 1152px;
+  margin: 10px auto 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -487,9 +493,30 @@
   mask-image: radial-gradient(ellipse 64% 68% at 50% 50%, #000 35%, transparent 92%);
 }
 
+/* Subtle circular arrow button beside text link (Image 1 mobile) */
+.ogs-circle-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 2px 6px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.045);
+  color: #18181b;
+  transition: transform 0.15s ease;
+}
+
+a:hover .ogs-circle-arrow {
+  transform: translateX(2px);
+}
+
 /* Giant Watermark Footer (Image 2) */
 .ogs-footer-watermark {
-  font-size: clamp(3rem, 10.6vw, 9.2rem);
+  font-size: clamp(2.65rem, 11.4vw, 9.2rem);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 0.92;
@@ -507,6 +534,11 @@
 }
 
 @media (max-width: 767px) {
+  .ogs-nav-wrap {
+    top: 12px;
+    padding: 0 14px;
+  }
+
   .ogs-nav-pill {
     grid-template-columns: 1fr auto;
     height: 60px;
@@ -531,6 +563,11 @@
   }
 
   .ogs-closing-band {
-    padding: 72px 16px;
+    padding: 64px 16px;
+  }
+
+  .ogs-section-title {
+    font-size: 1.85rem;
+    line-height: 1.1;
   }
 }

@@ -29,6 +29,7 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
   }
 
   body {

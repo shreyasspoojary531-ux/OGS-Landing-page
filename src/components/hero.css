@@ -56,7 +56,7 @@
   flex-direction: column;
   align-items: center;
   min-height: 100vh;
-  padding: 22px 24px 0;
+  padding: 96px 24px 0;
 }
 
 .hero-stage {
@@ -66,7 +66,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px 0 84px;
+  padding: 20px 0 84px;
 }
 
 .hero-center {
@@ -142,11 +142,11 @@
 
   .hero-shell {
     min-height: auto;
-    padding: 14px 16px 56px;
+    padding: 88px 16px 52px;
   }
 
   .hero-stage {
-    padding: 40px 0 0;
+    padding: 26px 0 0;
   }
 
   .hero-title {

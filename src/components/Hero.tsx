@@ -3,21 +3,13 @@
 import Link from 'next/link'
 import React from 'react'
 
-import { FloatingNavbar } from '@/components/layout/FloatingNavbar'
-import type { NavLinkItem } from '@/lib/site-data'
 import './hero.css'
 
 type HeroProps = {
-  brandLogoPath: string | null
-  navItems: NavLinkItem[]
   supportingCopy?: string | null
 }
 
-export function Hero({
-  brandLogoPath,
-  navItems,
-  supportingCopy,
-}: HeroProps) {
+export function Hero({ supportingCopy }: HeroProps) {
   return (
     <section className="hero-root" aria-label="Hero">
       <div className="hero-grid-bg" aria-hidden="true" />
@@ -25,8 +17,6 @@ export function Hero({
       <div className="hero-bottom-fade" aria-hidden="true" />
 
       <div className="hero-shell">
-        <FloatingNavbar brandLogoPath={brandLogoPath} navItems={navItems} />
-
         <div className="hero-stage">
           <div className="hero-center" id="top">
             <div className="ogs-badge">

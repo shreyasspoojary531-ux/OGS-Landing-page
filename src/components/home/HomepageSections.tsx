@@ -247,6 +247,27 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
           <ObjectivesAccordion items={STRATEGIC_OBJECTIVES} />
         </div>
 
+        <div className="mt-10 flex flex-col items-center gap-2 text-center">
+          <p className="text-[14.5px] text-[#52525b]">Have any other questions?</p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2.5 text-[15px] font-medium text-[#18181b] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#4663ff]"
+          >
+            <span>Contact us</span>
+            <span className="ogs-circle-arrow" aria-hidden="true">
+              <svg className="h-3 w-3" viewBox="0 0 14 14" fill="none">
+                <path
+                  d="M2.5 7H11.5M8 3.5L11.5 7L8 10.5"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          </Link>
+        </div>
+
         {peopleTrust && (
           <p className="mx-auto mt-10 max-w-[680px] text-center text-[14px] leading-relaxed text-[#71717a]">
             {peopleTrust}
