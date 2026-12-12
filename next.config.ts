@@ -69,6 +69,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  experimental: {
+    inlineCss: true,
+    optimizePackageImports: ['gsap', 'lenis'],
+    globalNotFound: true,
+  },
   turbopack: {
     root: path.resolve(dirname),
   },
