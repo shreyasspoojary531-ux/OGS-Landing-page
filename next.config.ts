@@ -35,18 +35,37 @@ function loadCmsRedirects() {
   }
 }
 
+const isDev = process.env.NODE_ENV !== 'production'
+const isHttpsSite = (process.env.NEXT_PUBLIC_SITE_URL || '').startsWith('https://')
+
 const cspDirectives = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "media-src 'self' https://d8j0ntlcm91z4.cloudfront.net",
+  "media-src 'self'",
+  "object-src 'none'",
   "frame-src 'self' https://www.youtube-nocookie.com https://challenges.cloudflare.com",
   "connect-src 'self' https://api.github.com https://github.com https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
+  ...(isHttpsSite && !isDev ? ['upgrade-insecure-requests'] : []),
+].join('; ')
+
+const keystaticCspDirectives = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: blob: https://avatars.githubusercontent.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "object-src 'none'",
+  "connect-src 'self' https://api.github.com https://github.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  ...(isHttpsSite && !isDev ? ['upgrade-insecure-requests'] : []),
 ].join('; ')
 
 const securityHeaders = [
@@ -59,13 +78,18 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=()',
+    value:
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()',
   },
   { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
 ]
 
 const nextConfig: NextConfig = {
   compress: true,
+  poweredByHeader: false,
+  productionBrowserSourceMaps: false,
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
@@ -73,7 +97,6 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   experimental: {
-    inlineCss: true,
     optimizePackageImports: ['gsap', 'lenis'],
     globalNotFound: true,
     authInterrupts: true,
@@ -89,6 +112,14 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: '/keystatic/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: keystaticCspDirectives },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       },
       {
         source: '/images/:path*',
