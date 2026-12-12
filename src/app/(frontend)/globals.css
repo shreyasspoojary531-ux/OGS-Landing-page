@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./design-system.css";
+@import "../../components/hero.css";
+@import "../../components/ui/ScrollReveal.css";
 
 :root {
   --color-canvas: #fafafa;
@@ -33,8 +35,17 @@
     scroll-padding-top: 6rem;
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
   html.lenis.lenis-smooth {
     scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
   }
 
   @media (min-width: 768px) {

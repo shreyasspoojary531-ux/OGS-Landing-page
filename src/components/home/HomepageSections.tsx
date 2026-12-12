@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import React from 'react'
+import React, { Suspense } from 'react'
 
-import { EcosystemShowcase } from '@/components/home/EcosystemShowcase'
+import { EcosystemShowcaseLazy as EcosystemShowcase } from '@/components/home/EcosystemShowcaseLazy'
 import { ObjectivesAccordion } from '@/components/home/ObjectivesAccordion'
-import CurvedLoop from '@/components/ui/CurvedLoop'
+import { CurvedLoopLazy as CurvedLoop } from '@/components/ui/CurvedLoopLazy'
 import { Reveal } from '@/components/ui/Reveal'
 import { ScrollBox } from '@/components/ui/ScrollBox'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
@@ -139,28 +139,34 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-[90rem] px-2 text-[#18181b]/85">
-        <CurvedLoop
-          marqueeText="OGS SOFTWARES"
-          shape="arc"
-          speed={2}
-          curveAmount={160}
-          direction="right"
-          fontSize={96}
-          fontWeight={700}
-          letterSpacing={0}
-          separator="✦"
-          separatorColor="#0a45ff"
-          outline={false}
-          scrollBoost={0}
-          edgeFade={0.25}
-          interactive={true}
-          pauseOnHover
-        />
-      </div>
+      <Suspense fallback={null}>
+        <div className="mx-auto w-full max-w-[90rem] px-2 text-[#18181b]/85">
+          <CurvedLoop
+            marqueeText="OGS SOFTWARES"
+            shape="arc"
+            speed={2}
+            curveAmount={160}
+            direction="right"
+            fontSize={96}
+            fontWeight={700}
+            letterSpacing={0}
+            separator="✦"
+            separatorColor="#0a45ff"
+            outline={false}
+            scrollBoost={0}
+            edgeFade={0.25}
+            interactive={true}
+            pauseOnHover
+          />
+        </div>
+      </Suspense>
 
       {/* 2. Company Introduction */}
-      <section id="introduction" className="mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-24">
+      <Suspense fallback={null}>
+      <section
+        id="introduction"
+        className="ogs-below-fold mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-24"
+      >
         <ScrollBox y={44} scale={0.96} duration={0.9}>
           <div className="ogs-surface-card p-8 md:p-12">
           <div className="grid gap-10 md:grid-cols-12">
@@ -197,12 +203,19 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
         </div>
         </ScrollBox>
       </section>
+      </Suspense>
 
       {/* 3. Scroll-Dealt Interactive Ecosystem Cards */}
-      <EcosystemShowcase />
+      <Suspense fallback={null}>
+        <EcosystemShowcase />
+      </Suspense>
 
       {/* 4. FAQ */}
-      <section id="faq" className="mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-28">
+      <Suspense fallback={null}>
+      <section
+        id="faq"
+        className="ogs-below-fold mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-28"
+      >
         <div className="flex flex-col items-center text-center">
           <div className="ogs-badge">
             <span className="ogs-badge-pill">
@@ -267,9 +280,11 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
           </div>
         </Reveal>
       </section>
+      </Suspense>
 
       {/* 5. Grid-Framed Closing CTA */}
-      <section id="connect" className="ogs-closing-band">
+      <Suspense fallback={null}>
+      <section id="connect" className="ogs-closing-band ogs-below-fold">
         <div className="ogs-closing-grid" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex max-w-[47.5rem] flex-col items-center text-center">
           <ScrollReveal
@@ -318,6 +333,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
           </ScrollBox>
         </div>
       </section>
+      </Suspense>
     </>
   )
 }

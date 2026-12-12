@@ -1,10 +1,14 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 
-import { SafeImage } from '@/components/ui/SafeImage'
 import type { NavLinkItem } from '@/lib/site-data'
+
+const SafeImage = dynamic(() =>
+  import('@/components/ui/SafeImage').then((mod) => mod.SafeImage),
+)
 
 type FloatingNavbarProps = {
   brandLogoPath: string | null

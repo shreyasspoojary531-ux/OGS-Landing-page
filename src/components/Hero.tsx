@@ -1,9 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import React from 'react'
-
-import './hero.css'
 
 type HeroProps = {
   supportingCopy?: string | null

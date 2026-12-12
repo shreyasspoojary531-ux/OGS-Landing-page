@@ -482,6 +482,11 @@
 }
 
 /* Scroll Reveal & Gentle Entrance Animations */
+.ogs-below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
 .ogs-reveal {
   opacity: 0;
   transform: translateY(14px);
