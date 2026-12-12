@@ -3,6 +3,7 @@ import React from 'react'
 
 import { EcosystemShowcase } from '@/components/home/EcosystemShowcase'
 import { ObjectivesAccordion } from '@/components/home/ObjectivesAccordion'
+import CurvedLoop from '@/components/ui/CurvedLoop'
 import { Reveal } from '@/components/ui/Reveal'
 import { ScrollBox } from '@/components/ui/ScrollBox'
 import { ScrollReveal } from '@/components/ui/ScrollReveal'
@@ -153,6 +154,25 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
           </ScrollBox>
         </div>
       </section>
+
+      <div className="mx-auto w-full max-w-[90rem] px-2 text-[#18181b]/85">
+        <CurvedLoop
+          marqueeText=" ✦ OGS SOFTWARES  "
+          shape="arc"
+          speed={2}
+          curveAmount={160}
+          direction="right"
+          fontSize={96}
+          fontWeight={700}
+          letterSpacing={0}
+          separator=""
+          outline={false}
+          scrollBoost={0}
+          edgeFade={0.25}
+          interactive={true}
+          pauseOnHover
+        />
+      </div>
 
       {/* 2. Company Introduction */}
       <section id="introduction" className="mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-24">
