@@ -15,7 +15,7 @@ export function ObjectivesAccordion({ items }: ObjectivesAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <div className="mx-auto w-full max-w-[760px] space-y-3.5">
+    <div className="mx-auto w-full max-w-[47.5rem] space-y-3.5">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx
         return (
@@ -33,7 +33,7 @@ export function ObjectivesAccordion({ items }: ObjectivesAccordionProps) {
                 <span className="ogs-accordion-num" aria-hidden="true">
                   {idx + 1}
                 </span>
-                <span className="text-[15.5px] font-medium tracking-[-0.015em] text-[#18181b] md:text-[16.5px]">
+                <span className="text-[0.96875rem] font-medium tracking-[-0.015em] text-[#18181b] md:text-[1.03125rem]">
                   {item.title}
                 </span>
               </button>
@@ -65,7 +65,7 @@ export function ObjectivesAccordion({ items }: ObjectivesAccordionProps) {
             </div>
             <div className={`ogs-accordion-body ${isOpen ? 'is-open' : ''}`}>
               <div className="ogs-accordion-inner">
-                <p className="pt-3 pl-12 pr-10 text-[14.5px] leading-relaxed text-[#52525b]">
+                <p className="pt-3 pl-12 pr-10 text-[0.90625rem] leading-relaxed text-[#52525b]">
                   {item.description}
                 </p>
               </div>

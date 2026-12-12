@@ -64,7 +64,7 @@ export default async function AboutPage() {
         ])}
       />
 
-      <section className="mx-auto w-full max-w-[1152px] px-4 pt-14 pb-16 md:px-6 md:pt-20">
+      <section className="mx-auto w-full max-w-[72rem] px-4 pt-14 pb-16 md:px-6 md:pt-20">
         <div className="flex flex-col items-center text-center">
           <div className="ogs-badge">
             <span className="ogs-badge-pill">
@@ -74,10 +74,10 @@ export default async function AboutPage() {
             <span className="ogs-badge-text">Company profile &amp; purpose</span>
           </div>
 
-          <h1 className="ogs-section-title mt-6 max-w-[780px]">
+          <h1 className="ogs-section-title mt-6 max-w-[48.75rem]">
             About OGS Softwares
           </h1>
-          <p className="mt-5 max-w-[640px] text-[16.5px] leading-relaxed text-[#52525b]">
+          <p className="mt-5 max-w-[40rem] text-[1.03125rem] leading-relaxed text-[#52525b]">
             {aboutIntro}
           </p>
         </div>
@@ -87,7 +87,7 @@ export default async function AboutPage() {
             <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#18181b]">
               Company overview
             </h2>
-            <p className="mt-4 max-w-[72ch] whitespace-pre-line text-[15px] leading-[1.7] text-[#52525b]">
+            <p className="mt-4 max-w-[72ch] whitespace-pre-line text-[0.9375rem] leading-[1.7] text-[#52525b]">
               {aboutBody}
             </p>
           </div>
@@ -97,13 +97,13 @@ export default async function AboutPage() {
           <Reveal delayMs={0}>
             <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
               <span className="text-xs font-medium text-[#4663ff]">Our vision</span>
-              <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{vision}</p>
+              <p className="mt-3 text-[0.96875rem] leading-[1.65] text-[#18181b]">{vision}</p>
             </div>
           </Reveal>
           <Reveal delayMs={80}>
             <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
               <span className="text-xs font-medium text-[#4663ff]">Our mission</span>
-              <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{mission}</p>
+              <p className="mt-3 text-[0.96875rem] leading-[1.65] text-[#18181b]">{mission}</p>
             </div>
           </Reveal>
         </div>
@@ -123,7 +123,7 @@ export default async function AboutPage() {
               <h2 className="text-lg font-semibold text-[#18181b]">
                 People, trust and relationships
               </h2>
-              <p className="mx-auto mt-3 max-w-[68ch] text-[14.5px] leading-relaxed text-[#52525b]">
+              <p className="mx-auto mt-3 max-w-[68ch] text-[0.90625rem] leading-relaxed text-[#52525b]">
                 {peopleTrust}
               </p>
               <div className="mt-7 flex justify-center">

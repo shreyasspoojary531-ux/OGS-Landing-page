@@ -28,8 +28,15 @@
   html {
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    font-size: 16px;
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 20px;
+    }
   }
 
   body {

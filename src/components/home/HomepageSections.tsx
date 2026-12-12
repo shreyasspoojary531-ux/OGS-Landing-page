@@ -53,7 +53,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
   return (
     <>
       {/* 1. What We Build — 3 sculpted porcelain cards */}
-      <section id="what-we-build" className="mx-auto w-full max-w-[1152px] px-4 py-20 md:px-6 md:py-28">
+      <section id="what-we-build" className="mx-auto w-full max-w-[72rem] px-4 py-20 md:px-6 md:py-28">
         <Reveal>
           <div className="flex flex-col items-center text-center">
             <div className="ogs-badge">
@@ -64,12 +64,12 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
               <span className="ogs-badge-text">Three core focus areas</span>
             </div>
 
-            <h2 className="ogs-section-title mt-6 max-w-[780px]">
+            <h2 className="ogs-section-title mt-6 max-w-[48.75rem]">
               One Technology Ecosystem.
               <br />
               Multiple Possibilities.
             </h2>
-            <p className="mt-4 max-w-[580px] text-[15.5px] leading-relaxed text-[#52525b]">
+            <p className="mt-4 max-w-[36.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]">
               {whatWeBuildIntro}
             </p>
           </div>
@@ -89,10 +89,10 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
                   <circle cx="15" cy="4.5" r="1" fill="currentColor" />
                 </svg>
               </span>
-              <h3 className="mt-7 text-[18px] font-medium tracking-[-0.02em] text-[#18181b]">
+              <h3 className="mt-7 text-[1.125rem] font-medium tracking-[-0.02em] text-[#18181b]">
                 Gaming and Game Development
               </h3>
-              <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#52525b]">{gamingCopy}</p>
+              <p className="mt-2.5 text-[0.90625rem] leading-[1.6] text-[#52525b]">{gamingCopy}</p>
             </div>
           </Reveal>
 
@@ -109,10 +109,10 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
                   />
                 </svg>
               </span>
-              <h3 className="mt-7 text-[18px] font-medium tracking-[-0.02em] text-[#18181b]">
+              <h3 className="mt-7 text-[1.125rem] font-medium tracking-[-0.02em] text-[#18181b]">
                 Applications and Business Software
               </h3>
-              <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#52525b]">{softwareCopy}</p>
+              <p className="mt-2.5 text-[0.90625rem] leading-[1.6] text-[#52525b]">{softwareCopy}</p>
             </div>
           </Reveal>
 
@@ -135,17 +135,17 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
                   />
                 </svg>
               </span>
-              <h3 className="mt-7 text-[18px] font-medium tracking-[-0.02em] text-[#18181b]">
+              <h3 className="mt-7 text-[1.125rem] font-medium tracking-[-0.02em] text-[#18181b]">
                 AI and Emerging Technologies
               </h3>
-              <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#52525b]">{aiCopy}</p>
+              <p className="mt-2.5 text-[0.90625rem] leading-[1.6] text-[#52525b]">{aiCopy}</p>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* 2. Company Introduction */}
-      <section id="introduction" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-24">
+      <section id="introduction" className="mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-24">
         <Reveal>
           <div className="ogs-surface-card p-8 md:p-12">
             <div className="grid gap-10 md:grid-cols-12">
@@ -162,7 +162,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
                 </h2>
               </div>
               <div className="md:col-span-7">
-                <p className="whitespace-pre-line text-[15px] leading-[1.7] text-[#52525b]">
+                <p className="whitespace-pre-line text-[0.9375rem] leading-[1.7] text-[#52525b]">
                   {introBody}
                 </p>
               </div>
@@ -175,7 +175,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
       <EcosystemShowcase />
 
       {/* 4. FAQ */}
-      <section id="faq" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-28">
+      <section id="faq" className="mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-28">
         <Reveal>
           <div className="flex flex-col items-center text-center">
             <div className="ogs-badge">
@@ -185,7 +185,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
               </span>
               <span className="ogs-badge-text">Frequently asked questions</span>
             </div>
-            <h2 className="ogs-section-title mt-6 max-w-[740px]">
+            <h2 className="ogs-section-title mt-6 max-w-[46.25rem]">
               Questions, answered.
             </h2>
           </div>
@@ -199,10 +199,10 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
 
         <Reveal delayMs={100}>
           <div className="mt-10 flex flex-col items-center gap-2 text-center">
-            <p className="text-[14.5px] text-[#52525b]">Have any other questions?</p>
+            <p className="text-[0.90625rem] text-[#52525b]">Have any other questions?</p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2.5 text-[15px] font-medium text-[#18181b] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#4663ff]"
+              className="inline-flex items-center gap-2.5 text-[0.9375rem] font-medium text-[#18181b] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#4663ff]"
             >
               <span>Contact us</span>
               <span className="ogs-circle-arrow" aria-hidden="true">
@@ -225,13 +225,13 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
       <section id="connect" className="ogs-closing-band">
         <div className="ogs-closing-grid" aria-hidden="true" />
         <Reveal>
-          <div className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center text-center">
+          <div className="relative z-10 mx-auto flex max-w-[47.5rem] flex-col items-center text-center">
             <h2 className="ogs-section-title">
               Ideas Become Possibilities
               <br />
               When We Build Together.
             </h2>
-            <p className="mt-4 max-w-[500px] text-[15.5px] leading-relaxed text-[#52525b]">
+            <p className="mt-4 max-w-[31.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]">
               {closingCopy}
             </p>
             <div className="mt-8 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row">

@@ -33,14 +33,14 @@ export function SiteFooter({ siteSettings, footer }: SiteFooterProps) {
 
   return (
     <footer className="border-t border-black/[0.06] bg-[#fafafa] pt-12 pb-8 md:pt-14">
-      <div className="mx-auto w-full max-w-[1152px] px-4 md:px-6">
+      <div className="mx-auto w-full max-w-[72rem] px-4 md:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-7 gap-y-2">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[15px] font-medium tracking-[-0.01em] text-[#18181b] transition-colors hover:text-[#4663ff]"
+                className="text-[0.9375rem] font-medium tracking-[-0.01em] text-[#18181b] transition-colors hover:text-[#4663ff]"
               >
                 {link.label}
               </Link>
@@ -48,13 +48,13 @@ export function SiteFooter({ siteSettings, footer }: SiteFooterProps) {
           </nav>
 
           {siteSettings?.legalCompanyName && (
-            <span className="text-[13px] text-[#71717a]">
+            <span className="text-[0.8125rem] text-[#71717a]">
               {siteSettings.legalCompanyName}
             </span>
           )}
         </div>
 
-        <div className="mt-5 flex flex-col gap-2 text-[13.5px] text-[#52525b] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+        <div className="mt-5 flex flex-col gap-2 text-[0.84375rem] text-[#52525b] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
           {siteSettings?.businessEmail && (
             <a
               href={`mailto:${siteSettings.businessEmail}`}
@@ -79,7 +79,7 @@ export function SiteFooter({ siteSettings, footer }: SiteFooterProps) {
           <div className="ogs-footer-watermark">OGS Softwares</div>
         </div>
 
-        <div className="mt-4 flex flex-col items-start gap-2.5 border-t border-black/[0.05] pt-6 text-[12.5px] text-[#71717a] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col items-start gap-2.5 border-t border-black/[0.05] pt-6 text-[0.78125rem] text-[#71717a] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {siteSettings?.legalCompanyName || 'OGS Softwares'}.{' '}
             {footer?.legalNote || 'Technology for Everyone. Solutions for Every Industry.'}

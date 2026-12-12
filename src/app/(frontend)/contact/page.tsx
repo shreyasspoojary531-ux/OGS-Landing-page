@@ -29,7 +29,7 @@ export default async function ContactPage() {
         ])}
       />
 
-      <section className="mx-auto w-full max-w-[1152px] px-4 pt-14 pb-20 md:px-6 md:pt-20">
+      <section className="mx-auto w-full max-w-[72rem] px-4 pt-14 pb-20 md:px-6 md:pt-20">
         <div className="flex flex-col items-center text-center">
           <div className="ogs-badge">
             <span className="ogs-badge-pill">
@@ -39,9 +39,9 @@ export default async function ContactPage() {
             <span className="ogs-badge-text">Direct enquiry</span>
           </div>
 
-          <h1 className="ogs-section-title mt-6 max-w-[780px]">{contactHeading}</h1>
+          <h1 className="ogs-section-title mt-6 max-w-[48.75rem]">{contactHeading}</h1>
           {contactCopy && (
-            <p className="mt-5 max-w-[620px] whitespace-pre-line text-[15.5px] leading-relaxed text-[#52525b]">
+            <p className="mt-5 max-w-[38.75rem] whitespace-pre-line text-[0.96875rem] leading-relaxed text-[#52525b]">
               {contactCopy}
             </p>
           )}
