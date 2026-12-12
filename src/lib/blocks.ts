@@ -41,10 +41,6 @@ export const pageBlocks = {
     label: 'Project List',
     schema: fields.object({
       heading: fields.text({ label: 'Heading' }),
-      vertical: fields.relationship({
-        label: 'Filter by Vertical (optional)',
-        collection: 'verticals',
-      }),
       featuredOnly: fields.checkbox({
         label: 'Featured Only',
         defaultValue: false,

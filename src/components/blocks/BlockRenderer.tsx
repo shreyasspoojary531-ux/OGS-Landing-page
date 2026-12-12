@@ -18,7 +18,6 @@ type BlockRendererProps = {
     code: string
     title: string
     status: string
-    vertical: string
     featured?: boolean | null
     shortDescription?: string | null
   }>
@@ -82,7 +81,6 @@ export function BlockRenderer({
 
         if (block.discriminant === 'projectList') {
           const heading = typeof val.heading === 'string' ? val.heading : 'Projects'
-          const filterVertical = typeof val.vertical === 'string' ? val.vertical : null
           const featuredOnly = Boolean(val.featuredOnly)
           const selected = Array.isArray(val.projects)
             ? val.projects.filter((s): s is string => typeof s === 'string')
@@ -92,7 +90,6 @@ export function BlockRenderer({
             selected.length > 0
               ? projects.filter((p) => selected.includes(p.slug))
               : projects.filter((p) => {
-                  if (filterVertical && p.vertical !== filterVertical) return false
                   if (featuredOnly && !p.featured) return false
                   return true
                 })

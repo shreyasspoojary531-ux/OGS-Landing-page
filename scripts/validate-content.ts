@@ -70,7 +70,6 @@ function validateBlocks(
   contextLabel: string,
   projectMap: Map<string, { published: boolean }>,
   peopleSlugs: Set<string>,
-  verticalSlugs: Set<string>,
   parentIsPublished: boolean,
   errors: string[],
   checkImages: Array<Promise<void>>,
@@ -86,10 +85,6 @@ function validateBlocks(
     }
 
     if (block.discriminant === 'projectList') {
-      const vertical = typeof val.vertical === 'string' ? val.vertical : null
-      if (vertical && !verticalSlugs.has(vertical)) {
-        errors.push(`${label}: broken vertical reference "${vertical}"`)
-      }
       const projects = Array.isArray(val.projects) ? val.projects : []
       for (const slug of projects) {
         if (typeof slug !== 'string') continue
@@ -144,7 +139,6 @@ async function main(): Promise<void> {
   const imageChecks: Promise<void>[] = []
 
   const [
-    verticals,
     projects,
     platforms,
     categories,
@@ -154,7 +148,6 @@ async function main(): Promise<void> {
     pages,
     siteSettings,
   ] = await Promise.all([
-    reader.collections.verticals.all(),
     reader.collections.projects.all(),
     reader.collections.platforms.all(),
     reader.collections.categories.all(),
@@ -165,35 +158,12 @@ async function main(): Promise<void> {
     reader.singletons.siteSettings.read(),
   ])
 
-  const verticalSlugs = new Set(verticals.map((v) => v.slug))
   const platformSlugs = new Set(platforms.map((p) => p.slug))
   const categorySlugs = new Set(categories.map((c) => c.slug))
   const peopleSlugs = new Set(people.map((p) => p.slug))
   const projectMap = new Map(
     projects.map((p) => [p.slug, { published: Boolean(p.entry.published) }]),
   )
-
-  for (const { slug, entry } of verticals) {
-    const label = `vertical "${slug}"`
-    if (!entry.name?.trim()) errors.push(`${label}: missing required field "name"`)
-    if (!entry.status) errors.push(`${label}: missing required field "status"`)
-    if (isProdBuild && entry.isFixture) {
-      errors.push(`${label}: isFixture entry is not allowed in production builds`)
-    }
-    imageChecks.push(
-      checkImageAsset(entry.heroImage?.image, entry.heroImage?.alt, label, errors),
-    )
-    validateBlocks(
-      entry.blocks as ReadonlyArray<{ discriminant: string; value: Record<string, unknown> }>,
-      label,
-      projectMap,
-      peopleSlugs,
-      verticalSlugs,
-      true,
-      errors,
-      imageChecks,
-    )
-  }
 
   for (const { slug, entry } of platforms) {
     const label = `platform "${slug}"`
@@ -219,12 +189,6 @@ async function main(): Promise<void> {
       } else {
         seenProjectCodes.set(code, slug)
       }
-    }
-
-    if (!entry.vertical) {
-      errors.push(`${label}: missing required field "vertical"`)
-    } else if (!verticalSlugs.has(entry.vertical)) {
-      errors.push(`${label}: broken vertical reference "${entry.vertical}"`)
     }
 
     if (entry.category && !categorySlugs.has(entry.category)) {
@@ -293,7 +257,6 @@ async function main(): Promise<void> {
       label,
       projectMap,
       peopleSlugs,
-      verticalSlugs,
       Boolean(entry.published),
       errors,
       imageChecks,
@@ -319,7 +282,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Content validation passed (${verticals.length} verticals, ${platforms.length} platforms, ${projects.length} projects, ${pages.length} pages).`,
+    `Content validation passed (${platforms.length} platforms, ${projects.length} projects, ${pages.length} pages).`,
   )
 }
 

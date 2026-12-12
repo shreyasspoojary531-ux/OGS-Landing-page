@@ -30,66 +30,12 @@ export default config({
       name: 'OGS Softwares CMS',
     },
     navigation: {
-      Content: ['verticals', 'projects', 'platforms', 'categories'],
+      Content: ['projects', 'platforms', 'categories'],
       Company: ['people', 'news', 'jobs', 'pages'],
       Settings: ['siteSettings', 'navigation', 'footer', 'redirects'],
     },
   },
   collections: {
-    verticals: collection({
-      label: 'Verticals',
-      slugField: 'name',
-      path: 'content/verticals/*',
-      columns: ['name', 'status', 'hasRoadmap', 'order'],
-      schema: {
-        name: fields.slug({
-          name: {
-            label: 'Name',
-            validation: { isRequired: true },
-          },
-        }),
-        summary: fields.text({
-          label: 'Summary',
-          multiline: true,
-        }),
-        status: fields.select({
-          label: 'Status',
-          options: [
-            { label: 'Priority', value: 'priority' },
-            { label: 'Active', value: 'active' },
-            { label: 'Planned', value: 'planned' },
-          ],
-          defaultValue: 'active',
-        }),
-        order: fields.integer({
-          label: 'Order',
-          defaultValue: 0,
-        }),
-        hasRoadmap: fields.checkbox({
-          label: 'Has Roadmap',
-          defaultValue: false,
-        }),
-        heroImage: fields.object(
-          {
-            image: fields.image({
-              label: 'Hero Image',
-              directory: 'public/images/verticals',
-              publicPath: '/images/verticals/',
-            }),
-            alt: fields.text({ label: 'Hero Image Alt Text' }),
-          },
-          { label: 'Hero Image' },
-        ),
-        blocks: fields.blocks(pageBlocks, {
-          label: 'Page Blocks',
-        }),
-        isFixture: fields.checkbox({
-          label: 'Development Fixture',
-          defaultValue: false,
-        }),
-      },
-    }),
-
     projects: collection({
       label: 'Projects',
       slugField: 'title',
@@ -106,11 +52,6 @@ export default config({
         code: fields.text({
           label: 'Project Code',
           description: 'Unique identifier, e.g. OG-001 for gaming or SW-001 for software.',
-          validation: { isRequired: true },
-        }),
-        vertical: fields.relationship({
-          label: 'Vertical',
-          collection: 'verticals',
           validation: { isRequired: true },
         }),
         category: fields.relationship({
@@ -530,10 +471,6 @@ export default config({
       label: 'Navigation',
       path: 'content/settings/navigation',
       schema: {
-        includeVerticals: fields.checkbox({
-          label: 'Automatically include verticals in header navigation',
-          defaultValue: true,
-        }),
         items: fields.array(
           fields.object({
             label: fields.text({ label: 'Label', validation: { isRequired: true } }),
