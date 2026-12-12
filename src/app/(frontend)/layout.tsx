@@ -1,8 +1,9 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif, Inter } from 'next/font/google'
 import React from 'react'
 
-import { getSiteUrl } from '@/lib/seo'
+import { SmoothScroll } from '@/components/ui/SmoothScroll'
+import { DEFAULT_KEYWORDS, getSiteUrl } from '@/lib/seo'
 import './globals.css'
 
 const inter = Inter({
@@ -34,11 +35,56 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 })
 
+const DEFAULT_TITLE = 'OGS Softwares | Building Technology for the Future'
+const DEFAULT_DESCRIPTION =
+  'OGS Softwares is a diversified technology company building games, applications, business software and emerging technology solutions, with a global vision and a people-first approach.'
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#fafafa',
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: 'OGS Softwares | Building Technology for the Future',
-  description:
-    'OGS Softwares is a diversified technology company building games, applications, business software and emerging technology solutions, with a global vision and a people-first approach.',
+  applicationName: 'OGS Softwares',
+  title: {
+    default: DEFAULT_TITLE,
+    template: '%s | OGS Softwares',
+  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: DEFAULT_KEYWORDS,
+  authors: [{ name: 'OGS Softwares' }],
+  creator: 'OGS Softwares',
+  publisher: 'OGS Softwares PVT LTD',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'OGS Softwares',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 }
 
 export default function FrontendLayout({
@@ -51,7 +97,10 @@ export default function FrontendLayout({
       lang="en"
       className={`${inter.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   )
 }

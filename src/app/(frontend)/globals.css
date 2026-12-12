@@ -33,6 +33,10 @@
     scroll-padding-top: 6rem;
   }
 
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
   @media (min-width: 768px) {
     html {
       font-size: 20px;
