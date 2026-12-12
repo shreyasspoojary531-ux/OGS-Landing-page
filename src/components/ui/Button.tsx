@@ -23,7 +23,7 @@ type NativeButtonProps = BaseProps & {
   disabled?: boolean
 }
 
-export type ButtonProps = LinkButtonProps | NativeButtonProps
+type ButtonProps = LinkButtonProps | NativeButtonProps
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:

@@ -1,4 +1,4 @@
-export type FaqItem = {
+type FaqItem = {
   title: string
   description: string
 }

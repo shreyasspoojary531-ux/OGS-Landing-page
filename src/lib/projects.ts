@@ -1,10 +1,10 @@
-export type ProjectMilestone = {
+type ProjectMilestone = {
   label?: string | null
   date?: string | null
   done?: boolean | null
 }
 
-export type ProjectProgress = {
+type ProjectProgress = {
   completed: number
   total: number
   percent: number

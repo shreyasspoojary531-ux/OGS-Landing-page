@@ -5,7 +5,7 @@ import React from 'react'
 
 import './not-found.css'
 
-export type ErrorStateKind = 'error' | 'chunk' | 'forbidden' | 'offline'
+type ErrorStateKind = 'error' | 'chunk' | 'forbidden' | 'offline'
 
 type ErrorStateViewProps = {
   kind?: ErrorStateKind

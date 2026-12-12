@@ -3,7 +3,7 @@ import { getContentReader } from '@/lib/reader'
 
 const isProd = process.env.NODE_ENV === 'production'
 
-export function isPublishable(entry: {
+function isPublishable(entry: {
   published?: boolean | null
   publishDate?: string | null
   isFixture?: boolean | null

@@ -17,13 +17,13 @@ const fontsAreLoaded = () =>
 
 const waveEase = (t: number) => 1 - Math.cos(t * Math.PI * 1.5) * Math.pow(1 - t, 1.2)
 
-export type SplitTextEffect = 'rise' | 'fade' | 'blur' | 'flip' | 'pop' | 'skew' | 'wave'
-export type SplitTextTrigger = 'view' | 'load' | 'hover' | 'click'
-export type SplitTextHoverEffect = 'none' | 'lift' | 'wave'
-export type SplitTextTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span'
-export type SplitTextStaggerFrom = 'start' | 'center' | 'end' | 'edges' | 'random'
+type SplitTextEffect = 'rise' | 'fade' | 'blur' | 'flip' | 'pop' | 'skew' | 'wave'
+type SplitTextTrigger = 'view' | 'load' | 'hover' | 'click'
+type SplitTextHoverEffect = 'none' | 'lift' | 'wave'
+type SplitTextTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span'
+type SplitTextStaggerFrom = 'start' | 'center' | 'end' | 'edges' | 'random'
 
-export type SplitTextProps = {
+type SplitTextProps = {
   text: string
   className?: string
   delay?: number

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 
-export type ObjectiveItem = {
+type ObjectiveItem = {
   title: string
   description: string
 }

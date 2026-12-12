@@ -61,8 +61,8 @@ const wavePath = (amplitude: number, baseline: number) => {
   return d
 }
 
-export type CurvedLoopShape = 'arc' | 'wave' | 'circle' | 'line'
-export type CurvedLoopDirection = 'left' | 'right'
+type CurvedLoopShape = 'arc' | 'wave' | 'circle' | 'line'
+type CurvedLoopDirection = 'left' | 'right'
 
 export type CurvedLoopProps = {
   marqueeText?: string

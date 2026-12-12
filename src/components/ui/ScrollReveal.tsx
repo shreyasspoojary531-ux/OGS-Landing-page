@@ -35,7 +35,7 @@ const glowAt = (t: number) =>
       ? smooth(t / 0.35)
       : 1 - smooth((t - 0.35) / 0.65)
 
-export type ScrollRevealProps = {
+type ScrollRevealProps = {
   children: ReactNode
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'div'
   id?: string

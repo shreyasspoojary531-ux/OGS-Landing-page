@@ -10,7 +10,7 @@ import {
   TextField,
 } from '@/components/ui/FormFields'
 
-export type EnquiryType =
+type EnquiryType =
   | 'general'
   | 'gaming'
   | 'software'
