@@ -4,6 +4,7 @@ import React from 'react'
 import { EcosystemShowcase } from '@/components/home/EcosystemShowcase'
 import { ObjectivesAccordion } from '@/components/home/ObjectivesAccordion'
 import { Reveal } from '@/components/ui/Reveal'
+import { ScrollReveal } from '@/components/ui/ScrollReveal'
 import type { CopyDeck } from '@/lib/copy'
 
 type HomepageSectionsProps = {
@@ -64,11 +65,20 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
               <span className="ogs-badge-text">Three core focus areas</span>
             </div>
 
-            <h2 className="ogs-section-title mt-6 max-w-[48.75rem]">
-              One Technology Ecosystem.
-              <br />
-              Multiple Possibilities.
-            </h2>
+            <ScrollReveal
+              mode="enter"
+              effect="rise"
+              splitBy="words"
+              duration={0.5}
+              stagger={0.045}
+              baseOpacity={0}
+              baseRotation={0}
+              blurStrength={3}
+              containerClassName="mt-6 max-w-[48.75rem]"
+              textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+            >
+              One Technology Ecosystem. Multiple Possibilities.
+            </ScrollReveal>
             <p className="mt-4 max-w-[36.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]">
               {whatWeBuildIntro}
             </p>
@@ -146,29 +156,39 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
 
       {/* 2. Company Introduction */}
       <section id="introduction" className="mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-24">
-        <Reveal>
-          <div className="ogs-surface-card p-8 md:p-12">
-            <div className="grid gap-10 md:grid-cols-12">
-              <div className="space-y-4 md:col-span-5">
-                <div className="ogs-badge">
-                  <span className="ogs-badge-pill">
-                    <span className="ogs-badge-dot" aria-hidden="true" />
-                    <span>About OGS</span>
-                  </span>
-                  <span className="ogs-badge-text">Company overview</span>
-                </div>
-                <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#18181b] md:text-3xl">
-                  Technology Built Around People, Possibilities and Progress.
-                </h2>
+        <div className="ogs-surface-card p-8 md:p-12">
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="space-y-4 md:col-span-5">
+              <div className="ogs-badge">
+                <span className="ogs-badge-pill">
+                  <span className="ogs-badge-dot" aria-hidden="true" />
+                  <span>About OGS</span>
+                </span>
+                <span className="ogs-badge-text">Company overview</span>
               </div>
-              <div className="md:col-span-7">
-                <p className="whitespace-pre-line text-[0.9375rem] leading-[1.7] text-[#52525b]">
-                  {introBody}
-                </p>
-              </div>
+              <ScrollReveal
+                mode="scrub"
+                effect="fade"
+                splitBy="words"
+                highlightColor="#3b55e6"
+                baseOpacity={0.2}
+                baseRotation={0}
+                blurStrength={3}
+                stagger={0.05}
+                smoothing={0.12}
+                wordAnimationEnd="center 58%"
+                textClassName="text-2xl font-medium leading-[1.18] tracking-[-0.03em] text-[#18181b] md:text-3xl"
+              >
+                Technology Built Around People, Possibilities and Progress.
+              </ScrollReveal>
+            </div>
+            <div className="md:col-span-7">
+              <p className="whitespace-pre-line text-[0.9375rem] leading-[1.7] text-[#52525b]">
+                {introBody}
+              </p>
             </div>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* 3. Scroll-Dealt Interactive Ecosystem Cards */}
@@ -176,20 +196,29 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
 
       {/* 4. FAQ */}
       <section id="faq" className="mx-auto w-full max-w-[72rem] px-4 py-16 md:px-6 md:py-28">
-        <Reveal>
-          <div className="flex flex-col items-center text-center">
-            <div className="ogs-badge">
-              <span className="ogs-badge-pill">
-                <span className="ogs-badge-dot" aria-hidden="true" />
-                <span>FAQ</span>
-              </span>
-              <span className="ogs-badge-text">Frequently asked questions</span>
-            </div>
-            <h2 className="ogs-section-title mt-6 max-w-[46.25rem]">
-              Questions, answered.
-            </h2>
+        <div className="flex flex-col items-center text-center">
+          <div className="ogs-badge">
+            <span className="ogs-badge-pill">
+              <span className="ogs-badge-dot" aria-hidden="true" />
+              <span>FAQ</span>
+            </span>
+            <span className="ogs-badge-text">Frequently asked questions</span>
           </div>
-        </Reveal>
+          <ScrollReveal
+            mode="enter"
+            effect="rise"
+            splitBy="words"
+            duration={0.5}
+            stagger={0.05}
+            baseOpacity={0}
+            baseRotation={0}
+            blurStrength={3}
+            containerClassName="mt-6 max-w-[46.25rem]"
+            textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+          >
+            Questions, answered.
+          </ScrollReveal>
+        </div>
 
         <Reveal delayMs={80}>
           <div className="mt-12">
@@ -224,13 +253,21 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
       {/* 5. Grid-Framed Closing CTA */}
       <section id="connect" className="ogs-closing-band">
         <div className="ogs-closing-grid" aria-hidden="true" />
-        <Reveal>
-          <div className="relative z-10 mx-auto flex max-w-[47.5rem] flex-col items-center text-center">
-            <h2 className="ogs-section-title">
-              Ideas Become Possibilities
-              <br />
-              When We Build Together.
-            </h2>
+        <div className="relative z-10 mx-auto flex max-w-[47.5rem] flex-col items-center text-center">
+          <ScrollReveal
+            mode="enter"
+            effect="rise"
+            splitBy="words"
+            duration={0.5}
+            stagger={0.045}
+            baseOpacity={0}
+            baseRotation={0}
+            blurStrength={3}
+            textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+          >
+            Ideas Become Possibilities When We Build Together.
+          </ScrollReveal>
+          <Reveal delayMs={80}>
             <p className="mt-4 max-w-[31.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]">
               {closingCopy}
             </p>
@@ -251,8 +288,8 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
                 About OGS Softwares
               </Link>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
     </>
   )

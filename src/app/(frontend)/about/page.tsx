@@ -2,6 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import { PageShell } from '@/components/layout/PageShell'
+import { ScrollReveal } from '@/components/ui/ScrollReveal'
 import { readCopyDeck } from '@/lib/copy'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
 import { getSiteData } from '@/lib/site-data'
@@ -166,18 +167,44 @@ export default async function AboutPage() {
               <h2 className="text-[1.0625rem] font-medium text-[#18181b]">
                 Our vision
               </h2>
-              <p className="mt-3 max-w-[50ch] text-[0.9375rem] leading-[1.68] text-[#52525b]">
+              <ScrollReveal
+                as="p"
+                mode="scrub"
+                effect="fade"
+                splitBy="words"
+                highlightColor="#2f47cc"
+                baseOpacity={0.22}
+                baseRotation={0}
+                enableBlur={false}
+                stagger={0.025}
+                wordAnimationEnd="center 65%"
+                containerClassName="mt-3 max-w-[50ch]"
+                textClassName="text-[0.9375rem] font-normal leading-[1.68] text-[#52525b]"
+              >
                 {vision}
-              </p>
+              </ScrollReveal>
             </div>
 
             <div className="p-6 md:p-8">
               <h2 className="text-[1.0625rem] font-medium text-[#18181b]">
                 Our mission
               </h2>
-              <p className="mt-3 max-w-[50ch] text-[0.9375rem] leading-[1.68] text-[#52525b]">
+              <ScrollReveal
+                as="p"
+                mode="scrub"
+                effect="fade"
+                splitBy="words"
+                highlightColor="#2f47cc"
+                baseOpacity={0.22}
+                baseRotation={0}
+                enableBlur={false}
+                stagger={0.025}
+                wordAnimationEnd="center 65%"
+                containerClassName="mt-3 max-w-[50ch]"
+                textClassName="text-[0.9375rem] font-normal leading-[1.68] text-[#52525b]"
+              >
                 {mission}
-              </p>
+              </ScrollReveal>
             </div>
           </div>
         </section>
@@ -188,12 +215,21 @@ export default async function AboutPage() {
             <p className="text-[0.875rem] font-medium text-[#2f47cc]">
               Strategic objectives
             </p>
-            <h2
+            <ScrollReveal
               id="about-objectives-heading"
-              className="mt-2 text-[1.75rem] font-medium leading-[1.15] tracking-[-0.025em] text-[#18181b] md:text-[2.125rem]"
+              mode="enter"
+              effect="rise"
+              splitBy="words"
+              duration={0.48}
+              stagger={0.045}
+              baseOpacity={0.1}
+              baseRotation={0}
+              blurStrength={2}
+              containerClassName="mt-2"
+              textClassName="text-[1.75rem] font-medium leading-[1.15] tracking-[-0.025em] text-[#18181b] md:text-[2.125rem]"
             >
               Operating principles
-            </h2>
+            </ScrollReveal>
             <p className="mt-3 text-[0.9375rem] leading-[1.6] text-[#52525b]">
               Six priorities guiding product execution, sector diversification and international capability.
             </p>
