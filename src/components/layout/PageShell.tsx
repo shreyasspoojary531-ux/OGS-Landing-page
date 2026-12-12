@@ -22,7 +22,6 @@ export async function PageShell({ children }: PageShellProps) {
       <SiteFooter
         siteSettings={siteData.siteSettings}
         footer={siteData.footer}
-        verticals={siteData.verticals}
       />
     </div>
   )

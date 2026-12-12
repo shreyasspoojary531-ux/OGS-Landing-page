@@ -27,11 +27,11 @@ export default function OpenGraphImage() {
           OGS Softwares
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ fontSize: 56, fontWeight: 600, letterSpacing: '-0.03em' }}>
-            Gaming, Software, AI and Enterprise
+          <div style={{ fontSize: 52, fontWeight: 600, letterSpacing: '-0.03em' }}>
+            Building a Diversified Technology Ecosystem for the Future.
           </div>
           <div style={{ fontSize: 26, color: '#52525B' }}>
-            Diversified technology engineering and product delivery.
+            Technology for Everyone. Solutions for Every Industry.
           </div>
         </div>
       </div>

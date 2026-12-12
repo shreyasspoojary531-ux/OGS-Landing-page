@@ -36,9 +36,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: 'OGS Softwares',
+  title: 'OGS Softwares | Building Technology for the Future',
   description:
-    'OGS Softwares builds games, business software, AI systems, and enterprise projects.',
+    'OGS Softwares is a diversified technology company building games, applications, business software and emerging technology solutions, with a global vision and a people-first approach.',
 }
 
 export default function FrontendLayout({

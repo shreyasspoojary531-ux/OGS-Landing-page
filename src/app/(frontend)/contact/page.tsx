@@ -2,7 +2,6 @@ import React from 'react'
 
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageShell } from '@/components/layout/PageShell'
-import { MissingMarker } from '@/components/ui/MissingMarker'
 import { SectionWrapper } from '@/components/ui/SectionWrapper'
 import { SiteLink } from '@/components/ui/SiteLink'
 import { readCopyDeck } from '@/lib/copy'
@@ -11,15 +10,16 @@ import { getSiteData } from '@/lib/site-data'
 
 export const metadata = buildMetadata({
   title: 'Contact',
-  description: 'Contact OGS Softwares.',
+  description: 'Contact OGS Softwares for general enquiries, gaming, software, and collaborations.',
   pathname: '/contact',
 })
 
 export default async function ContactPage() {
   const [siteData, copy] = await Promise.all([getSiteData(), readCopyDeck()])
-  const isDev = process.env.NODE_ENV !== 'production'
-  const contactCopy = copy['Contact'] || null
+  const contactHeading = copy['Contact Heading'] || "Let's Start a Conversation."
+  const contactCopy = copy['Contact'] || ''
   const settings = siteData.siteSettings
+  const additionalPhones = settings?.additionalPhones ?? []
 
   return (
     <PageShell>
@@ -31,35 +31,31 @@ export default async function ContactPage() {
       />
       <SectionWrapper bordered={false}>
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-ink)] md:text-4xl">
-          Contact
+          {contactHeading}
         </h1>
-        {contactCopy ? (
-          <p className="mt-4 max-w-[68ch] whitespace-pre-line text-base text-[var(--color-ink-muted)]">
+        {contactCopy && (
+          <p className="mt-4 max-w-[68ch] whitespace-pre-line text-base leading-relaxed text-[var(--color-ink-muted)]">
             {contactCopy}
           </p>
-        ) : (
-          isDev && (
-            <div className="mt-4">
-              <MissingMarker item="Contact copy" target="content/copy.md -> ## Contact" />
-            </div>
-          )
         )}
       </SectionWrapper>
 
       <SectionWrapper>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <h2 className="text-xl font-semibold text-[var(--color-ink)]">Direct details</h2>
+            <h2 className="text-xl font-semibold text-[var(--color-ink)]">Contact details</h2>
             <dl className="space-y-4 text-sm">
               {settings?.legalCompanyName && (
                 <div>
                   <dt className="text-xs text-[var(--color-ink-muted)]">Company</dt>
-                  <dd className="mt-1 text-[var(--color-ink)]">{settings.legalCompanyName}</dd>
+                  <dd className="mt-1 font-medium text-[var(--color-ink)]">
+                    {settings.legalCompanyName}
+                  </dd>
                 </div>
               )}
               {settings?.businessEmail && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">Email</dt>
+                  <dt className="text-xs text-[var(--color-ink-muted)]">Business email</dt>
                   <dd className="mt-1">
                     <SiteLink href={`mailto:${settings.businessEmail}`}>
                       {settings.businessEmail}
@@ -69,26 +65,43 @@ export default async function ContactPage() {
               )}
               {settings?.phone && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">Phone</dt>
-                  <dd className="mt-1 text-[var(--color-ink)]">{settings.phone}</dd>
+                  <dt className="text-xs text-[var(--color-ink-muted)]">Primary 24/7 contact</dt>
+                  <dd className="mt-1">
+                    <SiteLink href={`tel:${settings.phone.replace(/\s+/g, '')}`}>
+                      {settings.phone}
+                    </SiteLink>
+                  </dd>
+                </div>
+              )}
+              {additionalPhones.length > 0 && (
+                <div>
+                  <dt className="text-xs text-[var(--color-ink-muted)]">
+                    Additional contact numbers
+                  </dt>
+                  <dd className="mt-1 flex flex-col gap-1">
+                    {additionalPhones.map((num) => (
+                      <SiteLink key={num} href={`tel:${num.replace(/\s+/g, '')}`}>
+                        {num}
+                      </SiteLink>
+                    ))}
+                  </dd>
+                </div>
+              )}
+              {settings?.publicLocation && (
+                <div>
+                  <dt className="text-xs text-[var(--color-ink-muted)]">Location</dt>
+                  <dd className="mt-1 text-[var(--color-ink)]">{settings.publicLocation}</dd>
                 </div>
               )}
               {settings?.registeredAddress && (
                 <div>
-                  <dt className="text-xs text-[var(--color-ink-muted)]">Address</dt>
+                  <dt className="text-xs text-[var(--color-ink-muted)]">Registered address</dt>
                   <dd className="mt-1 whitespace-pre-line text-[var(--color-ink)]">
                     {settings.registeredAddress}
                   </dd>
                 </div>
               )}
             </dl>
-            {isDev &&
-              (!settings?.businessEmail || !settings?.registeredAddress) && (
-                <MissingMarker
-                  item="Company contact fields"
-                  target="content/settings/site-settings.yaml"
-                />
-              )}
           </div>
 
           <div className="lg:col-span-7">

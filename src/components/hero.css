@@ -331,7 +331,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 780px;
+  max-width: 920px;
   width: 100%;
 }
 
@@ -388,10 +388,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: clamp(2.55rem, 5.3vw, 4.75rem);
+  font-size: clamp(2.1rem, 4.15vw, 3.85rem);
   font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
+  line-height: 1.06;
+  letter-spacing: -0.042em;
   background: linear-gradient(
     180deg,
     rgba(24, 24, 28, 0.66) 0%,
@@ -411,9 +411,9 @@
 
 .hero-subtitle {
   margin: 22px 0 0;
-  max-width: 530px;
-  font-size: 17.5px;
-  line-height: 1.5;
+  max-width: 610px;
+  font-size: 16.5px;
+  line-height: 1.55;
   font-weight: 400;
   letter-spacing: -0.015em;
   color: #36363c;
@@ -591,15 +591,15 @@
 
   .hero-title {
     margin-top: 24px;
-    font-size: 2.75rem;
-    line-height: 1.03;
+    font-size: 1.875rem;
+    line-height: 1.08;
   }
 
   .hero-subtitle {
     margin-top: 16px;
     max-width: 344px;
-    font-size: 15.5px;
-    line-height: 1.46;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   .hero-actions {

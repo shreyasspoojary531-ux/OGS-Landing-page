@@ -13,10 +13,11 @@ import {
 
 export type EnquiryType =
   | 'general'
-  | 'partnership'
-  | 'enterprise-government'
+  | 'gaming'
+  | 'software'
+  | 'collaboration'
   | 'careers'
-  | 'press'
+  | 'other'
 
 type EnquiryFormProps = {
   defaultType?: EnquiryType
@@ -115,22 +116,6 @@ export function EnquiryForm({
         />
       </div>
 
-      <SelectField
-        id="enquiry-type"
-        name="type"
-        label="Enquiry type"
-        required
-        defaultValue={defaultType}
-        error={errors.type}
-        options={[
-          { label: 'General', value: 'general' },
-          { label: 'Business partnership', value: 'partnership' },
-          { label: 'Enterprise or government project', value: 'enterprise-government' },
-          { label: 'Careers', value: 'careers' },
-          { label: 'Press', value: 'press' },
-        ]}
-      />
-
       <TextField
         id="enquiry-name"
         name="name"
@@ -138,14 +123,6 @@ export function EnquiryForm({
         required
         autoComplete="name"
         error={errors.name}
-      />
-
-      <TextField
-        id="enquiry-organisation"
-        name="organisation"
-        label="Organisation"
-        autoComplete="organization"
-        error={errors.organisation}
       />
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -169,6 +146,31 @@ export function EnquiryForm({
         />
       </div>
 
+      <TextField
+        id="enquiry-organisation"
+        name="organisation"
+        label="Company or organisation"
+        autoComplete="organization"
+        error={errors.organisation}
+      />
+
+      <SelectField
+        id="enquiry-type"
+        name="type"
+        label="Enquiry type"
+        required
+        defaultValue={defaultType}
+        error={errors.type}
+        options={[
+          { label: 'General enquiry', value: 'general' },
+          { label: 'Gaming and game development', value: 'gaming' },
+          { label: 'Application or software requirement', value: 'software' },
+          { label: 'Business or technology collaboration', value: 'collaboration' },
+          { label: 'Careers or talent', value: 'careers' },
+          { label: 'Other', value: 'other' },
+        ]}
+      />
+
       <TextAreaField
         id="enquiry-message"
         name="message"
@@ -177,6 +179,11 @@ export function EnquiryForm({
         rows={5}
         error={errors.message}
       />
+
+      <p className="text-xs text-[var(--color-ink-muted)]">
+        Please avoid submitting passwords, payment card details or other sensitive personal
+        information through this form.
+      </p>
 
       <div className="space-y-1">
         <label
@@ -204,20 +211,20 @@ export function EnquiryForm({
           </span>
         </label>
         {errors.consent && (
-          <p id="enquiry-consent-error" role="alert" className="text-xs text-[#f3a6a6]">
+          <p id="enquiry-consent-error" role="alert" className="text-xs text-[#b91c1c]">
             {errors.consent}
           </p>
         )}
       </div>
 
       {turnstileSiteKey && (
-        <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" />
+        <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" />
       )}
 
       {errors.form && (
         <div
           role="alert"
-          className="rounded-[4px] border border-[#7c3535] bg-[#2a1515] px-4 py-3 text-sm text-[#f3b6b6]"
+          className="rounded-[6px] border border-[#fca5a5] bg-[#fef2f2] px-4 py-3 text-sm text-[#991b1b]"
         >
           {errors.form}
         </div>
@@ -226,7 +233,7 @@ export function EnquiryForm({
       {successMessage && (
         <div
           role="status"
-          className="rounded-[4px] border border-[var(--color-accent)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-ink)]"
+          className="rounded-[6px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-ink)]"
         >
           {successMessage}
         </div>
@@ -234,7 +241,7 @@ export function EnquiryForm({
 
       <div>
         <Button type="submit" variant="primary" disabled={submitting}>
-          {submitting ? 'Sending enquiry' : 'Send enquiry'}
+          {submitting ? 'Sending Enquiry' : 'Send Enquiry'}
         </Button>
       </div>
     </form>

@@ -10,19 +10,13 @@ import './hero.css'
 type HeroProps = {
   brandLogoPath: string | null
   navItems: NavLinkItem[]
-  verticalCount: number
-  platformCount: number
-  annualProjectTarget: number
-  roadmapHref: string
+  supportingCopy?: string | null
 }
 
 export function Hero({
   brandLogoPath,
   navItems,
-  verticalCount,
-  platformCount,
-  annualProjectTarget,
-  roadmapHref,
+  supportingCopy,
 }: HeroProps) {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -44,12 +38,14 @@ export function Hero({
     }
   }, [])
 
-  const paddedTarget = String(annualProjectTarget).padStart(3, '0')
-  const compactNavLinks = [
-    { label: 'Verticals', href: '/verticals' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'About', href: '/about' },
-  ]
+  const desktopLinks =
+    navItems.length > 0
+      ? navItems.slice(0, 3)
+      : [
+          { label: 'What We Build', href: '/#what-we-build' },
+          { label: 'About', href: '/about' },
+          { label: 'Contact', href: '/contact' },
+        ]
 
   return (
     <section className="hero-root" aria-label="Hero">
@@ -85,7 +81,7 @@ export function Hero({
             </Link>
 
             <nav className="hero-nav-links" aria-label="Primary">
-              {compactNavLinks.map((item) => (
+              {desktopLinks.map((item) => (
                 <Link key={item.href} href={item.href} className="hero-nav-link">
                   {item.label}
                 </Link>
@@ -93,8 +89,8 @@ export function Hero({
             </nav>
 
             <div className="hero-nav-right">
-              <Link href="/partnerships" className="hero-nav-cta">
-                <span>Send enquiry</span>
+              <Link href="/contact" className="hero-nav-cta">
+                <span>Contact Us</span>
               </Link>
               <button
                 type="button"
@@ -117,7 +113,7 @@ export function Hero({
               className="hero-mobile-drawer"
               aria-label="Mobile navigation"
             >
-              {navItems.map((item) => (
+              {desktopLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -128,18 +124,11 @@ export function Hero({
                 </Link>
               ))}
               <Link
-                href="/projects"
-                className="hero-mobile-link"
-                onClick={() => setMenuOpen(false)}
-              >
-                Projects
-              </Link>
-              <Link
-                href="/partnerships"
+                href="/contact"
                 className="hero-mobile-cta"
                 onClick={() => setMenuOpen(false)}
               >
-                Send enquiry
+                Contact Us
               </Link>
             </nav>
           )}
@@ -156,19 +145,18 @@ export function Hero({
             </div>
 
             <h1 className="hero-title">
-              <span className="hero-title-top">Games. Software,</span>
-              <span className="hero-title-bottom">AI &amp; Enterprise.</span>
+              <span className="hero-title-top">Building a Diversified Technology</span>
+              <span className="hero-title-bottom">Ecosystem for the Future.</span>
             </h1>
 
             <p className="hero-subtitle">
-              OGS Softwares builds games, business software, and AI systems — starting with{' '}
-              {annualProjectTarget} gaming projects from <span className="whitespace-nowrap">OG-001</span> to{' '}
-              <span className="whitespace-nowrap">OG-{paddedTarget}</span>.
+              {supportingCopy ||
+                'OGS Softwares builds products, platforms and solutions across gaming, artificial intelligence, software, applications and emerging industries. We bring people, technology and ideas together to create useful experiences, support businesses and open new possibilities.'}
             </p>
 
             <div className="hero-actions">
-              <Link href="/partnerships" className="hero-btn-primary">
-                <span>Send enquiry</span>
+              <Link href="/#what-we-build" className="hero-btn-primary">
+                <span>Explore What We Build</span>
                 <svg
                   className="hero-btn-arrow"
                   viewBox="0 0 16 16"
@@ -184,13 +172,13 @@ export function Hero({
                   />
                 </svg>
               </Link>
-              <Link href={roadmapHref} className="hero-btn-secondary">
-                View roadmap
+              <Link href="/contact" className="hero-btn-secondary">
+                Contact Us
               </Link>
             </div>
 
             <p className="hero-trust">
-              {verticalCount} operating verticals and {platformCount} target gaming platforms.
+              Technology for Everyone. Solutions for Every Industry.
             </p>
           </div>
         </div>

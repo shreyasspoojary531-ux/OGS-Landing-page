@@ -16,8 +16,11 @@ import { getSiteData } from '@/lib/site-data'
 export async function generateMetadata() {
   const siteData = await getSiteData()
   return buildMetadata({
-    title: siteData.siteSettings?.defaultSeo?.title || 'OGS Softwares',
-    description: siteData.siteSettings?.defaultSeo?.description || undefined,
+    title:
+      siteData.siteSettings?.defaultSeo?.title ||
+      'OGS Softwares | Building Technology for the Future',
+    description:
+      siteData.siteSettings?.defaultSeo?.description || undefined,
     pathname: '/',
     ogImage: siteData.siteSettings?.defaultSeo?.ogImage?.image,
   })
@@ -30,12 +33,6 @@ export default async function HomePage() {
     readCopyDeck(),
   ])
 
-  const roadmapVertical = siteData.verticals.find((v) => v.entry.hasRoadmap)
-  const roadmapHref = roadmapVertical
-    ? `/verticals/${roadmapVertical.slug}/roadmap`
-    : '/verticals'
-  const annualProjectTarget = siteData.siteSettings?.annualProjectTarget ?? 50
-
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink)]">
       <JsonLd data={buildOrganizationJsonLd(siteData.siteSettings)} />
@@ -44,24 +41,13 @@ export default async function HomePage() {
         <Hero
           brandLogoPath={brandLogoPath}
           navItems={siteData.navItems}
-          verticalCount={siteData.verticals.length}
-          platformCount={siteData.platforms.length}
-          annualProjectTarget={annualProjectTarget}
-          roadmapHref={roadmapHref}
+          supportingCopy={copy['Hero Supporting Copy']}
         />
-        <HomepageSections
-          copy={copy}
-          verticals={siteData.verticals}
-          featuredProjects={siteData.featuredProjects}
-          news={siteData.news}
-          annualProjectTarget={siteData.siteSettings?.annualProjectTarget}
-          businessEmail={siteData.siteSettings?.businessEmail}
-        />
+        <HomepageSections copy={copy} />
       </main>
       <SiteFooter
         siteSettings={siteData.siteSettings}
         footer={siteData.footer}
-        verticals={siteData.verticals}
       />
     </div>
   )

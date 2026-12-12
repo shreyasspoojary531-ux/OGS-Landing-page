@@ -23,8 +23,18 @@ export function SiteHeader({ brandLogoPath, navItems }: SiteHeaderProps) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  const links: NavLinkItem[] =
+    navItems.length > 0
+      ? [{ label: 'Home', href: '/' }, ...navItems]
+      : [
+          { label: 'Home', href: '/' },
+          { label: 'What We Build', href: '/#what-we-build' },
+          { label: 'About', href: '/about' },
+          { label: 'Contact', href: '/contact' },
+        ]
+
   return (
-    <header className="border-b border-[var(--color-border)] bg-[var(--color-canvas)]">
+    <header className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
       <div className="mx-auto flex w-full max-w-[var(--container-max)] flex-wrap items-center justify-between gap-4 px-5 py-4 md:px-10">
         <Link
           href="/"
@@ -57,7 +67,7 @@ export function SiteHeader({ brandLogoPath, navItems }: SiteHeaderProps) {
           aria-label="Primary"
           className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-3 border-t border-[var(--color-border)] pt-4 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-6 md:border-t-0 md:pt-0`}
         >
-          {navItems.map((item) => (
+          {links.map((item) => (
             <SiteLink
               key={item.href}
               href={item.href}

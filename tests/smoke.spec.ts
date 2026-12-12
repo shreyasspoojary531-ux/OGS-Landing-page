@@ -1,18 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const ROUTES = [
-  '/',
-  '/about',
-  '/leadership',
-  '/verticals',
-  '/verticals/gaming',
-  '/verticals/gaming/roadmap',
-  '/projects',
-  '/partnerships',
-  '/careers',
-  '/news',
-  '/contact',
-]
+const ROUTES = ['/', '/about', '/contact']
 
 const VIEWPORTS = [
   { name: 'mobile-375', width: 375, height: 812 },

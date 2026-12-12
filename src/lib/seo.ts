@@ -23,7 +23,7 @@ export function buildMetadata({
   const siteUrl = getSiteUrl()
   const canonicalPath = pathname.startsWith('/') ? pathname : `/${pathname}`
   const canonicalUrl = `${siteUrl}${canonicalPath === '/' ? '' : canonicalPath}`
-  const resolvedTitle = title === 'OGS Softwares' ? title : `${title} | OGS Softwares`
+  const resolvedTitle = title.includes('OGS Softwares') ? title : `${title} | OGS Softwares`
   const resolvedDescription =
     description ||
     'OGS Softwares builds games, business software, AI systems, and enterprise projects.'
@@ -49,6 +49,7 @@ export function buildMetadata({
 export function buildOrganizationJsonLd(siteSettings: {
   legalCompanyName?: string | null
   businessEmail?: string | null
+  phone?: string | null
   socialLinks?: ReadonlyArray<{ url: string }> | null
 } | null) {
   const siteUrl = getSiteUrl()
@@ -60,6 +61,7 @@ export function buildOrganizationJsonLd(siteSettings: {
     name: siteSettings?.legalCompanyName || 'OGS Softwares',
     url: siteUrl,
     ...(siteSettings?.businessEmail ? { email: siteSettings.businessEmail } : {}),
+    ...(siteSettings?.phone ? { telephone: siteSettings.phone } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
   }
 }

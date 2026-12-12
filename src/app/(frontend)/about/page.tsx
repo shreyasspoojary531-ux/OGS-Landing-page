@@ -1,32 +1,58 @@
 import React from 'react'
 
-import { BlockRenderer, type CMSBlock } from '@/components/blocks/BlockRenderer'
 import { PageShell } from '@/components/layout/PageShell'
-import { MissingMarker } from '@/components/ui/MissingMarker'
+import { Button } from '@/components/ui/Button'
 import { SectionWrapper } from '@/components/ui/SectionWrapper'
 import { readCopyDeck } from '@/lib/copy'
 import { buildBreadcrumbJsonLd, buildMetadata, JsonLd } from '@/lib/seo'
-import { getSiteData } from '@/lib/site-data'
 
-export async function generateMetadata() {
-  const siteData = await getSiteData()
-  const aboutPage = siteData.pages.find((p) => p.slug === 'about' && p.entry.type === 'standard')
-  return buildMetadata({
-    title: aboutPage?.entry.seo?.title || 'About',
+const OBJECTIVES = [
+  {
+    title: '1. Innovation',
     description:
-      aboutPage?.entry.seo?.description ||
-      'About OGS Softwares, company vision, mission, and objectives.',
-    pathname: '/about',
-    ogImage: aboutPage?.entry.seo?.ogImage?.image,
-  })
-}
+      'Explore new ideas, technologies and approaches, turning them into products and solutions that create practical value.',
+  },
+  {
+    title: '2. Global expansion',
+    description:
+      'Build products, capabilities and relationships with the ambition to serve customers and markets internationally.',
+  },
+  {
+    title: '3. Diversification',
+    description:
+      'Develop across gaming, AI, applications, software and specialised technology sectors to build a resilient and varied ecosystem.',
+  },
+  {
+    title: '4. Industry transformation',
+    description:
+      'Support individuals and organisations in using technology to improve products, services, experiences and operations.',
+  },
+  {
+    title: '5. Excellence',
+    description:
+      'Maintain a strong focus on quality, performance, security, reliability and user experience.',
+  },
+  {
+    title: '6. Sustainable growth',
+    description:
+      'Build long-term capabilities, trusted relationships and a business that can evolve across industries and generations of technology.',
+  },
+] as const
+
+export const metadata = buildMetadata({
+  title: 'About',
+  description:
+    'About OGS Softwares — company overview, vision, mission, and strategic objectives.',
+  pathname: '/about',
+})
 
 export default async function AboutPage() {
-  const [siteData, copy] = await Promise.all([getSiteData(), readCopyDeck()])
-  const isDev = process.env.NODE_ENV !== 'production'
-  const aboutPage = siteData.pages.find((p) => p.slug === 'about' && p.entry.type === 'standard')
-  const aboutCopy = copy['About'] || null
-  const visionCopy = copy['Vision, Mission and Objectives'] || null
+  const copy = await readCopyDeck()
+  const aboutIntro = copy['About Intro'] || ''
+  const aboutBody = copy['About'] || ''
+  const vision = copy['Vision'] || ''
+  const mission = copy['Mission'] || ''
+  const peopleTrust = copy['People and Trust'] || ''
 
   return (
     <PageShell>
@@ -36,47 +62,64 @@ export default async function AboutPage() {
           { name: 'About', pathname: '/about' },
         ])}
       />
+
       <SectionWrapper bordered={false}>
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-ink)] md:text-4xl">
           About OGS Softwares
         </h1>
-        {aboutCopy ? (
-          <p className="mt-6 max-w-[68ch] whitespace-pre-line text-base text-[var(--color-ink-muted)]">
-            {aboutCopy}
-          </p>
-        ) : (
-          isDev && (
-            <div className="mt-6">
-              <MissingMarker item="About page copy" target="content/copy.md -> ## About" />
-            </div>
-          )
-        )}
+        <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-[var(--color-ink-muted)]">
+          {aboutIntro}
+        </p>
       </SectionWrapper>
 
-      {(visionCopy || isDev) && (
-        <SectionWrapper heading="Vision, mission and objectives">
-          {visionCopy ? (
-            <p className="max-w-[68ch] whitespace-pre-line text-base text-[var(--color-ink-muted)]">
-              {visionCopy}
-            </p>
-          ) : (
-            <MissingMarker
-              item="Vision, mission and objectives"
-              target="content/copy.md -> ## Vision, Mission and Objectives"
-            />
-          )}
-        </SectionWrapper>
-      )}
+      <SectionWrapper heading="Company overview">
+        <p className="max-w-[68ch] whitespace-pre-line text-base leading-relaxed text-[var(--color-ink-muted)]">
+          {aboutBody}
+        </p>
+      </SectionWrapper>
 
-      {aboutPage && aboutPage.entry.layout.length > 0 && (
-        <SectionWrapper>
-          <BlockRenderer
-            blocks={aboutPage.entry.layout as ReadonlyArray<CMSBlock>}
-            projects={siteData.projects}
-            people={siteData.people}
-          />
-        </SectionWrapper>
-      )}
+      <SectionWrapper heading="Our vision and mission">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+            <h3 className="text-xs font-medium text-[var(--color-ink-muted)]">Our vision</h3>
+            <p className="mt-3 text-base leading-relaxed text-[var(--color-ink)]">{vision}</p>
+          </div>
+          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+            <h3 className="text-xs font-medium text-[var(--color-ink-muted)]">Our mission</h3>
+            <p className="mt-3 text-base leading-relaxed text-[var(--color-ink)]">{mission}</p>
+          </div>
+        </div>
+      </SectionWrapper>
+
+      <SectionWrapper heading="Our objectives">
+        <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {OBJECTIVES.map((obj) => (
+            <div key={obj.title} className="border-t border-[var(--color-border)] pt-4">
+              <dt className="text-base font-semibold text-[var(--color-ink)]">{obj.title}</dt>
+              <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                {obj.description}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {peopleTrust && (
+          <div className="mt-10 border-t border-[var(--color-border)] pt-8">
+            <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+              People, trust and relationships
+            </h3>
+            <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              {peopleTrust}
+            </p>
+          </div>
+        )}
+
+        <div className="mt-10">
+          <Button href="/contact" variant="primary">
+            Contact Us
+          </Button>
+        </div>
+      </SectionWrapper>
     </PageShell>
   )
 }

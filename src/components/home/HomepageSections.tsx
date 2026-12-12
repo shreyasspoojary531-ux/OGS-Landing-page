@@ -1,267 +1,237 @@
-import Link from 'next/link'
 import React from 'react'
 
 import { Button } from '@/components/ui/Button'
-import { MediaFrame } from '@/components/ui/MediaFrame'
-import { MissingMarker } from '@/components/ui/MissingMarker'
-import { RecordRow } from '@/components/ui/RecordRow'
 import { SectionWrapper } from '@/components/ui/SectionWrapper'
-import { SiteLink } from '@/components/ui/SiteLink'
-import { StatusLabel } from '@/components/ui/StatusLabel'
 import type { CopyDeck } from '@/lib/copy'
 
 type HomepageSectionsProps = {
   copy: CopyDeck
-  verticals: ReadonlyArray<{
-    slug: string
-    entry: {
-      name: string
-      summary?: string | null
-      status: string
-      hasRoadmap?: boolean | null
-    }
-  }>
-  featuredProjects: ReadonlyArray<{
-    slug: string
-    code: string
-    title: string
-    status: string
-    shortDescription?: string | null
-    vertical: string
-    screenshots: ReadonlyArray<{ image: string; alt: string }>
-  }>
-  news: ReadonlyArray<{
-    slug: string
-    entry: {
-      title: string
-      date: string
-      featured?: boolean | null
-    }
-  }>
-  annualProjectTarget?: number | null
-  businessEmail?: string | null
 }
 
-export function HomepageSections({
-  copy,
-  verticals,
-  featuredProjects,
-  news,
-  annualProjectTarget,
-  businessEmail,
-}: HomepageSectionsProps) {
-  const isDev = process.env.NODE_ENV !== 'production'
-  const introCopy = copy['Homepage'] || copy['About'] || null
-  const visionCopy = copy['Vision, Mission and Objectives'] || null
-  const partnershipCopy = copy['Partnerships'] || null
-  const contactCopy = copy['Contact'] || null
+const STRATEGIC_OBJECTIVES = [
+  {
+    title: 'Innovation',
+    description:
+      'Continuously explore ideas and technologies and turn promising concepts into useful products and solutions.',
+  },
+  {
+    title: 'Global Expansion',
+    description:
+      'Build capabilities and products with the ambition to serve international customers and markets.',
+  },
+  {
+    title: 'Diversification',
+    description:
+      'Expand across gaming, AI, applications, software and industry-specific technology.',
+  },
+  {
+    title: 'Industry Transformation',
+    description:
+      'Help individuals and businesses use technology to improve experiences, operations and opportunities.',
+  },
+  {
+    title: 'Excellence',
+    description:
+      'Prioritise quality, performance, security, reliability and user experience.',
+  },
+  {
+    title: 'Long-Term Growth',
+    description:
+      'Build a sustainable organisation, strong relationships and a lasting presence across technology sectors.',
+  },
+] as const
 
-  const verticalNameBySlug = new Map(verticals.map((v) => [v.slug, v.entry.name]))
+const AUDIENCES = [
+  'Gamers and digital entertainment users.',
+  'Individuals and everyday technology users.',
+  'Startups, entrepreneurs and growing businesses.',
+  'Established companies and organisations.',
+  'Core industries and specialised niche industries.',
+  'Technology collaborators, developers and creative talent.',
+] as const
+
+export function HomepageSections({ copy }: HomepageSectionsProps) {
+  const introHeading =
+    copy['Homepage Introduction Heading'] ||
+    'Technology Built Around People, Possibilities and Progress.'
+  const introBody = copy['Homepage'] || ''
+  const whatWeBuildHeading =
+    copy['What We Build Heading'] || 'One Technology Ecosystem. Multiple Possibilities.'
+  const whatWeBuildIntro =
+    copy['What We Build Intro'] ||
+    'Our current work is focused on three broad areas, with room to expand into new technologies and industries as opportunities develop.'
+  const gamingCopy = copy['Gaming and Game Development'] || ''
+  const softwareCopy = copy['Applications and Business Software'] || ''
+  const aiCopy = copy['AI and Emerging Technologies'] || ''
+  const whoWeServeHeading =
+    copy['Who We Serve Heading'] ||
+    'Technology for Different People, Needs and Industries.'
+  const whoWeServeIntro = copy['Who We Serve Intro'] || ''
+  const whoWeServeNote = copy['Who We Serve Note'] || ''
+  const vision = copy['Vision'] || ''
+  const mission = copy['Mission'] || ''
+  const peopleTrust = copy['People and Trust'] || ''
+  const closingHeading =
+    copy['Closing CTA Heading'] ||
+    'Ideas Become Possibilities When We Build Together.'
+  const closingCopy = copy['Closing CTA Copy'] || ''
 
   return (
     <>
-      {/* 1. Introduction — asymmetric 2-column split */}
-      {(introCopy || isDev) && (
-        <SectionWrapper id="introduction">
-          <div className="grid gap-8 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-ink)] md:text-3xl">
-                Introduction
-              </h2>
-            </div>
-            <div className="space-y-4 md:col-span-8">
-              {introCopy ? (
-                <p className="max-w-[68ch] whitespace-pre-line text-base text-[var(--color-ink-muted)]">
-                  {introCopy}
-                </p>
-              ) : (
-                <MissingMarker
-                  item="Homepage introduction copy"
-                  target="content/copy.md -> ## Homepage"
-                />
-              )}
-            </div>
-          </div>
-        </SectionWrapper>
-      )}
-
-      {/* 2. Vision, Mission, Objectives — 3-column definition band */}
-      {(visionCopy || isDev) && (
-        <SectionWrapper id="vision" heading="Vision, mission and objectives">
-          {visionCopy ? (
-            <div className="max-w-[68ch] whitespace-pre-line text-base text-[var(--color-ink-muted)]">
-              {visionCopy}
-            </div>
-          ) : (
-            <MissingMarker
-              item="Vision, mission and objectives copy"
-              target="content/copy.md -> ## Vision, Mission and Objectives"
-            />
-          )}
-        </SectionWrapper>
-      )}
-
-      {/* 3. Verticals overview (from CMS, gaming marked as current priority) — index rows */}
-      <SectionWrapper id="verticals" heading="Business verticals">
-        {verticals.length > 0 ? (
-          <div className="space-y-4">
-            {verticals.map((v) => {
-              const meta =
-                v.entry.hasRoadmap && annualProjectTarget
-                  ? `Roadmap (${annualProjectTarget} projects)`
-                  : v.entry.hasRoadmap
-                    ? 'Roadmap'
-                    : undefined
-              return (
-                <RecordRow
-                  key={v.slug}
-                  href={`/verticals/${v.slug}`}
-                  title={v.entry.name}
-                  summary={v.entry.summary}
-                  status={v.entry.status}
-                  meta={meta}
-                />
-              )
-            })}
-          </div>
-        ) : (
-          isDev && <MissingMarker item="Verticals entries" target="content/verticals/" />
-        )}
-      </SectionWrapper>
-
-      {/* 4. Featured projects (single card grid on the page, real records only) */}
-      {(featuredProjects.length > 0 || isDev) && (
-        <SectionWrapper id="projects" heading="Featured projects">
-          {featuredProjects.length > 0 ? (
-            <div className="space-y-8">
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {featuredProjects.map((project) => {
-                  const leadShot = project.screenshots[0]
-                  const verticalName =
-                    verticalNameBySlug.get(project.vertical) ?? project.vertical
-                  return (
-                    <Link
-                      key={project.slug}
-                      href={`/projects/${project.slug}`}
-                      className="group block space-y-4 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 transition-colors duration-150 hover:border-[var(--color-ink-muted)]"
-                    >
-                      <MediaFrame
-                        src={leadShot?.image}
-                        alt={leadShot?.alt}
-                        fallbackCode={project.code}
-                        fallbackLabel={verticalName}
-                      />
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-code text-xs font-medium text-[var(--color-accent)]">
-                            {project.code}
-                          </span>
-                          <StatusLabel status={project.status} />
-                        </div>
-                        <h3 className="text-lg font-medium text-[var(--color-ink)]">
-                          {project.title}
-                        </h3>
-                        {project.shortDescription && (
-                          <p className="max-w-[68ch] text-sm text-[var(--color-ink-muted)]">
-                            {project.shortDescription}
-                          </p>
-                        )}
-                      </div>
-                    </Link>
-                  )
-                })}
-              </div>
-              <div>
-                <SiteLink href="/projects">View all projects</SiteLink>
-              </div>
-            </div>
-          ) : (
-            <MissingMarker
-              item="Published featured projects"
-              target="content/projects/"
-            />
-          )}
-        </SectionWrapper>
-      )}
-
-      {/* 5. Partnerships and contact — split action band */}
-      <SectionWrapper id="partnerships">
-        <div className="grid gap-10 md:grid-cols-2">
-          <div className="space-y-4">
-            <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-ink)]">
-              Partnerships
+      <SectionWrapper id="introduction">
+        <div className="grid gap-8 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-ink)] md:text-3xl">
+              {introHeading}
             </h2>
-            {partnershipCopy ? (
-              <p className="max-w-[68ch] whitespace-pre-line text-sm text-[var(--color-ink-muted)]">
-                {partnershipCopy}
-              </p>
-            ) : (
-              isDev && (
-                <MissingMarker
-                  item="Partnerships copy"
-                  target="content/copy.md -> ## Partnerships"
-                />
-              )
-            )}
-            <div>
-              <Button href="/partnerships" variant="primary">
-                Send enquiry
-              </Button>
-            </div>
           </div>
-
-          <div className="space-y-4">
-            <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-ink)]">
-              Contact
-            </h2>
-            {contactCopy ? (
-              <p className="max-w-[68ch] whitespace-pre-line text-sm text-[var(--color-ink-muted)]">
-                {contactCopy}
-              </p>
-            ) : (
-              isDev && (
-                <MissingMarker
-                  item="Contact copy"
-                  target="content/copy.md -> ## Contact"
-                />
-              )
-            )}
-            {businessEmail ? (
-              <p className="text-sm text-[var(--color-ink-muted)]">
-                <SiteLink href={`mailto:${businessEmail}`}>{businessEmail}</SiteLink>
-              </p>
-            ) : (
-              isDev && (
-                <MissingMarker
-                  item="Business email"
-                  target="content/settings/site-settings.yaml"
-                />
-              )
-            )}
-            <div>
-              <Button href="/contact" variant="secondary">
-                Contact OGS Softwares
-              </Button>
-            </div>
+          <div className="md:col-span-7">
+            <p className="max-w-[68ch] whitespace-pre-line text-base leading-relaxed text-[var(--color-ink-muted)]">
+              {introBody}
+            </p>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* 6. Latest news — renders ONLY if news exists */}
-      {news.length > 0 && (
-        <SectionWrapper id="news" heading="Latest news">
-          <div className="space-y-2">
-            {news.slice(0, 5).map((item) => (
-              <RecordRow
-                key={item.slug}
-                href={`/news/${item.slug}`}
-                title={item.entry.title}
-                meta={item.entry.date}
-              />
-            ))}
+      <SectionWrapper id="what-we-build" heading={whatWeBuildHeading}>
+        <p className="mb-10 max-w-[68ch] text-base text-[var(--color-ink-muted)]">
+          {whatWeBuildIntro}
+        </p>
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[#3b55e6]">Primary focus</span>
+              <span className="font-code text-xs text-[var(--color-ink-muted)]">OG-001–050</span>
+            </div>
+            <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+              Gaming and Game Development
+            </h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              {gamingCopy}
+            </p>
           </div>
-        </SectionWrapper>
-      )}
+
+          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[var(--color-ink-muted)]">
+                Second priority
+              </span>
+            </div>
+            <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+              Applications and Business Software
+            </h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              {softwareCopy}
+            </p>
+          </div>
+
+          <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[var(--color-ink-muted)]">
+                Strategic stream
+              </span>
+            </div>
+            <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+              AI and Emerging Technologies
+            </h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+              {aiCopy}
+            </p>
+          </div>
+        </div>
+      </SectionWrapper>
+
+      <SectionWrapper id="who-we-serve" heading={whoWeServeHeading}>
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="space-y-4 md:col-span-5">
+            <p className="max-w-[68ch] text-base leading-relaxed text-[var(--color-ink-muted)]">
+              {whoWeServeIntro}
+            </p>
+            {whoWeServeNote && (
+              <p className="max-w-[68ch] text-sm text-[var(--color-ink-muted)]">
+                {whoWeServeNote}
+              </p>
+            )}
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 md:col-span-7">
+            {AUDIENCES.map((item) => (
+              <li
+                key={item}
+                className="rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-ink)]"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </SectionWrapper>
+
+      <SectionWrapper id="vision" heading="Vision, mission and objectives">
+        <div className="space-y-12">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+              <h3 className="text-xs font-medium text-[var(--color-ink-muted)]">Vision</h3>
+              <p className="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
+                {vision}
+              </p>
+            </div>
+            <div className="rounded-[12px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+              <h3 className="text-xs font-medium text-[var(--color-ink-muted)]">Mission</h3>
+              <p className="mt-3 text-base leading-relaxed text-[var(--color-ink)]">
+                {mission}
+              </p>
+            </div>
+          </div>
+
+          <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {STRATEGIC_OBJECTIVES.map((obj) => (
+              <div
+                key={obj.title}
+                className="border-t border-[var(--color-border)] pt-4"
+              >
+                <dt className="text-base font-semibold text-[var(--color-ink)]">
+                  {obj.title}
+                </dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                  {obj.description}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {peopleTrust && (
+            <div className="border-t border-[var(--color-border)] pt-8">
+              <h3 className="text-lg font-semibold text-[var(--color-ink)]">
+                People, trust and relationships
+              </h3>
+              <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-muted)]">
+                {peopleTrust}
+              </p>
+            </div>
+          )}
+        </div>
+      </SectionWrapper>
+
+      <SectionWrapper id="connect">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-ink)] md:text-3xl">
+              {closingHeading}
+            </h2>
+            <p className="max-w-[62ch] text-base text-[var(--color-ink-muted)]">
+              {closingCopy}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/contact" variant="primary">
+              Get in Touch
+            </Button>
+            <Button href="/about" variant="secondary">
+              About OGS Softwares
+            </Button>
+          </div>
+        </div>
+      </SectionWrapper>
     </>
   )
 }

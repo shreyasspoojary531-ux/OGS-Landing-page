@@ -7,10 +7,11 @@ import { getContentReader } from '@/lib/reader'
 const enquirySchema = z.object({
   type: z.enum([
     'general',
-    'partnership',
-    'enterprise-government',
+    'gaming',
+    'software',
+    'collaboration',
     'careers',
-    'press',
+    'other',
   ]),
   name: z.string().trim().min(2, 'Enter your full name (at least 2 characters).').max(120),
   organisation: z.string().trim().max(160).optional().default(''),
