@@ -10,46 +10,32 @@ type HomepageSectionsProps = {
   copy: CopyDeck
 }
 
-const STRATEGIC_OBJECTIVES = [
+const FAQ_ITEMS = [
   {
-    title: 'Innovation',
+    title: 'What does OGS Softwares build?',
     description:
-      'Continuously explore ideas and technologies and turn promising concepts into useful products and solutions.',
+      'OGS Softwares is a diversified technology company building across gaming and game development, applications and business software, and AI and emerging technologies.',
   },
   {
-    title: 'Global Expansion',
+    title: "What is OGS Softwares' primary current focus?",
     description:
-      'Build capabilities and products with the ambition to serve international customers and markets.',
+      'Gaming and game development are our primary current operational focus, targeting 50+ gaming projects by 31 March 2027 (FY 2026–27).',
   },
   {
-    title: 'Diversification',
+    title: 'Do you build applications and software for businesses?',
     description:
-      'Expand across gaming, AI, applications, software and industry-specific technology.',
+      'Yes. Alongside gaming, we develop applications, business tools, customised software and digital solutions for startups, established companies, core industries and specialised niche sectors.',
   },
   {
-    title: 'Industry Transformation',
+    title: 'How are products designed for different audiences?',
     description:
-      'Help individuals and businesses use technology to improve experiences, operations and opportunities.',
+      'Each product is built for its intended users and age groups, with appropriate usability, accessibility and safeguards across consumer, gaming and business solutions.',
   },
   {
-    title: 'Excellence',
+    title: 'How can we contact OGS Softwares?',
     description:
-      'Prioritise quality, performance, security, reliability and user experience.',
+      'You can submit an enquiry through our Contact page, email ogssoftwares@gmail.com, or reach our primary 24/7 contact number at +91 76195 36983.',
   },
-  {
-    title: 'Long-Term Growth',
-    description:
-      'Build a sustainable organisation, strong relationships and a lasting presence across technology sectors.',
-  },
-] as const
-
-const AUDIENCES = [
-  'Gamers and digital entertainment users.',
-  'Individuals and everyday technology users.',
-  'Startups, entrepreneurs and growing businesses.',
-  'Established companies and organisations.',
-  'Core industries and specialised niche industries.',
-  'Technology collaborators, developers and creative talent.',
 ] as const
 
 export function HomepageSections({ copy }: HomepageSectionsProps) {
@@ -60,18 +46,13 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
   const gamingCopy = copy['Gaming and Game Development'] || ''
   const softwareCopy = copy['Applications and Business Software'] || ''
   const aiCopy = copy['AI and Emerging Technologies'] || ''
-  const whoWeServeIntro = copy['Who We Serve Intro'] || ''
-  const whoWeServeNote = copy['Who We Serve Note'] || ''
-  const vision = copy['Vision'] || ''
-  const mission = copy['Mission'] || ''
-  const peopleTrust = copy['People and Trust'] || ''
   const closingCopy =
     copy['Closing CTA Copy'] ||
     'Whether you are exploring a product idea, looking for a technology solution or interested in collaborating, connect with OGS Softwares.'
 
   return (
     <>
-      {/* 1. What We Build — 3 sculpted porcelain cards (Image 1) */}
+      {/* 1. What We Build — 3 sculpted porcelain cards */}
       <section id="what-we-build" className="mx-auto w-full max-w-[1152px] px-4 py-20 md:px-6 md:py-28">
         <Reveal>
           <div className="flex flex-col items-center text-center">
@@ -163,7 +144,7 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
         </div>
       </section>
 
-      {/* 2. Company Introduction & Audience */}
+      {/* 2. Company Introduction */}
       <section id="introduction" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-24">
         <Reveal>
           <div className="ogs-surface-card p-8 md:p-12">
@@ -193,85 +174,26 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
       {/* 3. Scroll-Dealt Interactive Ecosystem Cards */}
       <EcosystemShowcase />
 
-      {/* 4. Who We Serve */}
-      <section id="who-we-serve" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-24">
+      {/* 4. FAQ */}
+      <section id="faq" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-28">
         <Reveal>
           <div className="flex flex-col items-center text-center">
             <div className="ogs-badge">
               <span className="ogs-badge-pill">
                 <span className="ogs-badge-dot" aria-hidden="true" />
-                <span>Who We Serve</span>
+                <span>FAQ</span>
               </span>
-              <span className="ogs-badge-text">Broad, purpose-built reach</span>
-            </div>
-            <h2 className="ogs-section-title mt-6 max-w-[780px]">
-              Technology for Different People,
-              <br />
-              Needs and Industries.
-            </h2>
-            <p className="mt-4 max-w-[620px] text-[15.5px] leading-relaxed text-[#52525b]">
-              {whoWeServeIntro}
-            </p>
-          </div>
-        </Reveal>
-
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {AUDIENCES.map((item, idx) => (
-            <li key={item}>
-              <Reveal delayMs={idx * 45} className="h-full">
-                <div className="ogs-accordion-item flex h-full items-center gap-3.5 px-5 py-4 text-[14.5px] font-medium text-[#18181b]">
-                  <span className="ogs-accordion-num" aria-hidden="true">
-                    {idx + 1}
-                  </span>
-                  <span>{item}</span>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-
-        {whoWeServeNote && (
-          <Reveal delayMs={120}>
-            <p className="mt-6 text-center text-[13.5px] text-[#71717a]">{whoWeServeNote}</p>
-          </Reveal>
-        )}
-      </section>
-
-      {/* 4. Purpose: Vision, Mission & Interactive Objectives Accordion (Image 3) */}
-      <section id="vision" className="mx-auto w-full max-w-[1152px] px-4 py-16 md:px-6 md:py-28">
-        <Reveal>
-          <div className="flex flex-col items-center text-center">
-            <div className="ogs-badge">
-              <span className="ogs-badge-pill">
-                <span className="ogs-badge-dot" aria-hidden="true" />
-                <span>Objectives</span>
-              </span>
-              <span className="ogs-badge-text">Vision, mission &amp; six pillars</span>
+              <span className="ogs-badge-text">Frequently asked questions</span>
             </div>
             <h2 className="ogs-section-title mt-6 max-w-[740px]">
-              Purpose &amp; strategic direction.
+              Questions, answered.
             </h2>
           </div>
         </Reveal>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Reveal delayMs={0}>
-            <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
-              <span className="text-xs font-medium text-[#4663ff]">Our Vision</span>
-              <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{vision}</p>
-            </div>
-          </Reveal>
-          <Reveal delayMs={80}>
-            <div className="ogs-surface-card ogs-surface-card--interactive h-full p-7 md:p-8">
-              <span className="text-xs font-medium text-[#4663ff]">Our Mission</span>
-              <p className="mt-3 text-[15.5px] leading-[1.65] text-[#18181b]">{mission}</p>
-            </div>
-          </Reveal>
-        </div>
 
         <Reveal delayMs={80}>
           <div className="mt-12">
-            <ObjectivesAccordion items={STRATEGIC_OBJECTIVES} />
+            <ObjectivesAccordion items={FAQ_ITEMS} />
           </div>
         </Reveal>
 
@@ -297,17 +219,9 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
             </Link>
           </div>
         </Reveal>
-
-        {peopleTrust && (
-          <Reveal delayMs={120}>
-            <p className="mx-auto mt-10 max-w-[680px] text-center text-[14px] leading-relaxed text-[#71717a]">
-              {peopleTrust}
-            </p>
-          </Reveal>
-        )}
       </section>
 
-      {/* 5. Grid-Framed Closing CTA (Image 2) */}
+      {/* 5. Grid-Framed Closing CTA */}
       <section id="connect" className="ogs-closing-band">
         <div className="ogs-closing-grid" aria-hidden="true" />
         <Reveal>
