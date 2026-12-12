@@ -31,20 +31,20 @@ const OGS_PILLARS = [
 const DEAL_CARDS: DealCard[] = OGS_PILLARS.map((item) => ({
   label: `${item.title}: ${item.line}`,
   content: (
-    <div className="relative h-full w-full overflow-hidden bg-[#0a1026] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),inset_0_1px_0_rgba(255,255,255,0.28)] [container-type:size]">
+    <div className="relative h-full w-full overflow-hidden bg-white/75 text-[var(--deal-ink,#18181b)] backdrop-blur-md shadow-[inset_0_0_0_1px_rgba(255,255,255,0.72),0_18px_40px_rgba(4,10,38,0.12)] [container-type:size]">
       <Image
         src={item.image}
         alt=""
         fill
         priority
         sizes="(max-width: 640px) 92vw, 540px"
-        className="object-cover object-center opacity-25"
+        className="object-cover object-center opacity-20"
       />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(160deg, rgba(6, 10, 28, 0.78) 0%, rgba(6, 10, 28, 0.42) 48%, rgba(6, 10, 28, 0.86) 100%)',
+            'linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.56) 48%, rgba(255, 255, 255, 0.88) 100%)',
         }}
         aria-hidden="true"
       />
@@ -52,15 +52,15 @@ const DEAL_CARDS: DealCard[] = OGS_PILLARS.map((item) => ({
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundColor: 'var(--deal-bg, transparent)',
-          opacity: 0.78,
+          opacity: 0.82,
         }}
         aria-hidden="true"
       />
       <div className="relative z-10 flex h-full flex-col justify-between p-[6cqw]">
-        <span className="text-[8cqw] font-medium leading-none tracking-[-0.03em] text-white drop-shadow-[0_2px_10px_rgba(4,10,38,0.45)]">
+        <span className="text-[8cqw] font-medium leading-none tracking-[-0.03em] text-[var(--deal-ink,#18181b)]">
           {item.title}
         </span>
-        <span className="max-w-[78%] text-[3.8cqw] leading-[1.35] text-white/88 drop-shadow-[0_1px_8px_rgba(4,10,38,0.55)]">
+        <span className="max-w-[78%] text-[3.8cqw] leading-[1.35] text-[var(--deal-mute,#52525b)]">
           {item.line}
         </span>
       </div>
