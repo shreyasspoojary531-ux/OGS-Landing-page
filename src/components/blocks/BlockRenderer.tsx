@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import React from 'react'
 
 import { MarkdocContent } from '@/components/content/MarkdocContent'
@@ -6,7 +5,6 @@ import { Button } from '@/components/ui/Button'
 import { MediaFrame } from '@/components/ui/MediaFrame'
 import { RecordRow } from '@/components/ui/RecordRow'
 import { SiteLink } from '@/components/ui/SiteLink'
-import { StatusLabel } from '@/components/ui/StatusLabel'
 
 export type CMSBlock = {
   discriminant: string
@@ -310,30 +308,5 @@ export function BlockRenderer({
         return null
       })}
     </div>
-  )
-}
-
-export function VerticalProjectLink({
-  slug,
-  code,
-  title,
-  status,
-}: {
-  slug: string
-  code: string
-  title: string
-  status: string
-}) {
-  return (
-    <Link
-      href={`/projects/${slug}`}
-      className="flex items-center justify-between gap-4 border-b border-[var(--color-border)] py-3 hover:bg-[var(--color-surface)]"
-    >
-      <div className="flex items-center gap-3">
-        <span className="font-code text-xs text-[var(--color-accent)]">{code}</span>
-        <span className="text-sm font-medium text-[var(--color-ink)]">{title}</span>
-      </div>
-      <StatusLabel status={status} />
-    </Link>
   )
 }
