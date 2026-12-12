@@ -68,21 +68,32 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
               <span className="ogs-badge-text">Three core focus areas</span>
             </div>
 
-            <SplitText
-              tag="h2"
-              text="One Technology Ecosystem. Multiple Possibilities."
+            <ScrollReveal
+              as="h2"
+              mode="enter"
               effect="rise"
+              splitBy="words"
+              duration={0.6}
+              stagger={0.045}
+              baseOpacity={0}
+              baseRotation={0}
+              blurStrength={3}
+              containerClassName="mt-6 max-w-[48.75rem]"
+              textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+            >
+              One Technology Ecosystem. Multiple Possibilities.
+            </ScrollReveal>
+            <SplitText
+              tag="p"
+              text={whatWeBuildIntro}
+              effect="fade"
               splitType="words"
-              delay={45}
-              duration={0.85}
-              hoverEffect="lift"
-              rootMargin="-60px"
+              delay={18}
+              duration={0.65}
+              rootMargin="-40px"
               textAlign="center"
-              className="mt-6 max-w-[48.75rem] text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+              className="mt-4 max-w-[36.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]"
             />
-            <p className="mt-4 max-w-[36.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]">
-              {whatWeBuildIntro}
-            </p>
           </div>
         </Reveal>
 
@@ -227,18 +238,21 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
             </span>
             <span className="ogs-badge-text">Frequently asked questions</span>
           </div>
-          <SplitText
-            tag="h2"
-            text="Questions, answered."
+          <ScrollReveal
+            as="h2"
+            mode="enter"
             effect="rise"
-            splitType="chars"
-            delay={25}
-            duration={0.8}
-            hoverEffect="wave"
-            rootMargin="-60px"
-            textAlign="center"
-            className="mt-6 max-w-[46.25rem] text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
-          />
+            splitBy="words"
+            duration={0.6}
+            stagger={0.05}
+            baseOpacity={0}
+            baseRotation={0}
+            blurStrength={3}
+            containerClassName="mt-6 max-w-[46.25rem]"
+            textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+          >
+            Questions, answered.
+          </ScrollReveal>
         </div>
 
         <ScrollBox y={32} duration={0.85}>
@@ -249,7 +263,17 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
 
         <Reveal delayMs={100}>
           <div className="mt-10 flex flex-col items-center gap-2 text-center">
-            <p className="text-[0.90625rem] text-[#52525b]">Have any other questions?</p>
+            <SplitText
+              tag="p"
+              text="Have any other questions?"
+              effect="rise"
+              splitType="words"
+              delay={25}
+              duration={0.6}
+              rootMargin="-30px"
+              textAlign="center"
+              className="text-[0.90625rem] text-[#52525b]"
+            />
             <Link
               href="/contact"
               className="inline-flex items-center gap-2.5 text-[0.9375rem] font-medium text-[#18181b] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#4663ff]"
@@ -275,22 +299,32 @@ export function HomepageSections({ copy }: HomepageSectionsProps) {
       <section id="connect" className="ogs-closing-band">
         <div className="ogs-closing-grid" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex max-w-[47.5rem] flex-col items-center text-center">
-          <SplitText
-            tag="h2"
-            text="Ideas Become Possibilities When We Build Together."
+          <ScrollReveal
+            as="h2"
+            mode="enter"
             effect="rise"
-            splitType="words"
-            delay={45}
-            duration={0.85}
-            hoverEffect="lift"
-            rootMargin="-60px"
-            textAlign="center"
-            className="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
-          />
+            splitBy="words"
+            duration={0.6}
+            stagger={0.045}
+            baseOpacity={0}
+            baseRotation={0}
+            blurStrength={3}
+            textClassName="text-[clamp(2rem,4.3vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[#18181b]"
+          >
+            Ideas Become Possibilities When We Build Together.
+          </ScrollReveal>
           <ScrollBox delay={0.12} y={28} duration={0.8}>
-            <p className="mt-4 max-w-[31.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]">
-              {closingCopy}
-            </p>
+            <SplitText
+              tag="p"
+              text={closingCopy}
+              effect="fade"
+              splitType="words"
+              delay={18}
+              duration={0.65}
+              rootMargin="-40px"
+              textAlign="center"
+              className="mt-4 max-w-[31.25rem] text-[0.96875rem] leading-relaxed text-[#52525b]"
+            />
             <div className="mt-8 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row">
               <Link href="/contact" className="ogs-btn-dark">
                 <span>Get in Touch</span>
