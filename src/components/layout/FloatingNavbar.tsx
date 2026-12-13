@@ -59,13 +59,13 @@ export function FloatingNavbar({ brandLogoPath, navItems }: FloatingNavbarProps)
     <header className="ogs-nav-wrap">
       <div className="ogs-nav-pill">
         <Link href="/" className="ogs-brand" aria-label="OGS Softwares">
-          <span className="ogs-brand-badge" aria-hidden="true">
+          <span className="ogs-brand-open" aria-hidden="true">
             {brandLogoPath ? (
               <SafeImage
                 src={brandLogoPath}
                 alt="OGS Softwares"
-                width={18}
-                height={18}
+                width={30}
+                height={30}
                 className="ogs-brand-img"
                 priority
                 fallback={defaultBrandMark}

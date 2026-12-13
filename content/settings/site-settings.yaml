@@ -7,7 +7,15 @@ additionalPhones:
   - '+91 63667 69045'
   - '+91 63614 54197'
 registrationNumbers: []
-socialLinks: []
+socialLinks:
+  - platform: Instagram
+    url: 'https://www.instagram.com/ogssoftwares?evlk=MWNkZ2N4aGo1ZTJidg=='
+  - platform: Reddit
+    url: 'https://www.reddit.com/u/OGSSoftwares/s/txHZJ3Dxsu'
+  - platform: Facebook
+    url: 'https://www.facebook.com/share/1ARiQv3oFv/?mibextid=wwXIfr'
+  - platform: X
+    url: 'https://x.com/ogssoftwares?s=11'
 annualProjectTarget: 50
 annualTargetYear: 2027
 showUnassignedRoadmapSlots: false

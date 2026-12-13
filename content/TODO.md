@@ -5,7 +5,7 @@ Items listed below are intentionally left open until confirmed by OGS Softwares 
 ## Pending Launch Confirmations (from Developer Brief)
 
 - [ ] **Exact registered address** (`siteSettings.registeredAddress`) — Provide full legal registered address exactly as it should appear in the footer and `/contact` page (currently only public location `Mangaluru, Karnataka, India` is noted).
-- [ ] **Official social links** (`siteSettings.socialLinks`) — Provide exact profile URLs if official social accounts are active (currently empty; none invented).
+- [x] **Official social links** (`siteSettings.socialLinks`) — Configured Instagram, Reddit, Facebook, and X profile URLs.
 - [ ] **Open Graph image** (`siteSettings.defaultSeo.ogImage`) — Supply approved OGS brand artwork and hosted absolute URL (currently using generated fallback).
 - [ ] **Legal name verification** (`siteSettings.legalCompanyName`) — Confirm exact capitalisation/suffix from the incorporation certificate (`OGS Softwares PVT LTD` vs `Pvt. Ltd.`).
 - [ ] **20+ applications/software target** — Confirm what counts as a product and whether there is a public deadline before publishing it as a dated commitment.
