@@ -35,7 +35,7 @@
 .ogs-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6875rem;
+  gap: 0.5625rem;
   justify-self: start;
   flex-shrink: 0;
   color: #18181b;
@@ -82,6 +82,7 @@
 .ogs-brand-text {
   font-size: 1.03125rem;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.025em;
   color: #18181b;
   white-space: nowrap;
